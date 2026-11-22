@@ -10,7 +10,7 @@ const auth = async (req) => {
 		const header = req.headers?.authorization;
 		const match = header?.match(/^Bearer\s+(\S+)$/i);
 		if (match) {
-			token = match[1];
+			[, token] = match;
 		}
 	}
 
