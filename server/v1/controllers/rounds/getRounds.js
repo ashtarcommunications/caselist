@@ -11,12 +11,28 @@ const getRounds = {
             INNER JOIN caselists C ON S.caselist_id = C.caselist_id
             wHERE C.name = ${req.params.caselist}
             AND LOWER(S.name) = LOWER(${req.params.school})
-            AND LOWER(T.name = ${req.params.team})
+            AND LOWER(T.name) = LOWER(${req.params.team})
         `;
 		if (req.query.side) {
 			sql.append(SQL`AND LOWER(R.side) = LOWER(${req.query.side})`);
 		}
-		sql.append(`ORDER BY R.tournament, R.round`);
+		sql.append(`
+            ORDER BY
+                R.tournament,
+                CASE
+                    WHEN LOWER(TRIM(R.round)) REGEXP '^(r|rd|round)?[ .#-]*[0-9]+$' THEN 1
+                    WHEN LOWER(TRIM(R.round)) REGEXP 'quad' THEN 2
+                    WHEN LOWER(TRIM(R.round)) REGEXP 'trip' THEN 3
+                    WHEN LOWER(TRIM(R.round)) REGEXP 'doub|dbl|^do$' THEN 4
+                    WHEN LOWER(TRIM(R.round)) REGEXP 'oct|^of$' THEN 5
+                    WHEN LOWER(TRIM(R.round)) REGEXP 'quar|qtr|^qf$' THEN 6
+                    WHEN LOWER(TRIM(R.round)) REGEXP 'semi|^sf$' THEN 7
+                    WHEN LOWER(TRIM(R.round)) REGEXP 'final|^f$' THEN 8
+                    ELSE 9
+                END,
+                CAST(REGEXP_SUBSTR(R.round, '[0-9]+') AS UNSIGNED),
+                R.round
+        `);
 
 		const rounds = await query(sql);
 
