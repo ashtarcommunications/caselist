@@ -16,7 +16,19 @@ const getRounds = {
 		if (req.query.side) {
 			sql.append(SQL`AND LOWER(R.side) = LOWER(${req.query.side})`);
 		}
-		sql.append(`ORDER BY R.tournament, R.round`);
+		sql.append(`
+    		ORDER BY R.tournament,
+    		CASE R.round
+        		WHEN 'Quads' THEN 1
+        		WHEN 'Triples' THEN 2
+        		WHEN 'Doubles' THEN 3
+        		WHEN 'Octas' THEN 4
+        		WHEN 'Quarters' THEN 5
+        		WHEN 'Semis' THEN 6
+        		WHEN 'Finals' THEN 7
+        		ELSE 0
+    		END
+		`);
 
 		const rounds = await query(sql);
 
