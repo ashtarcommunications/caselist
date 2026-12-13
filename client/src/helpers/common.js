@@ -111,4 +111,5 @@ export const tagAbbreviations = {
 	f: 'Framework',
 };
 
+// oxlint-disable import/no-anonymous-default-export
 export default null;

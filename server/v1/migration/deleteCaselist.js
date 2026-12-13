@@ -2,7 +2,6 @@
 // Invoke from CLI like:
 // node --experimental-specifier-resolution=node v1/migration/deleteCaselist.js
 /* istanbul ignore file */
-/* eslint-disable */
 
 import SQL from 'sql-template-strings';
 import { query, pool } from '../helpers/mysql.js';

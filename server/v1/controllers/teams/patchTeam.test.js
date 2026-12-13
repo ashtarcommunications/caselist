@@ -55,9 +55,7 @@ describe('PATCH /v1/caselists/{caselist}/schools/{school}/teams/{team}', () => {
 		const update = [{ notes: 'update' }];
 
 		await request(server)
-			.patch(
-				`/v1/caselists/archivedcaselist/schools/archivedschool/teams/archivedteam`,
-			)
+			.patch(`/v1/caselists/archivedcaselist/schools/archivedschool/teams/archivedteam`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=user'])
 			.send(update)

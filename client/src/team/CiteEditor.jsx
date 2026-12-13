@@ -2,11 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { Controller, useWatch } from 'react-hook-form';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import {
-	faTrash,
-	faAngleUp,
-	faAngleDown,
-} from '@fortawesome/free-solid-svg-icons';
+import { faTrash, faAngleUp, faAngleDown } from '@fortawesome/free-solid-svg-icons';
 import MDEditor, { commands } from '@uiw/react-md-editor';
 import rehypeSanitize from 'rehype-sanitize';
 
@@ -43,9 +39,7 @@ const CiteEditor = ({ item, index, register, control, remove }) => {
 									onChange={(e) => onChange(e.target.checked)}
 									checked={value}
 								/>
-								<FontAwesomeIcon
-									icon={cites?.[index]?.open ? faAngleDown : faAngleUp}
-								/>
+								<FontAwesomeIcon icon={cites?.[index]?.open ? faAngleDown : faAngleUp} />
 							</label>
 						)}
 					/>
@@ -61,10 +55,9 @@ const CiteEditor = ({ item, index, register, control, remove }) => {
 			</div>
 			{cites?.[index]?.cites?.charAt(0) === '=' && (
 				<p className={styles.syntax}>
-					It looks like you&apos;re using outdated wiki syntax from an old
-					version of Verbatim! Upgrade Verbatim, let the caselist autodetect
-					cites, use the convert button in the editor below, or manually replace
-					= with #.
+					It looks like you&apos;re using outdated wiki syntax from an old version of Verbatim!
+					Upgrade Verbatim, let the caselist autodetect cites, use the convert button in the editor
+					below, or manually replace = with #.
 				</p>
 			)}
 			{cites?.[index]?.open && (
@@ -82,44 +75,28 @@ const CiteEditor = ({ item, index, register, control, remove }) => {
 								{
 									...commands.title1,
 									name: 'Pocket',
-									icon: (
-										<div style={{ fontSize: 12, textAlign: 'left' }}>
-											Pocket (H1)
-										</div>
-									),
+									icon: <div style={{ fontSize: 12, textAlign: 'left' }}>Pocket (H1)</div>,
 									buttonProps: { title: 'Pocket', 'aria-label': 'Pocket' },
 								},
 								commands.divider,
 								{
 									...commands.title2,
 									name: 'Hat',
-									icon: (
-										<div style={{ fontSize: 12, textAlign: 'left' }}>
-											Hat (H2)
-										</div>
-									),
+									icon: <div style={{ fontSize: 12, textAlign: 'left' }}>Hat (H2)</div>,
 									buttonProps: { title: 'Hat', 'aria-label': 'Hat' },
 								},
 								commands.divider,
 								{
 									...commands.title3,
 									name: 'Block',
-									icon: (
-										<div style={{ fontSize: 12, textAlign: 'left' }}>
-											Block (H3)
-										</div>
-									),
+									icon: <div style={{ fontSize: 12, textAlign: 'left' }}>Block (H3)</div>,
 									buttonProps: { title: 'Block', 'aria-label': 'Block' },
 								},
 								commands.divider,
 								{
 									...commands.title4,
 									name: 'Tag',
-									icon: (
-										<div style={{ fontSize: 12, textAlign: 'left' }}>
-											Tag (H4)
-										</div>
-									),
+									icon: <div style={{ fontSize: 12, textAlign: 'left' }}>Tag (H4)</div>,
 									buttonProps: { title: 'Tag', 'aria-label': 'Tag' },
 								},
 								commands.divider,
@@ -127,11 +104,7 @@ const CiteEditor = ({ item, index, register, control, remove }) => {
 									name: 'convert',
 									keyCommand: 'convert',
 									buttonProps: { 'aria-label': 'Convert' },
-									icon: (
-										<div style={{ fontSize: 12, textAlign: 'left' }}>
-											Convert = to #
-										</div>
-									),
+									icon: <div style={{ fontSize: 12, textAlign: 'left' }}>Convert = to #</div>,
 									execute: (state, api) => {
 										// Convert from old XWiki syntax to markdown
 										const converted = state.text
@@ -167,7 +140,6 @@ CiteEditor.propTypes = {
 	}),
 	index: PropTypes.number,
 	register: PropTypes.func.isRequired,
-	// eslint-disable-next-line react/forbid-prop-types
 	control: PropTypes.object.isRequired,
 	remove: PropTypes.func,
 };

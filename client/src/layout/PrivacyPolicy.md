@@ -6,7 +6,6 @@ We do not collect any personal information. Users may choose to use an external 
 
 When you use our Services, we store files that you choose to upload to the site, such as debate files. By uploading content, you grant us the right to store, archive, and display that content.
 ​
-
 ## How do we protect visitor information?
 
 Our website is scanned on a regular basis for security holes and known vulnerabilities in order to make your visit to our site as safe as possible.

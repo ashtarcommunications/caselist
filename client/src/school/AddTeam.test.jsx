@@ -1,12 +1,7 @@
 import React from 'react';
 import { assert } from 'vitest';
 
-import {
-	wrappedRender as render,
-	screen,
-	fireEvent,
-	waitFor,
-} from '../setupTests';
+import { wrappedRender as render, screen, fireEvent, waitFor } from '../setupTests';
 import { loadTabroomStudents, addTeam } from '../helpers/api.js';
 import { store } from '../helpers/store';
 import { auth } from '../helpers/auth';
@@ -19,40 +14,23 @@ describe('AddTeam', () => {
 			route: '/:caselist/:school/:team',
 			path: '/testcaselist/testschool/testteam',
 		});
+		await waitFor(() => assert.isOk(screen.queryByText(/Add a Team/), 'Heading exists'));
 		await waitFor(() =>
-			assert.isOk(screen.queryByText(/Add a Team/), 'Heading exists'),
+			assert.isOk(screen.queryByText('Debater #1 First'), 'Debater 1 First input exists'),
 		);
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText('Debater #1 First'),
-				'Debater 1 First input exists',
-			),
+			assert.isOk(screen.queryByText('Debater #1 Last'), 'Debater 1 Last input exists'),
 		);
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText('Debater #1 Last'),
-				'Debater 1 Last input exists',
-			),
-		);
-		await waitFor(() =>
-			assert.isOk(
-				document.querySelector('.rw-combobox-input'),
-				'Combobox dropdown appears',
-			),
+			assert.isOk(document.querySelector('.rw-combobox-input'), 'Combobox dropdown appears'),
 		);
 		fireEvent.focus(document.querySelector('.rw-combobox-input'));
 		await waitFor(() =>
-			assert.isOk(
-				document.querySelector('.rw-picker-btn'),
-				'Combobox dropdown button appears',
-			),
+			assert.isOk(document.querySelector('.rw-picker-btn'), 'Combobox dropdown button appears'),
 		);
 		fireEvent.click(document.querySelector('.rw-picker-btn'));
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText('Aaron Hardy'),
-				'Dropdown includes a Tabroom student',
-			),
+			assert.isOk(screen.queryByText('Aaron Hardy'), 'Dropdown includes a Tabroom student'),
 		);
 
 		let first = document.querySelector('#debater1_first_input');
@@ -71,45 +49,25 @@ describe('AddTeam', () => {
 		const button = screen.getByRole('button', { name: 'Add' });
 		button.disabled = false;
 		fireEvent.click(button);
+		await waitFor(() => assert.strictEqual(addTeam.mock.calls.length, 1, 'Called addTeam'));
 		await waitFor(() =>
-			assert.strictEqual(addTeam.mock.calls.length, 1, 'Called addTeam'),
+			assert.strictEqual(store.fetchTeams.mock.calls.length, 1, 'Called fetchTeams'),
 		);
 		await waitFor(() =>
-			assert.strictEqual(
-				store.fetchTeams.mock.calls.length,
-				1,
-				'Called fetchTeams',
-			),
-		);
-		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText('Successfully added team'),
-				'Success notification exists',
-			),
+			assert.isOk(screen.queryByText('Successfully added team'), 'Success notification exists'),
 		);
 
 		fireEvent.change(first, { target: { value: 'aaron' } });
-		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText(/title case/),
-				'Title case warning exists',
-			),
-		);
+		await waitFor(() => assert.isOk(screen.queryByText(/title case/), 'Title case warning exists'));
 
 		fireEvent.change(first, { target: { value: 'aaron!!' } });
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText(/Only letters/),
-				'Alphanumeric warning exists',
-			),
+			assert.isOk(screen.queryByText(/Only letters/), 'Alphanumeric warning exists'),
 		);
 
 		fireEvent.change(first, { target: { value: ' aaron' } });
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText(/trailing spaces/),
-				'Trailing spaces warning exists',
-			),
+			assert.isOk(screen.queryByText(/trailing spaces/), 'Trailing spaces warning exists'),
 		);
 	});
 
@@ -138,10 +96,7 @@ describe('AddTeam', () => {
 		button.disabled = false;
 		fireEvent.click(button);
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText(/Failed to add team/),
-				'Failure notification exists',
-			),
+			assert.isOk(screen.queryByText(/Failed to add team/), 'Failure notification exists'),
 		);
 	});
 
@@ -152,10 +107,7 @@ describe('AddTeam', () => {
 			path: '/testcaselist/testschool/testteam',
 		});
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryAllByText('Account Untrusted'),
-				'Untrusted message exists',
-			),
+			assert.isOk(screen.queryAllByText('Account Untrusted'), 'Untrusted message exists'),
 		);
 		auth.user.trusted = true;
 	});
@@ -167,20 +119,13 @@ describe('AddTeam', () => {
 		});
 		const button = screen.queryByText(/All Teams/);
 		fireEvent.click(button);
+		await waitFor(() => assert.isOk(screen.queryAllByText(/Are you sure/), 'Confirm prompt'));
 		await waitFor(() =>
-			assert.isOk(screen.queryAllByText(/Are you sure/), 'Confirm prompt'),
-		);
-		await waitFor(() =>
-			assert.isOk(
-				document.querySelector('button[name="confirm"'),
-				'Confirm prompt',
-			),
+			assert.isOk(document.querySelector('button[name="confirm"'), 'Confirm prompt'),
 		);
 		const confirm = document.querySelector('button[name="confirm"]');
 		fireEvent.click(confirm);
-		await waitFor(() =>
-			assert.strictEqual(addTeam.mock.calls.length, 1, 'Called addTeam'),
-		);
+		await waitFor(() => assert.strictEqual(addTeam.mock.calls.length, 1, 'Called addTeam'));
 	});
 
 	it('Adds an All Novices team', async () => {
@@ -190,20 +135,13 @@ describe('AddTeam', () => {
 		});
 		const button = screen.queryByText(/All Novices/);
 		fireEvent.click(button);
+		await waitFor(() => assert.isOk(screen.queryAllByText(/Are you sure/), 'Confirm prompt'));
 		await waitFor(() =>
-			assert.isOk(screen.queryAllByText(/Are you sure/), 'Confirm prompt'),
-		);
-		await waitFor(() =>
-			assert.isOk(
-				document.querySelector('button[name="confirm"'),
-				'Confirm prompt',
-			),
+			assert.isOk(document.querySelector('button[name="confirm"'), 'Confirm prompt'),
 		);
 		const confirm = document.querySelector('button[name="confirm"]');
 		fireEvent.click(confirm);
-		await waitFor(() =>
-			assert.strictEqual(addTeam.mock.calls.length, 1, 'Called addTeam'),
-		);
+		await waitFor(() => assert.strictEqual(addTeam.mock.calls.length, 1, 'Called addTeam'));
 	});
 
 	it('Adds and removes students', async () => {
@@ -213,15 +151,11 @@ describe('AddTeam', () => {
 		});
 		const add = await waitFor(() => screen.findByTestId('add-debater'));
 		fireEvent.click(add);
-		await waitFor(() =>
-			assert.isOk(screen.queryAllByText(/Debater #3/), 'Added a debater'),
-		);
+		await waitFor(() => assert.isOk(screen.queryAllByText(/Debater #3/), 'Added a debater'));
 
 		const remove = await waitFor(() => screen.findByTestId('remove-debater'));
 		fireEvent.click(remove);
-		await waitFor(() =>
-			assert.isNull(screen.queryByText(/Debater #3/), 'Removed a debater'),
-		);
+		await waitFor(() => assert.isNull(screen.queryByText(/Debater #3/), 'Removed a debater'));
 	});
 
 	it('Renders an error message without caselistData', async () => {
@@ -232,10 +166,7 @@ describe('AddTeam', () => {
 			path: '/testcaselist/testschool/testteam',
 		});
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryAllByText('No caselistData'),
-				'Error message exists',
-			),
+			assert.isOk(screen.queryAllByText('No caselistData'), 'Error message exists'),
 		);
 		store.caselistData = defaultCaselistData;
 	});
@@ -249,10 +180,7 @@ describe('AddTeam', () => {
 			path: '/testcaselist/testschool/testteam',
 		});
 		await waitFor(() =>
-			assert.isOk(
-				document.querySelector('.rw-combobox-input'),
-				'Combobox dropdown appears',
-			),
+			assert.isOk(document.querySelector('.rw-combobox-input'), 'Combobox dropdown appears'),
 		);
 		fireEvent.focus(document.querySelector('.rw-combobox-input'));
 		assert.strictEqual(
@@ -261,10 +189,7 @@ describe('AddTeam', () => {
 			'Attempted to fetch Tabroom students',
 		);
 		await waitFor(() =>
-			assert.isOk(
-				document.querySelector('.rw-combobox-input'),
-				'Combobox dropdown appears',
-			),
+			assert.isOk(document.querySelector('.rw-combobox-input'), 'Combobox dropdown appears'),
 		);
 	});
 

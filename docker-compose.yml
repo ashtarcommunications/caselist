@@ -7,19 +7,19 @@ services:
     container_name: caselist-api
     restart: always
     ports:
-        - 5834:5834
+      - 5834:5834
     volumes:
-        - /net/configs/caselist/server/production.env:/api/.env
-        - /var/www/caselist:/api/uploads
-        - /var/log/caselist:/api/logs
+      - /net/configs/caselist/server/production.env:/api/.env
+      - /var/www/caselist:/api/uploads
+      - /var/log/caselist:/api/logs
   caselist-swagger:
     image: swaggerapi/swagger-ui
     container_name: caselist-swagger
     restart: always
     ports:
-        - 5835:8080
+      - 5835:8080
     environment:
-        URL: https://api.opencaselist.com/v1/docs
+      URL: https://api.opencaselist.com/v1/docs
   caselist-client:
     image: caselist-client:latest
     build:
@@ -27,14 +27,14 @@ services:
     container_name: caselist-client
     restart: always
     ports:
-        - 5836:5836
+      - 5836:5836
     volumes:
-        - /net/configs/caselist/client/production.env:/app/.env.production
+      - /net/configs/caselist/client/production.env:/app/.env.production
   solr:
     image: solr:latest
     container_name: solr
     restart: always
-    ports: 
+    ports:
       - 8983:8983
     environment:
       - SOLR_JAVA_MEM="-Xms1g -Xmx1g"
@@ -48,4 +48,4 @@ services:
     container_name: tika
     restart: always
     ports:
-        - 9998:9998
+      - 9998:9998

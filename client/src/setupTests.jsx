@@ -17,6 +17,7 @@ vi.mock('./helpers/useScript.js');
 global.window.scrollTo = () => true;
 global.window.URL.createObjectURL = () => '';
 global.navigator.clipboard = {};
+// oxlint-disable-next-line vitest/prefer-spy-on
 global.navigator.clipboard.writeText = vi.fn();
 
 export let router;
@@ -37,4 +38,5 @@ export const wrappedRender = (component, options = {}) => {
 
 export * from '@testing-library/react';
 
+// oxlint-disable-next-line import/no-anonymous-default-export
 export default null;

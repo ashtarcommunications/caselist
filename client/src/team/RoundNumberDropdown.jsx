@@ -1,13 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-const RoundNumberDropdown = ({
-	id = 'round',
-	className,
-	value,
-	onChange,
-	disabled,
-}) => {
+const RoundNumberDropdown = ({ id = 'round', className, value, onChange, disabled }) => {
 	return (
 		<select
 			id={id}

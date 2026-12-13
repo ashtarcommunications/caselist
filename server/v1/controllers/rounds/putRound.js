@@ -32,9 +32,7 @@ const putRound = {
 			return res.status(404).json({ message: 'Round not found' });
 		}
 		if (round.archived) {
-			return res
-				.status(403)
-				.json({ message: 'Caselist archived, no modifications allowed' });
+			return res.status(403).json({ message: 'Caselist archived, no modifications allowed' });
 		}
 		if (
 			round.created_by_id !== req.user_id &&
@@ -42,8 +40,7 @@ const putRound = {
 			!req.admin
 		) {
 			return res.status(401).json({
-				message:
-					'Permission denied. Rounds can only be modified by their creator or team owner',
+				message: 'Permission denied. Rounds can only be modified by their creator or team owner',
 			});
 		}
 
@@ -57,27 +54,21 @@ const putRound = {
 				const deletedExtension = `-DELETED-v${round.version}${extension}`;
 				const deletedPath = `${config.UPLOAD_DIR}/${round.opensource.replace(extension, deletedExtension)}`;
 				try {
-					await fs.promises.rename(
-						`${config.UPLOAD_DIR}/${round.opensource}`,
-						deletedPath,
-					);
-				} catch (err) {
+					await fs.promises.rename(`${config.UPLOAD_DIR}/${round.opensource}`, deletedPath);
+				} catch {
 					debugLogger.info(`Failed to rename ${round.opensource}`);
 				}
 
 				const body = JSON.stringify({ delete: { id: round.opensource } });
 				try {
-					await fetch(
-						'http://localhost:8983/solr/caselist/update?commit=true',
-						{
-							method: 'POST',
-							headers: {
-								'Content-Type': 'application/json',
-							},
-							body,
+					await fetch('http://localhost:8983/solr/caselist/update?commit=true', {
+						method: 'POST',
+						headers: {
+							'Content-Type': 'application/json',
 						},
-					);
-				} catch (err) {
+						body,
+					});
+				} catch {
 					debugLogger.info(`Failed to remove ${round.opensource} from Solr`);
 				}
 			} else {
@@ -110,7 +101,7 @@ const putRound = {
 						`${config.UPLOAD_DIR}/${round.opensource}`,
 						`${config.UPLOAD_DIR}/${filePath}`,
 					);
-				} catch (err) {
+				} catch {
 					debugLogger.info(`Failed to rename ${round.opensource}`);
 				}
 			}

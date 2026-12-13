@@ -73,7 +73,7 @@ export const ProvideAuth = ({ children }) => {
 				admin: null,
 				userId: null,
 			});
-		} catch (err) {
+		} catch {
 			setUser({
 				loggedIn: false,
 				token: null,
@@ -90,6 +90,7 @@ export const ProvideAuth = ({ children }) => {
 			handleLogin,
 			handleLogout,
 		}),
+		// oxlint-disable-next-line react/memo-dependencies
 		[user],
 	);
 

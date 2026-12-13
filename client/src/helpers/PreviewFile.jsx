@@ -66,11 +66,10 @@ const PreviewFile = () => {
 				<DownloadFile path={path} text="Download" />
 			</div>
 			<p className={styles.note}>
-				Previews do not include formatting, underlining, or highlighting.
-				Download for the full file.
+				Previews do not include formatting, underlining, or highlighting. Download for the full
+				file.
 			</p>
 			<div className={styles.preview}>
-				{/* eslint-disable-next-line react/no-danger */}
 				<div dangerouslySetInnerHTML={{ __html: html }} />
 			</div>
 		</>

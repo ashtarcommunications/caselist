@@ -10,9 +10,7 @@ export const searchLimiter = rateLimiter({
 	max: 4, // limit each user to 4 searches/minute
 	keyGenerator: (req) => (req.user_id ? req.user_id : req.ip),
 	handler: (req, res) => {
-		debugLogger.info(
-			`4 searches/1m rate limit enforced on user ${req.user_id}`,
-		);
+		debugLogger.info(`4 searches/1m rate limit enforced on user ${req.user_id}`);
 		res.status(429).send({
 			message: 'You can only run 4 searches per minute. Wait and try again.',
 		});
@@ -26,6 +24,7 @@ const getSearch = {
 		const shard = req.query.shard?.trim();
 		const like = `%${q}%`;
 
+		// oxlint-disable-next-line unicorn/prefer-regexp-test
 		if (q.match(/[|~^;?!&%$*+=]/)) {
 			return res.status(400).json({ message: 'Invalid search query' });
 		}

@@ -33,9 +33,7 @@ describe('DELETE /v1/caselists/{caselist}/schools/{school}/teams/{team}/cites/{c
 
 	it('should return a 400 for a non-existing cite', async () => {
 		await request(server)
-			.delete(
-				`/v1/caselists/testcaselist/schools/testschool/teams/testteam/cites/3`,
-			)
+			.delete(`/v1/caselists/testcaselist/schools/testschool/teams/testteam/cites/3`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=user'])
 			.expect('Content-Type', /json/)
@@ -44,9 +42,7 @@ describe('DELETE /v1/caselists/{caselist}/schools/{school}/teams/{team}/cites/{c
 
 	it('should return a 403 for an archived cite', async () => {
 		await request(server)
-			.delete(
-				`/v1/caselists/archivedcaselist/schools/archivedschool/teams/archivedteam/cites/3`,
-			)
+			.delete(`/v1/caselists/archivedcaselist/schools/archivedschool/teams/archivedteam/cites/3`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=user'])
 			.expect('Content-Type', /json/)
@@ -55,9 +51,7 @@ describe('DELETE /v1/caselists/{caselist}/schools/{school}/teams/{team}/cites/{c
 
 	it('should allow an admin to delete archived cites', async () => {
 		await request(server)
-			.delete(
-				`/v1/caselists/archivedcaselist/schools/archivedschool/teams/archivedteam/cites/3`,
-			)
+			.delete(`/v1/caselists/archivedcaselist/schools/archivedschool/teams/archivedteam/cites/3`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=admin'])
 			.expect('Content-Type', /json/)
@@ -66,9 +60,7 @@ describe('DELETE /v1/caselists/{caselist}/schools/{school}/teams/{team}/cites/{c
 
 	it('should return a 401 with no authorization cookie', async () => {
 		await request(server)
-			.delete(
-				`/v1/caselists/testcaselist/schools/testschool/teams/testteam/cites/1`,
-			)
+			.delete(`/v1/caselists/testcaselist/schools/testschool/teams/testteam/cites/1`)
 			.set('Accept', 'application/json')
 			.expect('Content-Type', /json/)
 			.expect(401);
@@ -76,9 +68,7 @@ describe('DELETE /v1/caselists/{caselist}/schools/{school}/teams/{team}/cites/{c
 
 	it('should return a 401 for untrusted users', async () => {
 		await request(server)
-			.delete(
-				`/v1/caselists/testcaselist/schools/testschool/teams/testteam/cites/1`,
-			)
+			.delete(`/v1/caselists/testcaselist/schools/testschool/teams/testteam/cites/1`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=untrusted'])
 			.expect('Content-Type', /json/)

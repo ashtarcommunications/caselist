@@ -1,0 +1,13 @@
+{
+	"useTabs": true,
+	"singleQuote": true,
+	"ignorePatterns": [
+		"**/dist/**",
+		"**/coverage/**",
+		"**/vendor/**",
+		"**/build/**",
+		"**/node_modules/**",
+		"**/uploads/**",
+		"**/logs/**"
+	]
+}

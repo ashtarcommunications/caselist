@@ -6,6 +6,7 @@ import SideDropdown from './SideDropdown';
 
 describe('SideDropdown', () => {
 	const mockOnChange = vi.fn();
+
 	it('Renders a side dropdown and triggers the change handler', async () => {
 		render(<SideDropdown onChange={mockOnChange} />);
 		const dropdown = document.querySelector('select');

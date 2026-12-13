@@ -7,7 +7,7 @@ import { wrappedRender as render, screen, waitFor } from '../setupTests';
 import Dropzone from './Dropzone';
 
 describe('Dropzone', () => {
-	it('Renders a dropzone', async () => {
+	it('Renders a dropzone', () => {
 		const mockOnDrop = vi.fn();
 		const Component = () => {
 			const { control } = useForm();
@@ -24,8 +24,6 @@ describe('Dropzone', () => {
 			return <Dropzone processing onDrop={mockOnDrop} control={control} />;
 		};
 		render(<Component />);
-		await waitFor(() =>
-			assert.isOk(screen.queryByTestId('loader'), 'Loader exists'),
-		);
+		await waitFor(() => assert.isOk(screen.queryByTestId('loader'), 'Loader exists'));
 	});
 });

@@ -9,12 +9,7 @@ import OpenEvSidebar from '../openev/OpenEvSidebar';
 
 import styles from './Layout.module.css';
 
-const Layout = ({
-	privateRoute,
-	suppressSidebar = false,
-	openev = false,
-	children,
-}) => {
+const Layout = ({ privateRoute, suppressSidebar = false, openev = false, children }) => {
 	const auth = useAuth();
 
 	return (
@@ -28,13 +23,7 @@ const Layout = ({
 				<div className={styles.main}>
 					{
 						// eslint-disable-next-line no-nested-ternary
-						!privateRoute ? (
-							children
-						) : auth.user?.loggedIn ? (
-							children
-						) : (
-							<Redirect to="/" />
-						)
+						!privateRoute ? children : auth.user?.loggedIn ? children : <Redirect to="/" />
 					}
 				</div>
 			</div>

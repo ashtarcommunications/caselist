@@ -5,9 +5,7 @@ import server from '../../../index.js';
 describe('GET /v1/caselists/{caselist}/schools/{school}/teams/{team}/history', () => {
 	it('should return a list of history for a team', async () => {
 		const res = await request(server)
-			.get(
-				`/v1/caselists/testcaselist/schools/testschool/teams/testteam/history`,
-			)
+			.get(`/v1/caselists/testcaselist/schools/testschool/teams/testteam/history`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=user'])
 			.expect('Content-Type', /json/)
@@ -21,9 +19,7 @@ describe('GET /v1/caselists/{caselist}/schools/{school}/teams/{team}/history', (
 
 	it('should return a 401 with no authorization cookie', async () => {
 		await request(server)
-			.get(
-				`/v1/caselists/testcaselist/schools/testschool/teams/testteam/history`,
-			)
+			.get(`/v1/caselists/testcaselist/schools/testschool/teams/testteam/history`)
 			.set('Accept', 'application/json')
 			.expect('Content-Type', /json/)
 			.expect(401);

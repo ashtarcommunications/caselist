@@ -2,12 +2,7 @@ import React from 'react';
 import { assert } from 'vitest';
 import { startOfYear } from '@speechanddebate/nsda-js-utils';
 
-import {
-	wrappedRender as render,
-	screen,
-	fireEvent,
-	waitFor,
-} from '../setupTests';
+import { wrappedRender as render, screen, fireEvent, waitFor } from '../setupTests';
 import { addOpenEvFile } from '../helpers/api.js';
 
 import OpenEvUpload from './OpenEvUpload';
@@ -18,24 +13,14 @@ describe('Open Ev Upload', () => {
 			route: '/openev/:year',
 			path: `/openev/${startOfYear()}`,
 		});
-		await waitFor(() =>
-			assert.isOk(screen.queryByText(/Upload a file/), 'Heading exists'),
-		);
+		await waitFor(() => assert.isOk(screen.queryByText(/Upload a file/), 'Heading exists'));
 
 		const title = document.querySelector('input[name="title"');
 		fireEvent.change(title, { target: { value: 'test title' } });
-		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText(/title case/),
-				'Title case warning exists',
-			),
-		);
+		await waitFor(() => assert.isOk(screen.queryByText(/title case/), 'Title case warning exists'));
 		fireEvent.change(title, { target: { value: '!error!' } });
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText(/letters and numbers/),
-				'Alphanumeric warning exists',
-			),
+			assert.isOk(screen.queryByText(/letters and numbers/), 'Alphanumeric warning exists'),
 		);
 		fireEvent.change(title, { target: { value: 'Test Title' } });
 		assert.strictEqual(title.value, 'Test Title', 'Correct title input value');
@@ -47,21 +32,14 @@ describe('Open Ev Upload', () => {
 		const lab = document.querySelector('input[name="lab"');
 		fireEvent.change(lab, { target: { value: '!error!' } });
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText(/letters and numbers/),
-				'Alphanumeric warning exists',
-			),
+			assert.isOk(screen.queryByText(/letters and numbers/), 'Alphanumeric warning exists'),
 		);
 		fireEvent.change(lab, { target: { value: 'ab' } });
-		await waitFor(() =>
-			assert.isOk(screen.queryByText(/all caps/), 'All Caps warning exists'),
-		);
+		await waitFor(() => assert.isOk(screen.queryByText(/all caps/), 'All Caps warning exists'));
 		fireEvent.change(lab, { target: { value: 'AB' } });
 		assert.strictEqual(lab.value, 'AB', 'Correct lab input value');
 
-		await waitFor(() =>
-			assert.isOk(screen.queryByText(/Affirmatives/), 'Tag checkboxes exist'),
-		);
+		await waitFor(() => assert.isOk(screen.queryByText(/Affirmatives/), 'Tag checkboxes exist'));
 
 		const dropzone = document.querySelector('div[class*="dropzone"] input');
 		const file = new File(['file'], 'test.docx', { type: 'text/plain' });
@@ -69,46 +47,25 @@ describe('Open Ev Upload', () => {
 		fireEvent.drop(dropzone);
 		await waitFor(() => assert.isOk(dropzone.files, 'Dropzone has files'));
 		await waitFor(() =>
-			assert.isNotOk(
-				document.querySelector('.dropzone input'),
-				'Dropzone is gone',
-			),
+			assert.isNotOk(document.querySelector('.dropzone input'), 'Dropzone is gone'),
 		);
 
 		await waitFor(() => assert.isOk(dropzone.files, 'Dropzone has files'));
-		await waitFor(() =>
-			assert.isOk(screen.queryByText(/test.docx/), 'Uploaded file listed'),
-		);
-		const renamed = new RegExp(
-			`Test Title - CNDI ${startOfYear()} AB.docx`,
-			'g',
-		);
-		await waitFor(() =>
-			assert.isOk(screen.queryByText(renamed), 'Renamed filename'),
-		);
+		await waitFor(() => assert.isOk(screen.queryByText(/test.docx/), 'Uploaded file listed'));
+		const renamed = new RegExp(`Test Title - CNDI ${startOfYear()} AB.docx`, 'g');
+		await waitFor(() => assert.isOk(screen.queryByText(renamed), 'Renamed filename'));
 
 		const button = document.querySelector('button[type="submit"]');
 		button.disabled = false;
 		fireEvent.click(button);
 		await waitFor(() =>
-			assert.strictEqual(
-				addOpenEvFile.mock.calls.length,
-				1,
-				'Submitted the form',
-			),
+			assert.strictEqual(addOpenEvFile.mock.calls.length, 1, 'Submitted the form'),
 		);
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText(/Successfully added file/),
-				'Success notification',
-			),
+			assert.isOk(screen.queryByText(/Successfully added file/), 'Success notification'),
 		);
-		await waitFor(() =>
-			assert.isNotOk(screen.queryByText(/test.docx/), 'Uploaded file reset'),
-		);
-		await waitFor(() =>
-			assert.isOk(screen.queryByText(/Drag and drop/), 'Dropzone appears'),
-		);
+		await waitFor(() => assert.isNotOk(screen.queryByText(/test.docx/), 'Uploaded file reset'));
+		await waitFor(() => assert.isOk(screen.queryByText(/Drag and drop/), 'Dropzone appears'));
 	});
 
 	it('Displays an error message on failure', async () => {
@@ -134,10 +91,7 @@ describe('Open Ev Upload', () => {
 		Object.defineProperty(dropzone, 'files', { value: [file] });
 		fireEvent.drop(dropzone);
 		await waitFor(() =>
-			assert.isNotOk(
-				document.querySelector('.dropzone input'),
-				'Dropzone is gone',
-			),
+			assert.isNotOk(document.querySelector('.dropzone input'), 'Dropzone is gone'),
 		);
 
 		await waitFor(() => assert.isOk(dropzone.files, 'Dropzone has files'));
@@ -146,10 +100,7 @@ describe('Open Ev Upload', () => {
 		button.disabled = false;
 		fireEvent.click(button);
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText(/Failed to add file/),
-				'Failure notification exists',
-			),
+			assert.isOk(screen.queryByText(/Failed to add file/), 'Failure notification exists'),
 		);
 	});
 

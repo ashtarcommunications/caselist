@@ -37,59 +37,51 @@ export const fetchBase = async (path, options = {}, body = {}) => {
 	}
 };
 
-export const login = async (username, password, remember) => {
-	return fetchBase(
-		`login`,
-		{ method: 'POST' },
-		{ username, password, remember },
-	);
+export const login = (username, password, remember) => {
+	return fetchBase(`login`, { method: 'POST' }, { username, password, remember });
 };
 
-export const loadCaselists = async (archived) => {
+export const loadCaselists = (archived) => {
 	return fetchBase(`caselists?archived=${archived ? 'true' : 'false'}`);
 };
 
-export const loadCaselist = async (caselist) => {
+export const loadCaselist = (caselist) => {
 	return fetchBase(`caselists/${caselist}`);
 };
 
-export const loadRecent = async (caselist) => {
+export const loadRecent = (caselist) => {
 	return fetchBase(`caselists/${caselist}/recent`);
 };
 
-export const loadDownloads = async (caselist) => {
+export const loadDownloads = (caselist) => {
 	return fetchBase(`caselists/${caselist}/downloads`);
 };
 
-export const loadSchools = async (caselist) => {
+export const loadSchools = (caselist) => {
 	return fetchBase(`caselists/${caselist}/schools`);
 };
 
-export const addSchool = async (caselist, school) => {
+export const addSchool = (caselist, school) => {
 	return fetchBase(`caselists/${caselist}/schools`, { method: 'POST' }, school);
 };
 
-export const loadSchool = async (caselist, school) => {
+export const loadSchool = (caselist, school) => {
 	return fetchBase(`caselists/${caselist}/schools/${school}`);
 };
 
-export const loadSchoolHistory = async (caselist, school) => {
+export const loadSchoolHistory = (caselist, school) => {
 	return fetchBase(`caselists/${caselist}/schools/${school}/history`);
 };
 
-export const loadTeams = async (caselist, school) => {
+export const loadTeams = (caselist, school) => {
 	return fetchBase(`caselists/${caselist}/schools/${school}/teams`);
 };
 
-export const addTeam = async (caselist, school, team) => {
-	return fetchBase(
-		`caselists/${caselist}/schools/${school}/teams`,
-		{ method: 'POST' },
-		team,
-	);
+export const addTeam = (caselist, school, team) => {
+	return fetchBase(`caselists/${caselist}/schools/${school}/teams`, { method: 'POST' }, team);
 };
 
-export const updateTeam = async (caselist, school, team, updates) => {
+export const updateTeam = (caselist, school, team, updates) => {
 	return fetchBase(
 		`caselists/${caselist}/schools/${school}/teams/${team}`,
 		{ method: 'PATCH' },
@@ -97,29 +89,27 @@ export const updateTeam = async (caselist, school, team, updates) => {
 	);
 };
 
-export const loadTeam = async (caselist, school, team) => {
+export const loadTeam = (caselist, school, team) => {
 	return fetchBase(`caselists/${caselist}/schools/${school}/teams/${team}`);
 };
 
-export const deleteTeam = async (caselist, school, team) => {
+export const deleteTeam = (caselist, school, team) => {
 	return fetchBase(`caselists/${caselist}/schools/${school}/teams/${team}`, {
 		method: 'DELETE',
 	});
 };
 
-export const loadTeamHistory = async (caselist, school, team) => {
-	return fetchBase(
-		`caselists/${caselist}/schools/${school}/teams/${team}/history`,
-	);
+export const loadTeamHistory = (caselist, school, team) => {
+	return fetchBase(`caselists/${caselist}/schools/${school}/teams/${team}/history`);
 };
 
-export const loadRounds = async (caselist, school, team, side) => {
+export const loadRounds = (caselist, school, team, side) => {
 	return fetchBase(
 		`caselists/${caselist}/schools/${school}/teams/${team}/rounds?side=${side || ''}`,
 	);
 };
 
-export const addRound = async (caselist, school, team, round) => {
+export const addRound = (caselist, school, team, round) => {
 	return fetchBase(
 		`caselists/${caselist}/schools/${school}/teams/${team}/rounds`,
 		{ method: 'POST' },
@@ -127,13 +117,11 @@ export const addRound = async (caselist, school, team, round) => {
 	);
 };
 
-export const loadRound = async (caselist, school, team, round) => {
-	return fetchBase(
-		`caselists/${caselist}/schools/${school}/teams/${team}/rounds/${round}`,
-	);
+export const loadRound = (caselist, school, team, round) => {
+	return fetchBase(`caselists/${caselist}/schools/${school}/teams/${team}/rounds/${round}`);
 };
 
-export const updateRound = async (caselist, school, team, round, body) => {
+export const updateRound = (caselist, school, team, round, body) => {
 	return fetchBase(
 		`caselists/${caselist}/schools/${school}/teams/${team}/rounds/${round}`,
 		{ method: 'PUT' },
@@ -141,14 +129,13 @@ export const updateRound = async (caselist, school, team, round, body) => {
 	);
 };
 
-export const deleteRound = async (caselist, school, team, round) => {
-	return fetchBase(
-		`caselists/${caselist}/schools/${school}/teams/${team}/rounds/${round}`,
-		{ method: 'DELETE' },
-	);
+export const deleteRound = (caselist, school, team, round) => {
+	return fetchBase(`caselists/${caselist}/schools/${school}/teams/${team}/rounds/${round}`, {
+		method: 'DELETE',
+	});
 };
 
-export const addCite = async (caselist, school, team, cite) => {
+export const addCite = (caselist, school, team, cite) => {
 	return fetchBase(
 		`caselists/${caselist}/schools/${school}/teams/${team}/cites`,
 		{ method: 'POST' },
@@ -156,48 +143,47 @@ export const addCite = async (caselist, school, team, cite) => {
 	);
 };
 
-export const loadCites = async (caselist, school, team, side) => {
+export const loadCites = (caselist, school, team, side) => {
 	return fetchBase(
 		`caselists/${caselist}/schools/${school}/teams/${team}/cites?side=${side || ''}`,
 	);
 };
 
-export const deleteCite = async (caselist, school, team, cite) => {
-	return fetchBase(
-		`caselists/${caselist}/schools/${school}/teams/${team}/cites/${cite}`,
-		{ method: 'DELETE' },
-	);
+export const deleteCite = (caselist, school, team, cite) => {
+	return fetchBase(`caselists/${caselist}/schools/${school}/teams/${team}/cites/${cite}`, {
+		method: 'DELETE',
+	});
 };
 
-export const loadTabroomChapters = async () => {
+export const loadTabroomChapters = () => {
 	return fetchBase(`tabroom/chapters`);
 };
 
-export const loadTabroomRounds = async (slug) => {
+export const loadTabroomRounds = (slug) => {
 	return fetchBase(`tabroom/rounds?slug=${slug}`);
 };
 
-export const loadTabroomStudents = async () => {
+export const loadTabroomStudents = () => {
 	return fetchBase(`tabroom/students`);
 };
 
-export const addTabroomLink = async (slug) => {
+export const addTabroomLink = (slug) => {
 	return fetchBase(`tabroom/link`, { method: 'POST' }, { slug });
 };
 
-export const loadOpenEvFiles = async (year) => {
+export const loadOpenEvFiles = (year) => {
 	return fetchBase(`openev?year=${year}`);
 };
 
-export const addOpenEvFile = async (file) => {
+export const addOpenEvFile = (file) => {
 	return fetchBase(`openev`, { method: 'POST' }, file);
 };
 
-export const deleteOpenEvFile = async (id) => {
+export const deleteOpenEvFile = (id) => {
 	return fetchBase(`openev/${id}`, { method: 'DELETE' });
 };
 
-export const downloadFile = async (path) => {
+export const downloadFile = (path) => {
 	return fetchBase(`download?path=${encodeURIComponent(path)}`, {
 		raw: true,
 		maxRetries: 1,
@@ -205,7 +191,7 @@ export const downloadFile = async (path) => {
 	});
 };
 
-export const loadSearch = async (q, shard) => {
+export const loadSearch = (q, shard) => {
 	return fetchBase(`search?q=${encodeURI(q)}&shard=${encodeURI(shard)}`, {
 		maxRetries: 1,
 	});

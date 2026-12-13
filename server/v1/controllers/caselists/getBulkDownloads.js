@@ -18,9 +18,7 @@ const getBulkDownloads = {
 		try {
 			const data = await client.send(command);
 
-			const filelist = data.Contents.filter(
-				(f) => f.Key !== `weekly/${req.params.caselist}`,
-			)
+			const filelist = data.Contents.filter((f) => f.Key !== `weekly/${req.params.caselist}`)
 				.filter((f) => f.Key.slice(-4) === '.zip')
 				.map((f) => f.Key?.split('/')?.pop());
 
@@ -30,7 +28,7 @@ const getBulkDownloads = {
 					url: `https://${config.S3_BUCKET}.${config.S3_ENDPOINT}/weekly/${req.params.caselist}/${f}`,
 				});
 			});
-		} catch (err) {
+		} catch {
 			return res.status(500).json('Failed to retrieve bulk downloads');
 		}
 

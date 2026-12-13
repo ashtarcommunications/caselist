@@ -22,11 +22,13 @@ import DownloadFile from '../helpers/DownloadFile';
 
 import styles from './RoundsTable.module.css';
 
+const defaultRounds = [];
+
 const RoundsTable = ({
 	loading = false,
 	event,
 	archived = false,
-	rounds = [],
+	rounds = defaultRounds,
 	handleDeleteRoundConfirm,
 	handleToggleAll,
 	handleToggleReport,
@@ -69,9 +71,7 @@ const RoundsTable = ({
 				accessor: 'round',
 				Cell: (row) => {
 					const createdAt = moment(row.row?.original?.created_at).format('l');
-					return (
-						<span title={`Created ${createdAt}`}>{roundName(row.value)}</span>
-					);
+					return <span title={`Created ${createdAt}`}>{roundName(row.value)}</span>;
 				},
 			},
 			{
@@ -117,9 +117,7 @@ const RoundsTable = ({
 									<FontAwesomeIcon
 										className="togglereport"
 										data-testid="togglereport"
-										icon={
-											row.row?.original?.reportopen ? faAngleDown : faAngleUp
-										}
+										icon={row.row?.original?.reportopen ? faAngleDown : faAngleUp}
 										id={row.row?.original?.round_id}
 										onClick={(e) => handleToggleReport(e)}
 									/>
@@ -160,11 +158,7 @@ const RoundsTable = ({
 								</>
 							)}
 							{row.row?.original?.video && (
-								<a
-									href={row.row?.original?.video}
-									target="_blank"
-									rel="noopener noreferrer"
-								>
+								<a href={row.row?.original?.video} target="_blank" rel="noopener noreferrer">
 									<FontAwesomeIcon
 										icon={faVideo}
 										title="Video"
@@ -199,9 +193,7 @@ const RoundsTable = ({
 
 					return canModify ? (
 						<>
-							<Link
-								to={`/${caselist}/${school}/${team}/edit/${row.row?.original?.round_id}`}
-							>
+							<Link to={`/${caselist}/${school}/${team}/edit/${row.row?.original?.round_id}`}>
 								<FontAwesomeIcon
 									className={styles.edit}
 									data-testid="edit"
@@ -265,14 +257,8 @@ const RoundsTable = ({
 								<span>Round: {row.row?.original?.round}</span>
 								{canModify && (
 									<>
-										<Link
-											to={`/${caselist}/${school}/${team}/edit/${row.row?.original?.round_id}`}
-										>
-											<FontAwesomeIcon
-												className={styles.edit}
-												title="Edit round"
-												icon={faEdit}
-											/>
+										<Link to={`/${caselist}/${school}/${team}/edit/${row.row?.original?.round_id}`}>
+											<FontAwesomeIcon className={styles.edit} title="Edit round" icon={faEdit} />
 										</Link>
 										<FontAwesomeIcon
 											className={styles.trash}
@@ -296,11 +282,7 @@ const RoundsTable = ({
 											target="_blank"
 											rel="noopener noreferrer"
 										>
-											<FontAwesomeIcon
-												icon={faEye}
-												title="Preview"
-												className={styles.preview}
-											/>
+											<FontAwesomeIcon icon={faEye} title="Preview" className={styles.preview} />
 										</a>
 									)}
 								</p>
@@ -308,16 +290,8 @@ const RoundsTable = ({
 							{row.row?.original?.video && (
 								<p>
 									<span>Video:</span>
-									<a
-										href={row.row?.original?.video}
-										target="_blank"
-										rel="noopener noreferrer"
-									>
-										<FontAwesomeIcon
-											icon={faVideo}
-											title="Video"
-											className={styles.video}
-										/>
+									<a href={row.row?.original?.video} target="_blank" rel="noopener noreferrer">
+										<FontAwesomeIcon icon={faVideo} title="Video" className={styles.video} />
 									</a>
 								</p>
 							)}

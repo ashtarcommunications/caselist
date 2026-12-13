@@ -50,7 +50,7 @@ const Sidebar = () => {
 					?.filter((f) => t[f] === true)
 					?.forEach((ft) => tags.push(ft));
 			}
-		} catch (err) {
+		} catch {
 			// Ignore
 		}
 		return true;
@@ -63,20 +63,12 @@ const Sidebar = () => {
 	}
 
 	return (
-		<div
-			className={`${styles.sidebar} ${!visible ? styles['sidebar-collapsed'] : undefined}`}
-		>
+		<div className={`${styles.sidebar} ${!visible ? styles['sidebar-collapsed'] : undefined}`}>
 			{/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
-			<div
-				className={styles.toggle}
-				onClick={handleToggleVisible}
-				title="Click to toggle sidebar"
-			>
+			<div className={styles.toggle} onClick={handleToggleVisible} title="Click to toggle sidebar">
 				<span>{visible ? '«' : '»'}</span>
 			</div>
-			<div
-				className={!visible ? styles['sidebar-contents-collapsed'] : undefined}
-			>
+			<div className={!visible ? styles['sidebar-contents-collapsed'] : undefined}>
 				<h2>
 					<span>Files By Camp ({year || startOfYear()}) </span>
 				</h2>
@@ -86,9 +78,7 @@ const Sidebar = () => {
 							{camps.map((c) => {
 								return (
 									<li key={c}>
-										<Link to={`/openev/${year || startOfYear()}/${c}`}>
-											{campAbbreviations[c]}
-										</Link>
+										<Link to={`/openev/${year || startOfYear()}/${c}`}>{campAbbreviations[c]}</Link>
 									</li>
 								);
 							})}
@@ -105,9 +95,7 @@ const Sidebar = () => {
 							{tags.map((t) => {
 								return (
 									<li key={t}>
-										<Link to={`/openev/${year || startOfYear()}/${t}`}>
-											{tagAbbreviations[t]}
-										</Link>
+										<Link to={`/openev/${year || startOfYear()}/${t}`}>{tagAbbreviations[t]}</Link>
 									</li>
 								);
 							})}

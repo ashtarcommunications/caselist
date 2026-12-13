@@ -5,9 +5,7 @@ import server from '../../../index.js';
 describe('GET /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds/{round}', () => {
 	it('should return caselist data', async () => {
 		const res = await request(server)
-			.get(
-				`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds/1`,
-			)
+			.get(`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds/1`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=user'])
 			.expect('Content-Type', /json/)
@@ -27,18 +25,12 @@ describe('GET /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds/{rou
 		assert.property(res.body, 'tourn_id', 'tourn_id property');
 		assert.property(res.body, 'external_id', 'external_id property');
 		assert.property(res.body, 'created_by_id', 'created_by_id property');
-		assert.property(
-			res.body,
-			'team_created_by_id',
-			'team_created_by_id property',
-		);
+		assert.property(res.body, 'team_created_by_id', 'team_created_by_id property');
 	});
 
 	it('should return a 404 on a missing round', async () => {
 		await request(server)
-			.get(
-				`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds/4`,
-			)
+			.get(`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds/4`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=user'])
 			.expect('Content-Type', /json/)
@@ -47,9 +39,7 @@ describe('GET /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds/{rou
 
 	it('should return a 401 with no authorization cookie', async () => {
 		await request(server)
-			.get(
-				`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds/1`,
-			)
+			.get(`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds/1`)
 			.set('Accept', 'application/json')
 			.expect('Content-Type', /json/)
 			.expect(401);

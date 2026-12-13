@@ -97,7 +97,7 @@ describe('POST /v1/openev', () => {
 			await fs.promises.rm(
 				`${config.UPLOAD_DIR}/openev/${startOfYear()}/CNDI/Test - CNDI ${startOfYear()} Lab.docx`,
 			);
-		} catch (err) {
+		} catch {
 			// Do nothing
 		}
 	});

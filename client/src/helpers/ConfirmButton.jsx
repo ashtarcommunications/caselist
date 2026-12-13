@@ -3,12 +3,7 @@ import PropTypes from 'prop-types';
 
 import styles from './ConfirmButton.module.css';
 
-const ConfirmButton = ({
-	message = 'Are you sure?',
-	handler,
-	dismiss,
-	requireInput = false,
-}) => {
+const ConfirmButton = ({ message = 'Are you sure?', handler, dismiss, requireInput = false }) => {
 	const [confirm, setConfirm] = useState('');
 
 	const handleChangeConfirm = (e) => {
@@ -48,11 +43,7 @@ const ConfirmButton = ({
 				>
 					Confirm
 				</button>
-				<button
-					type="button"
-					className={`${styles.cancel} pure-button`}
-					onClick={dismiss}
-				>
+				<button type="button" className={`${styles.cancel} pure-button`} onClick={dismiss}>
 					Cancel
 				</button>
 			</div>

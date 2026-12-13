@@ -44,7 +44,6 @@ Dropzone.propTypes = {
 	name: PropTypes.string,
 	processing: PropTypes.bool,
 	onDrop: PropTypes.func.isRequired,
-	// eslint-disable-next-line react/forbid-prop-types
 	control: PropTypes.object,
 };
 

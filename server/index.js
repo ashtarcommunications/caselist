@@ -17,19 +17,17 @@ import apiDoc from './v1/routes/api-doc.js';
 import paths from './v1/routes/paths.js';
 import errorHandler from './v1/helpers/error.js';
 import auth from './v1/helpers/auth.js';
-import {
-	debugLogger,
-	requestLogger,
-	errorLogger,
-} from './v1/helpers/logger.js';
+import { debugLogger, requestLogger, errorLogger } from './v1/helpers/logger.js';
 import { setupMocks } from './tests/mocks.js';
 import { deleteIndex } from './v1/controllers/search/deleteIndex.js';
 import { buildIndex } from './v1/controllers/search/buildIndex.js';
 import { weeklyArchives } from './v1/controllers/download/weeklyArchives.js';
 import { deleteSessions } from './v1/controllers/login/deleteSessions.js';
 
+// oxlint-disable unicorn/prefer-import-meta-properties
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+// oxlint-endable unicorn/prefer-import-meta-properties
 
 const app = express();
 
@@ -94,10 +92,7 @@ app.use((req, res, next) => {
 	const allowedOrigin = req.get('Origin') || '*';
 	res.header('Access-Control-Allow-Origin', allowedOrigin);
 	res.header('Access-Control-Allow-Credentials', true);
-	res.header(
-		'Access-Control-Allow-Methods',
-		'GET, POST, PUT, PATCH, DELETE, OPTIONS',
-	);
+	res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
 	res.header(
 		'Access-Control-Allow-Headers',
 		'Origin, X-Requested-With, Content-Type, Accept, Authorization',
@@ -145,9 +140,7 @@ const getLimiter = rateLimiter({
 	max: config.GET_RATE_MAX || 2000, // limit each user to 2000 requests per windowMs
 	keyGenerator: (req) => (req.user_id ? req.user_id : req.ip),
 	handler: (req, res) => {
-		debugLogger.info(
-			`2000 requests/15m rate limit enforced on user ${req.user_id || req.ip}`,
-		);
+		debugLogger.info(`2000 requests/15m rate limit enforced on user ${req.user_id || req.ip}`);
 		res.status(429).send({
 			message:
 				'You have exceeded the allowed number of page views per 15 minutes. Wait and try again.',
@@ -165,9 +158,7 @@ const modificationLimiter = rateLimiter({
 	max: config.MODIFICATION_RATE_MAX || 5, // limit each user to 5 modifications/minute
 	keyGenerator: (req) => (req.user_id ? req.user_id : req.ip),
 	handler: (req, res) => {
-		debugLogger.info(
-			`5 modifications/1m rate limit enforced on user ${req.user_id || req.ip}`,
-		);
+		debugLogger.info(`5 modifications/1m rate limit enforced on user ${req.user_id || req.ip}`);
 		res.status(429).send({
 			message:
 				'You have exceeded the allowed number of modifications per minute. Wait and try again.',
@@ -190,12 +181,9 @@ const superModificationLimiter = rateLimiter({
 		message: 'You have exceeded the allowed number of modifications per day',
 	},
 	handler: (req, res) => {
-		debugLogger.info(
-			`250 modifications/1d rate limit enforced on user ${req.user_id || req.ip}`,
-		);
+		debugLogger.info(`250 modifications/1d rate limit enforced on user ${req.user_id || req.ip}`);
 		res.status(429).send({
-			message:
-				'You have exceeded the allowed number of modifications per day. Wait and try again.',
+			message: 'You have exceeded the allowed number of modifications per day. Wait and try again.',
 		});
 	},
 	skip: (req) =>
@@ -207,9 +195,7 @@ const superModificationLimiter = rateLimiter({
 });
 
 // Parse body and cookies
-app.use(
-	bodyParser.json({ type: ['json', 'application/*json'], limit: '10mb' }),
-);
+app.use(bodyParser.json({ type: ['json', 'application/*json'], limit: '10mb' }));
 app.use(bodyParser.text({ type: '*/*', limit: '10mb' }));
 app.use(cookieParser());
 

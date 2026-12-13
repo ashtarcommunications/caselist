@@ -10,12 +10,9 @@ export const loginLimiter = rateLimiter({
 	max: 20, // limit each user to 20 login attempts/minute
 	keyGenerator: (req) => (req.user_id ? req.user_id : req.ip),
 	handler: (req, res) => {
-		debugLogger.info(
-			`20 login attempts/1m rate limit enforced on user ${req.user_id || req.ip}`,
-		);
+		debugLogger.info(`20 login attempts/1m rate limit enforced on user ${req.user_id || req.ip}`);
 		res.status(429).send({
-			message:
-				'You can only attempt to login 20 times per minute. Wait and try again.',
+			message: 'You can only attempt to login 20 times per minute. Wait and try again.',
 		});
 	},
 	skip: (req) => req.method === 'OPTIONS',
@@ -49,8 +46,7 @@ const postLogin = {
 			} catch (err) {
 				debugLogger.error(`Error connecting to Tabroom: ${err}`);
 				return res.status(500).json({
-					message:
-						'Error logging in via Tabroom, the authentication service may not be responding',
+					message: 'Error logging in via Tabroom, the authentication service may not be responding',
 				});
 			}
 		}

@@ -20,18 +20,13 @@ const OpenEvHome = () => {
 	const auth = useAuth();
 
 	if (openEvFiles.message) {
-		return (
-			<Error
-				statusCode={openEvFiles.statusCode}
-				message={openEvFiles.message}
-			/>
-		);
+		return <Error statusCode={openEvFiles.statusCode} message={openEvFiles.message} />;
 	}
 
 	let heading = `All ${year || startOfYear()} Open Evidence Files`;
 	let filteredFiles;
 	if (tag) {
-		if (Object.keys(campAbbreviations).indexOf(tag) > -1) {
+		if (Object.keys(campAbbreviations).includes(tag)) {
 			heading = `${year} ${campAbbreviations[tag]}`;
 			filteredFiles = openEvFiles.filter((f) => f.camp === tag);
 		} else {
@@ -49,44 +44,29 @@ const OpenEvHome = () => {
 					<h2>Welcome to the NDCA&apos;s Open Ev Project</h2>
 
 					<p>
-						This a collection of files freely shared by the summer debate camps.
-						Anyone can download these files, free of charge. Use them to teach
-						debate, compete, or learn about the topic.
+						This a collection of files freely shared by the summer debate camps. Anyone can download
+						these files, free of charge. Use them to teach debate, compete, or learn about the
+						topic.
 					</p>
 
 					<p>
 						<span>If you appreciate this resource, please consider </span>
-						<a
-							href="https://paperlessdebate.com/donate"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
+						<a href="https://paperlessdebate.com/donate" target="_blank" rel="noopener noreferrer">
 							donating
 						</a>
 						<span> or becoming a member of the </span>
-						<a
-							href="https://debatecoaches.org"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
+						<a href="https://debatecoaches.org" target="_blank" rel="noopener noreferrer">
 							NDCA.{' '}
 						</a>
-						<span>
-							Modest membership dues provide the financial support needed to{' '}
-						</span>
-						<span>
-							maintain this resource as a freely-available service to the{' '}
-						</span>
+						<span>Modest membership dues provide the financial support needed to </span>
+						<span>maintain this resource as a freely-available service to the </span>
 						<span>community.</span>
 					</p>
 				</>
 			)}
 			<h2>{heading}</h2>
 			{!tag && auth.user?.admin && (
-				<Link
-					to={`/openev/${year || startOfYear()}/upload`}
-					className={styles.add}
-				>
+				<Link to={`/openev/${year || startOfYear()}/upload`} className={styles.add}>
 					<button type="button" className="pure-button">
 						<FontAwesomeIcon icon={faPlus} />
 						<span> Add File</span>

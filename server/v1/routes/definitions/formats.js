@@ -1,5 +1,3 @@
-/* eslint-disable import/prefer-default-export */
-
 // From https://coderwall.com/p/jmarug/regex-to-check-for-valid-mysql-datetime-format
 // Accepts both YYYY-MM-DD and YYYY-MM-DD HH:mm:ss
 export const mysqlDate =

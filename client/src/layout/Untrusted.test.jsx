@@ -8,8 +8,6 @@ describe('Untrusted', () => {
 	it('Renders an untrusted message', async () => {
 		render(<Untrusted />);
 
-		await waitFor(() =>
-			assert.isOk(screen.queryByText('Account Untrusted'), 'Message exists'),
-		);
+		await waitFor(() => assert.isOk(screen.queryByText('Account Untrusted'), 'Message exists'));
 	});
 });

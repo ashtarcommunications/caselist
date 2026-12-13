@@ -54,12 +54,7 @@ const HistoryTable = ({ type = 'school' }) => {
 
 	return (
 		<div>
-			<Table
-				columns={columns}
-				data={data}
-				noDataText="No history found"
-				loading={fetching}
-			/>
+			<Table columns={columns} data={data} noDataText="No history found" loading={fetching} />
 		</div>
 	);
 };

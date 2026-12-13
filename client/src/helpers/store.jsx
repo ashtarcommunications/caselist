@@ -1,22 +1,10 @@
 /* istanbul ignore file */
-import React, {
-	createContext,
-	useState,
-	useContext,
-	useCallback,
-	useMemo,
-} from 'react';
+import React, { createContext, useState, useContext, useCallback, useMemo } from 'react';
 import PropTypes from 'prop-types';
 import { sortBy } from 'lodash';
 import { startOfYear } from '@speechanddebate/nsda-js-utils';
 
-import {
-	loadCaselist,
-	loadSchools,
-	loadSchool,
-	loadTeams,
-	loadOpenEvFiles,
-} from './api.js';
+import { loadCaselist, loadSchools, loadSchool, loadTeams, loadOpenEvFiles } from './api.js';
 
 // Create a context for the store
 export const StoreContext = createContext();
@@ -41,9 +29,7 @@ export const ProvideStore = ({ children }) => {
 		try {
 			if (caselist) {
 				const schoolList = (await loadSchools(caselist)) || [];
-				schoolList?.sort((a, b) =>
-					a.display_name?.localeCompare(b.display_name),
-				);
+				schoolList?.sort((a, b) => a.display_name?.localeCompare(b.display_name));
 				setSchools(schoolList || []);
 			}
 		} catch (err) {
@@ -79,7 +65,7 @@ export const ProvideStore = ({ children }) => {
 			}
 
 			setTeams(sortedTeams);
-		} catch (err) {
+		} catch {
 			setTeams([]);
 		}
 	}, []);
@@ -90,7 +76,7 @@ export const ProvideStore = ({ children }) => {
 			let files = await loadOpenEvFiles(year || startOfYear());
 			files = sortBy(files, 'name');
 			setOpenEvFiles(files);
-		} catch (err) {
+		} catch {
 			setOpenEvFiles([]);
 		}
 	}, []);
@@ -122,9 +108,7 @@ export const ProvideStore = ({ children }) => {
 		],
 	);
 
-	return (
-		<StoreContext.Provider value={store}>{children}</StoreContext.Provider>
-	);
+	return <StoreContext.Provider value={store}>{children}</StoreContext.Provider>;
 };
 
 ProvideStore.propTypes = {

@@ -27,9 +27,7 @@ const deleteTeam = {
 			return res.status(400).json({ message: 'Team not found' });
 		}
 		if (team.archived && !req.admin) {
-			return res
-				.status(403)
-				.json({ message: 'Caselist archived, no modifications allowed' });
+			return res.status(403).json({ message: 'Caselist archived, no modifications allowed' });
 		}
 		if (
 			team.created_by_id !== req.user_id &&
@@ -37,8 +35,7 @@ const deleteTeam = {
 			!req.admin
 		) {
 			return res.status(401).json({
-				message:
-					'Permission denied. Teams can only be deleted by their creator or school owner',
+				message: 'Permission denied. Teams can only be deleted by their creator or school owner',
 			});
 		}
 
@@ -86,20 +83,15 @@ const deleteTeam = {
             WHERE R.team_id = ${parseInt(team.team_id)}
         `);
 
-		/* eslint-disable no-restricted-syntax */
-		/* eslint-disable no-await-in-loop */
-		/* eslint-disable no-loop-func */
+		/* oxlint-disable no-await-in-loop */
 		for (const r of rounds) {
 			if (r.opensource) {
 				const extension = path.extname(r.opensource);
 				const deletedExtension = `-DELETED-v${r.version}${extension}`;
 				const deletedPath = `${config.UPLOAD_DIR}/${r.opensource.replace(extension, deletedExtension)}`;
 				try {
-					await fs.promises.rename(
-						`${config.UPLOAD_DIR}/${r.opensource}`,
-						deletedPath,
-					);
-				} catch (err) {
+					await fs.promises.rename(`${config.UPLOAD_DIR}/${r.opensource}`, deletedPath);
+				} catch {
 					debugLogger.info(`Failed to rename ${r.opensource}`);
 				}
 			}
@@ -229,9 +221,7 @@ const deleteTeam = {
 				},
 				body: JSON.stringify({ delete: { query: `team_id:${team.team_id}` } }),
 			});
-			solrLogger.info(
-				`Removed open source and cites for team ${team.team_id} from Solr`,
-			);
+			solrLogger.info(`Removed open source and cites for team ${team.team_id} from Solr`);
 		} catch (err) {
 			solrLogger.info(
 				`Failed to remove open source and cites for team ${team.team_id} from Solr: ${err.message}`,

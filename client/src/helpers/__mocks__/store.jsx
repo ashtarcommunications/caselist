@@ -80,9 +80,7 @@ export const store = {
 };
 
 export const ProvideStore = ({ children }) => {
-	return (
-		<StoreContext.Provider value={store}>{children}</StoreContext.Provider>
-	);
+	return <StoreContext.Provider value={store}>{children}</StoreContext.Provider>;
 };
 
 ProvideStore.propTypes = {

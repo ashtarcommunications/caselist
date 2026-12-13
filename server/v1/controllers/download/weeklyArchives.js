@@ -1,4 +1,4 @@
-/* eslint-disable no-restricted-syntax, no-await-in-loop, no-continue */
+/* oxlint-disable no-await-in-loop */
 /* istanbul ignore file */
 // Run from CLI like:
 // node -e 'import("./v1/controllers/download/weeklyArchives.js").then(m => m.weeklyArchives(true));'
@@ -52,9 +52,7 @@ export const weeklyArchives = async (killPool = false) => {
         `;
 
 		let files = await query(sql);
-		debugLogger.info(
-			`Found ${files.length} open source files for ${caselist.name}...`,
-		);
+		debugLogger.info(`Found ${files.length} open source files for ${caselist.name}...`);
 
 		let command;
 		let stream;
@@ -69,9 +67,7 @@ export const weeklyArchives = async (killPool = false) => {
 					'utf8',
 				);
 			} catch (err) {
-				debugLogger.info(
-					`Failed to create file list for ${caselist.name}: ${err}`,
-				);
+				debugLogger.info(`Failed to create file list for ${caselist.name}: ${err}`);
 			}
 
 			try {
@@ -81,9 +77,7 @@ export const weeklyArchives = async (killPool = false) => {
 				);
 				debugLogger.info(`Created archive for ${caselist.name}`);
 			} catch (err) {
-				debugLogger.info(
-					`Failed to create archive for ${caselist.name}: ${err}`,
-				);
+				debugLogger.info(`Failed to create archive for ${caselist.name}: ${err}`);
 			}
 
 			try {
@@ -91,9 +85,7 @@ export const weeklyArchives = async (killPool = false) => {
 					`${config.UPLOAD_DIR}/weekly/${caselist.name}/${caselist.name}-all-${date}.txt`,
 				);
 			} catch (err) {
-				debugLogger.info(
-					`Failed to delete file list for ${caselist.name}: ${err}`,
-				);
+				debugLogger.info(`Failed to delete file list for ${caselist.name}: ${err}`);
 			}
 
 			try {
@@ -116,9 +108,7 @@ export const weeklyArchives = async (killPool = false) => {
 					`${config.UPLOAD_DIR}/weekly/${caselist.name}/${caselist.name}-all-${date}.zip`,
 				);
 			} catch (err) {
-				debugLogger.info(
-					`Failed to delete local archive for ${caselist.name}: ${err}`,
-				);
+				debugLogger.info(`Failed to delete local archive for ${caselist.name}: ${err}`);
 			}
 
 			try {
@@ -130,9 +120,7 @@ export const weeklyArchives = async (killPool = false) => {
 				const data = await client.send(command);
 
 				const filelist = data.Contents.filter(
-					(f) =>
-						f.Key !==
-						`weekly/${caselist.name}/${caselist.name}-all-${date}.zip`,
+					(f) => f.Key !== `weekly/${caselist.name}/${caselist.name}-all-${date}.zip`,
 				)
 					.filter((f) => f.Key !== `weekly/${caselist.name}`)
 					.filter((f) => f.Key.includes('-all-'))
@@ -145,13 +133,9 @@ export const weeklyArchives = async (killPool = false) => {
 					});
 					await client.send(command);
 				});
-				debugLogger.info(
-					`Deleted prior full archives on S3 for ${caselist.name}`,
-				);
+				debugLogger.info(`Deleted prior full archives on S3 for ${caselist.name}`);
 			} catch (err) {
-				debugLogger.info(
-					`Failed to delete prior S3 archives for ${caselist.name}: ${err}`,
-				);
+				debugLogger.info(`Failed to delete prior S3 archives for ${caselist.name}: ${err}`);
 			}
 		}
 
@@ -183,9 +167,7 @@ export const weeklyArchives = async (killPool = false) => {
 					'utf8',
 				);
 			} catch (err) {
-				debugLogger.info(
-					`Failed to create weekly file list for ${caselist.name}: ${err}`,
-				);
+				debugLogger.info(`Failed to create weekly file list for ${caselist.name}: ${err}`);
 			}
 
 			try {
@@ -195,9 +177,7 @@ export const weeklyArchives = async (killPool = false) => {
 				);
 				debugLogger.info(`Created weekly archive for ${caselist.name}`);
 			} catch (err) {
-				debugLogger.info(
-					`Failed to create weekly archive for ${caselist.name}: ${err}`,
-				);
+				debugLogger.info(`Failed to create weekly archive for ${caselist.name}: ${err}`);
 			}
 
 			try {
@@ -205,9 +185,7 @@ export const weeklyArchives = async (killPool = false) => {
 					`${config.UPLOAD_DIR}/weekly/${caselist.name}/${caselist.name}-weekly-${date}.txt`,
 				);
 			} catch (err) {
-				debugLogger.info(
-					`Failed to delete weekly file list for ${caselist.name}: ${err}`,
-				);
+				debugLogger.info(`Failed to delete weekly file list for ${caselist.name}: ${err}`);
 			}
 
 			try {
@@ -222,9 +200,7 @@ export const weeklyArchives = async (killPool = false) => {
 				await client.send(command);
 				debugLogger.info(`Uploaded weekly archive to S3 for ${caselist.name}`);
 			} catch (err) {
-				debugLogger.info(
-					`Failed to upload weekly to S3 for ${caselist.name}: ${err}`,
-				);
+				debugLogger.info(`Failed to upload weekly to S3 for ${caselist.name}: ${err}`);
 			}
 
 			try {
@@ -232,9 +208,7 @@ export const weeklyArchives = async (killPool = false) => {
 					`${config.UPLOAD_DIR}/weekly/${caselist.name}/${caselist.name}-weekly-${date}.zip`,
 				);
 			} catch (err) {
-				debugLogger.info(
-					`Failed to delete local weekly archive for ${caselist.name}: ${err}`,
-				);
+				debugLogger.info(`Failed to delete local weekly archive for ${caselist.name}: ${err}`);
 			}
 		}
 	}

@@ -28,9 +28,7 @@ const deleteCite = {
 			return res.status(400).json({ message: 'Cite not found' });
 		}
 		if (cite.archived && !req.admin) {
-			return res
-				.status(403)
-				.json({ message: 'Caselist archived, no modifications allowed' });
+			return res.status(403).json({ message: 'Caselist archived, no modifications allowed' });
 		}
 		if (
 			cite.created_by_id !== req.user_id &&
@@ -38,8 +36,7 @@ const deleteCite = {
 			!req.admin
 		) {
 			return res.status(401).json({
-				message:
-					'Permission denied. Cites can only be deleted by their creator or team owner',
+				message: 'Permission denied. Cites can only be deleted by their creator or team owner',
 			});
 		}
 
@@ -97,9 +94,7 @@ const deleteCite = {
 			});
 			solrLogger.info(`Removed cite ${req.params.cite} from Solr`);
 		} catch (err) {
-			solrLogger.info(
-				`Failed to remove cite ${req.params.cite} from Solr: ${err.message}`,
-			);
+			solrLogger.info(`Failed to remove cite ${req.params.cite} from Solr: ${err.message}`);
 		}
 
 		return true;

@@ -16,34 +16,21 @@ describe('GET /v1/search', () => {
 		assert.property(res.body[0], 'type', 'Type property');
 		assert.property(res.body[0], 'path', 'Path property');
 		assert.property(res.body[0], 'caselist', 'Caselist property');
-		assert.property(
-			res.body[0],
-			'caselist_display_name',
-			'Caselist Display Name property',
-		);
+		assert.property(res.body[0], 'caselist_display_name', 'Caselist Display Name property');
 		assert.property(res.body[0], 'school', 'School property');
-		assert.property(
-			res.body[0],
-			'school_display_name',
-			'School Display Name property',
-		);
+		assert.property(res.body[0], 'school_display_name', 'School Display Name property');
 		assert.property(res.body[0], 'team', 'Team property');
-		assert.property(
-			res.body[0],
-			'team_display_name',
-			'Team Display Name property',
-		);
+		assert.property(res.body[0], 'team_display_name', 'Team Display Name property');
 	});
 
 	it('should return a 429 on too many searches', async () => {
 		const tries = [0, 1, 2, 3, 4];
-		// eslint-disable-next-line no-restricted-syntax
 		for (const i of tries) {
 			let statusCode = 200;
 			if (i === 4) {
 				statusCode = 429;
 			}
-			// eslint-disable-next-line no-await-in-loop
+			// oxlint-disable-next-line no-await-in-loop
 			await request(server)
 				.get(`/v1/search?shard=test&q=test`)
 				.set('Accept', 'application/json')
@@ -70,7 +57,7 @@ describe('GET /v1/search', () => {
 			.expect(401);
 	});
 
-	afterEach(async () => {
+	afterEach(() => {
 		searchLimiter.resetKey(1);
 		searchLimiter.resetKey(2);
 	});

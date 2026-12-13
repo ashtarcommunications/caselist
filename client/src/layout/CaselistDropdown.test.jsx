@@ -1,12 +1,7 @@
 import React from 'react';
 import { assert } from 'vitest';
 
-import {
-	wrappedRender as render,
-	screen,
-	fireEvent,
-	waitFor,
-} from '../setupTests';
+import { wrappedRender as render, screen, fireEvent, waitFor } from '../setupTests';
 import { loadCaselists } from '../helpers/api.js';
 import CaselistDropdown from './CaselistDropdown';
 
@@ -16,20 +11,12 @@ describe('CaselistDropdown', () => {
 			route: '/:caselist',
 			path: '/testcaselist',
 		});
-		await waitFor(() =>
-			assert.isOk(document.querySelectorAll('select'), 'Select exists'),
-		);
-		assert.strictEqual(
-			document.querySelectorAll('select').length,
-			2,
-			'Two selects',
-		);
+		await waitFor(() => assert.isOk(document.querySelectorAll('select'), 'Select exists'));
+		assert.strictEqual(document.querySelectorAll('select').length, 2, 'Two selects');
 
 		assert.strictEqual(loadCaselists.mock.calls.length, 1, 'Fetched caselists');
 
-		await waitFor(() =>
-			assert.isOk(screen.queryByText('2022-2023'), 'Year option exists'),
-		);
+		await waitFor(() => assert.isOk(screen.queryByText('2022-2023'), 'Year option exists'));
 		fireEvent.change(document.querySelector('select[name="year"]'), {
 			target: { value: '2022' },
 		});
@@ -39,12 +26,7 @@ describe('CaselistDropdown', () => {
 			'Correct year value',
 		);
 
-		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText('Test Caselist'),
-				'Caselist option exists',
-			),
-		);
+		await waitFor(() => assert.isOk(screen.queryByText('Test Caselist'), 'Caselist option exists'));
 		fireEvent.change(document.querySelector('select[name="caselist"]'), {
 			target: { value: 'testcaselist' },
 		});
@@ -53,11 +35,7 @@ describe('CaselistDropdown', () => {
 			'testcaselist',
 			'Correct caselist value',
 		);
-		assert.strictEqual(
-			document.title,
-			'openCaselist - Test Caselist',
-			'Correct document title',
-		);
+		assert.strictEqual(document.title, 'openCaselist - Test Caselist', 'Correct document title');
 	});
 
 	it('Handles failure to fetch caselists', async () => {
@@ -70,10 +48,7 @@ describe('CaselistDropdown', () => {
 		});
 
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText('Choose a Caselist'),
-				'Select still renders',
-			),
+			assert.isOk(screen.queryByText('Choose a Caselist'), 'Select still renders'),
 		);
 	});
 });

@@ -20,6 +20,7 @@ const useScript = (url, data = {}) => {
 		document.querySelector('head').appendChild(script);
 
 		return () => {
+			// oxlint-disable-next-line unicorn/prefer-dom-node-remove
 			document.querySelector('head').removeChild(script);
 		};
 	}, [url, data]);

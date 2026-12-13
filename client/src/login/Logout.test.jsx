@@ -9,9 +9,7 @@ import Logout from './Logout';
 describe('Logout', () => {
 	it('Logs out the user', async () => {
 		render(<Logout />);
-		await waitFor(() =>
-			assert.strictEqual(auth.handleLogout.mock.calls.length, 1, 'Logged out'),
-		);
+		await waitFor(() => assert.strictEqual(auth.handleLogout.mock.calls.length, 1, 'Logged out'));
 	});
 
 	afterEach(() => {

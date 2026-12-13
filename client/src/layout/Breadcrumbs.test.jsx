@@ -11,16 +11,14 @@ describe('Home', () => {
 			path: '/testcaselist/testschool/testteam',
 		});
 
-		await waitFor(() =>
-			assert.isOk(document.querySelector('.home'), 'Home icon exists'),
-		);
+		await waitFor(() => assert.isOk(document.querySelector('.home'), 'Home icon exists'));
 
 		assert.isOk(screen.queryByText(/testcaselist/), 'Caselist link');
 		assert.isOk(screen.queryByText(/Test School/), 'School link');
 		assert.isOk(screen.queryByText(/testteam/), 'Team link');
 	});
 
-	it('Renders open ev breadcrumbs', async () => {
+	it('Renders open ev breadcrumbs', () => {
 		render(<Breadcrumbs />, {
 			route: '/openev/:year/:tag',
 			path: '/openev/2022/aff',

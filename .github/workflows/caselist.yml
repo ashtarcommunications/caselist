@@ -9,45 +9,45 @@ on:
       - main
 
 env:
-    CI: true
-    HUSKY: 0
-    TZ: "America/Chicago"
-    SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+  CI: true
+  HUSKY: 0
+  TZ: 'America/Chicago'
+  SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
 
 jobs:
   build-client:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-    - name: Get node
-      uses: actions/setup-node@v4
-      with:
-        node-version: 24.18.0
+      - name: Get node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.18.0
 
-    - name: Install packages
-      run: |
-        npm install
+      - name: Install packages
+        run: |
+          npm install
 
-    - name: Install packages
-      run: |
-        cd client && npm install
+      - name: Install packages
+        run: |
+          cd client && npm install
 
-    - name: Lint
-      run: |
-        cd client && npm run lint
+      - name: Lint
+        run: |
+          cd client && npm run lint
 
-    - name: Test
-      run: |
-        cd client && npm run test:ci
+      - name: Test
+        run: |
+          cd client && npm run test:ci
 
-    - name: If tests passed change icon
-      if: success()
-      run: echo "SLACK_ICON=:white_check_mark:" >> $GITHUB_ENV
+      - name: If tests passed change icon
+        if: success()
+        run: echo "SLACK_ICON=:white_check_mark:" >> $GITHUB_ENV
 
-    - name: Send slack notification
-      if: always()
-      uses: speechanddebate/action-slack-notify@master
+      - name: Send slack notification
+        if: always()
+        uses: speechanddebate/action-slack-notify@master
 
   build-server:
     runs-on: ubuntu-latest
@@ -65,36 +65,36 @@ jobs:
         options: --health-cmd="mysqladmin ping" --health-interval=5s --health-timeout=2s --health-retries=3
 
     steps:
-    - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-    - name: Load local database
-      run: mysql -h 127.0.0.1 -P 3306 -u caselist -pcaselist caselist < ./server/v1/db/caselist.sql
+      - name: Load local database
+        run: mysql -h 127.0.0.1 -P 3306 -u caselist -pcaselist caselist < ./server/v1/db/caselist.sql
 
-    - name: Get node
-      uses: actions/setup-node@v4
-      with:
-        node-version: 24.18.0
-    
-    - name: Install packages
-      run: |
-        npm install
+      - name: Get node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.18.0
 
-    - name: Install packages
-      run: |
-        cd server && npm install
+      - name: Install packages
+        run: |
+          npm install
 
-    - name: Lint
-      run: |
-        cd server && npm run lint
+      - name: Install packages
+        run: |
+          cd server && npm install
 
-    - name: Test
-      run: |
-        cd server && npm run test:ci
+      - name: Lint
+        run: |
+          cd server && npm run lint
 
-    - name: If tests passed change icon
-      if: success()
-      run: echo "SLACK_ICON=:white_check_mark:" >> $GITHUB_ENV
+      - name: Test
+        run: |
+          cd server && npm run test:ci
 
-    - name: Send slack notification
-      if: always()
-      uses: speechanddebate/action-slack-notify@master
+      - name: If tests passed change icon
+        if: success()
+        run: echo "SLACK_ICON=:white_check_mark:" >> $GITHUB_ENV
+
+      - name: Send slack notification
+        if: always()
+        uses: speechanddebate/action-slack-notify@master

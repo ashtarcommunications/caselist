@@ -17,9 +17,7 @@ export const deleteIndex = async () => {
 			body: JSON.stringify({ delete: { query: '*:*' } }),
 		});
 	} catch (err) {
-		solrLogger.error(
-			`Failed to delete current index, aborting: ${err.message}`,
-		);
+		solrLogger.error(`Failed to delete current index, aborting: ${err.message}`);
 		return false;
 	}
 

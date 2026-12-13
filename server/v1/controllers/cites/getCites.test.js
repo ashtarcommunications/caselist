@@ -18,11 +18,7 @@ describe('GET /v1/caselists/{caselist}/schools/{school}/teams/{team}/cites', () 
 		assert.property(res.body[0], 'cites', 'cites property');
 		assert.property(res.body[0], 'created_at', 'created_at property');
 		assert.property(res.body[0], 'created_by_id', 'created_by_id property');
-		assert.property(
-			res.body[0],
-			'team_created_by_id',
-			'team_created_by_id property',
-		);
+		assert.property(res.body[0], 'team_created_by_id', 'team_created_by_id property');
 		assert.property(res.body[0], 'updated_at', 'updated_at property');
 		assert.property(res.body[0], 'updated_by_id', 'updated_by_id property');
 		assert.property(res.body[0], 'side', 'side property');
@@ -34,19 +30,13 @@ describe('GET /v1/caselists/{caselist}/schools/{school}/teams/{team}/cites', () 
 
 	it('should filter cites to a side', async () => {
 		const res = await request(server)
-			.get(
-				`/v1/caselists/testcaselist/schools/testschool/teams/testteam/cites?side=A`,
-			)
+			.get(`/v1/caselists/testcaselist/schools/testschool/teams/testteam/cites?side=A`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=user'])
 			.expect('Content-Type', /json/)
 			.expect(200);
 
-		assert.strictEqual(
-			res.body.filter((c) => c.side === 'N').length,
-			0,
-			'No neg cites',
-		);
+		assert.strictEqual(res.body.filter((c) => c.side === 'N').length, 0, 'No neg cites');
 	});
 
 	it('should return a 401 with no authorization cookie', async () => {

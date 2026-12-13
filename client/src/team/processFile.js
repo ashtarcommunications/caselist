@@ -59,6 +59,7 @@ const processFile = (
 			const bytes = new Uint8Array(binaryStr);
 			const len = bytes.byteLength;
 			for (let i = 0; i < len; i++) {
+				// oxlint-disable-next-line unicorn/prefer-code-point
 				binary += String.fromCharCode(bytes[i]);
 			}
 			setFileContent(window.btoa(binary));
@@ -84,11 +85,9 @@ const processFile = (
 					},
 				);
 				html = result.value;
-			} catch (err) {
+			} catch {
 				setProcessing(false);
-				toast.error(
-					'File could not be processed for cites. Are you sure this is a Verbatim file?',
-				);
+				toast.error('File could not be processed for cites. Are you sure this is a Verbatim file?');
 				return false;
 			}
 			if (html.length > 1000000) {
@@ -116,13 +115,8 @@ const processFile = (
 			// Combine <p> tags so each cite + card is in one element
 			// Iterates through array backwards, merges <p> into previous element if also a <p>
 			for (let i = elements.length - 1; i >= 0; i--) {
-				if (
-					elements[i].tagName === 'P' &&
-					elements[i - 1] &&
-					elements[i - 1].tagName === 'P'
-				) {
-					elements[i - 1].innerHTML =
-						`${elements[i - 1].innerHTML}<br>${elements[i].innerHTML}`;
+				if (elements[i].tagName === 'P' && elements[i - 1] && elements[i - 1].tagName === 'P') {
+					elements[i - 1].innerHTML = `${elements[i - 1].innerHTML}<br>${elements[i].innerHTML}`;
 					elements.splice(i, 1);
 				}
 			}
@@ -154,10 +148,7 @@ const processFile = (
 				}
 
 				// If the first paragraph has a URL, it's probably a one-line cite
-				if (
-					paragraphs[0].indexOf('http://') !== -1 ||
-					paragraphs[0].indexOf('https://') !== -1
-				) {
+				if (paragraphs[0].includes('http://') || paragraphs[0].includes('https://')) {
 					startOfCardIndex = 1;
 				}
 
@@ -197,10 +188,10 @@ const processFile = (
 
 			// Split cites on the largest heading level in doc, or block titles by default
 			let headerToSplit = '<h3>';
-			if (processedHTML.indexOf('<h2>') > -1) {
+			if (processedHTML.includes('<h2>')) {
 				headerToSplit = '<h2>';
 			}
-			if (processedHTML.indexOf('<h1>') > -1) {
+			if (processedHTML.includes('<h1>')) {
 				headerToSplit = '<h1>';
 			}
 			const citeEntries = processedHTML

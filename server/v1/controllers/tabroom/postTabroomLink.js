@@ -8,18 +8,19 @@ import { debugLogger } from '../../helpers/logger.js';
 const postTabroomLink = {
 	POST: async (req, res) => {
 		const url = `${config.TABROOM_API_URL}/ext/caselist/link`;
-		const base64 = Buffer.from(
-			`${config.TABROOM_API_USER_ID}:${config.TABROOM_API_KEY}`,
-		).toString('base64');
+		const base64 = Buffer.from(`${config.TABROOM_API_USER_ID}:${config.TABROOM_API_KEY}`).toString(
+			'base64',
+		);
 
 		const caselist = req.body?.slug
 			?.trim()
 			.split('/')
+			// oxlint-disable-next-line unicorn/prefer-array-find
 			.filter((x) => x !== '')[0];
 		const event = await query(SQL`
             SELECT event FROM caselists WHERE name = ${caselist}
         `);
-		if (!event || event.length < 1) {
+		if (!event || event.length === 0) {
 			return res.status(400).json({ message: 'Invalid caselist URL' });
 		}
 
@@ -50,9 +51,7 @@ const postTabroomLink = {
 				body: JSON.stringify(body),
 			});
 		} catch (err) {
-			debugLogger.error(
-				`Failed to create Tabroom link to ${req.body.slug}: ${err}`,
-			);
+			debugLogger.error(`Failed to create Tabroom link to ${req.body.slug}: ${err}`);
 			return res.status(500).json({ message: 'Failed to link to tabroom' });
 		}
 

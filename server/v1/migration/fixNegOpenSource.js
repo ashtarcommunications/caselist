@@ -3,7 +3,7 @@
 // Invoke from CLI like:
 // node --experimental-specifier-resolution=node v1/migration/fixNegOpenSource.js
 /* istanbul ignore file */
-/* eslint-disable */
+/* oxlint-disable */
 
 import Bottleneck from 'bottleneck';
 import fs from 'fs';
@@ -32,14 +32,9 @@ const fixNegOpenSource = async () => {
 
 	console.log('Starting fixing neg open source...');
 
-	/* eslint-disable no-restricted-syntax */
 	for (const r of negRounds) {
-		console.log(
-			`Fixing round ${r.round_id} for ${r.caselist}/${r.school}/${r.team}...`,
-		);
+		console.log(`Fixing round ${r.round_id} for ${r.caselist}/${r.school}/${r.team}...`);
 
-		/* eslint-disable no-await-in-loop */
-		/* eslint-disable no-loop-func */
 		await limiter.schedule(async () => {
 			const path = `${cwd()}/uploads/${r.caselist}/${r.school}/${r.team}`;
 			try {

@@ -20,9 +20,7 @@ const postCite = {
 			return res.status(400).json({ message: 'Round not found' });
 		}
 		if (round.archived) {
-			return res
-				.status(403)
-				.json({ message: 'Caselist archived, no modifications allowed' });
+			return res.status(403).json({ message: 'Caselist archived, no modifications allowed' });
 		}
 
 		const cite = await query(SQL`

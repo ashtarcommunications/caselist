@@ -6,9 +6,9 @@ const getTabroomRounds = {
 	GET: async (req, res) => {
 		let url = `${config.TABROOM_API_URL}`;
 
-		const base64 = Buffer.from(
-			`${config.TABROOM_API_USER_ID}:${config.TABROOM_API_KEY}`,
-		).toString('base64');
+		const base64 = Buffer.from(`${config.TABROOM_API_USER_ID}:${config.TABROOM_API_KEY}`).toString(
+			'base64',
+		);
 
 		// If no slug, default to the current user's rounds, since you're always allowed to look up your own
 		if (req.query.slug) {

@@ -1,4 +1,4 @@
-/* eslint-disable no-undef */
+// oxlint-disable vitest/require-top-level-describe
 import testFixtures from './testFixtures.js';
 import testTeardown from './testTeardown.js';
 import { pool } from '../v1/helpers/mysql.js';

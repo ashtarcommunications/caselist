@@ -16,9 +16,7 @@ const postTeam = {
 			return res.status(400).json({ message: 'School not found' });
 		}
 		if (school.archived) {
-			return res
-				.status(403)
-				.json({ message: 'Caselist archived, no modifications allowed' });
+			return res.status(403).json({ message: 'Caselist archived, no modifications allowed' });
 		}
 
 		let name = '';
@@ -37,17 +35,11 @@ const postTeam = {
 				}
 			}
 		}
-		if (
-			req.body.debater1_first?.trim() === 'All' &&
-			req.body.debater1_last?.trim() === 'Teams'
-		) {
+		if (req.body.debater1_first?.trim() === 'All' && req.body.debater1_last?.trim() === 'Teams') {
 			name = 'All';
 			displayName = `${school.display_name} All Teams`;
 		}
-		if (
-			req.body.debater1_first?.trim() === 'All' &&
-			req.body.debater1_last?.trim() === 'Novices'
-		) {
+		if (req.body.debater1_first?.trim() === 'All' && req.body.debater1_last?.trim() === 'Novices') {
 			name = 'Novices';
 			displayName = `${school.display_name} Novices`;
 		}

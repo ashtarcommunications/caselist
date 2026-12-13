@@ -2,7 +2,7 @@
 // Invoke from CLI like:
 // node --experimental-specifier-resolution=node v1/migration/migrateOpenEv.js
 /* istanbul ignore file */
-/* eslint-disable */
+/* oxlint-disable */
 
 import Bottleneck from 'bottleneck';
 import { fetch } from '@speechanddebate/nsda-js-utils';
@@ -96,12 +96,9 @@ const migrate = async () => {
 	const fileLimiter = new Bottleneck({ maxConcurrent: 1, minTime: 50 });
 
 	try {
-		/* eslint-disable no-restricted-syntax */
 		for (const year of years) {
 			console.log(`Starting migration of Open Ev ${year}...`);
 			const baseURL = `https://openev.debatecoaches.org/rest/wikis/openev/spaces/${year}/pages`;
-			/* eslint-disable no-await-in-loop */
-			/* eslint-disable no-loop-func */
 			await pagesLimiter.schedule(async () => {
 				let response = await fetch(baseURL, {
 					mode: 'cors',
@@ -128,8 +125,7 @@ const migrate = async () => {
 						text = await response.text();
 						xml = await parseXML(text);
 
-						const objects =
-							xml?.objects?.objectSummary?.map((t) => t.number[0]) ?? [];
+						const objects = xml?.objects?.objectSummary?.map((t) => t.number[0]) ?? [];
 
 						console.log(`Found ${objects.length} objects in ${page}...`);
 
@@ -205,10 +201,7 @@ const migrate = async () => {
 										await fs.promises.mkdir(`${cwd()}/uploads/${path}`, {
 											recursive: true,
 										});
-										await fs.promises.writeFile(
-											`${cwd()}/uploads/${fullPath}`,
-											buffer,
-										);
+										await fs.promises.writeFile(`${cwd()}/uploads/${fullPath}`, buffer);
 
 										await query(SQL`
                                             INSERT INTO openev (name, path, year, camp, lab, tags)

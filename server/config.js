@@ -70,7 +70,7 @@ configKeys.forEach((key) => {
 	if (!Array.isArray(config.ADMINS)) {
 		try {
 			config.ADMINS = JSON.parse(config.ADMINS);
-		} catch (err) {
+		} catch {
 			config.ADMINS = [];
 		}
 	}

@@ -1,17 +1,14 @@
 {
 	"name": "caselist-api",
-	"type": "module",
 	"version": "1.0.0",
 	"private": true,
 	"description": "Caselist API",
 	"keywords": [],
 	"homepage": "https://paperlessdebate.com",
-	"author": "Aaron Hardy <support@paperlessdebate.com> (https://paperlessdebate.com)",
 	"license": "GPL3",
+	"author": "Aaron Hardy <support@paperlessdebate.com> (https://paperlessdebate.com)",
+	"type": "module",
 	"main": "index.js",
-	"engines": {
-		"node": ">= 24.18.0"
-	},
 	"scripts": {
 		"start": "NODE_ENV='production' NODE_OPTIONS='--max_old_space_size=8000' node --use_strict index.js",
 		"dev": "NODE_ENV='development' nodemon --use-strict index.js",
@@ -19,9 +16,9 @@
 		"test:cover": "VITEST_SEGFAULT_RETRY=3 vitest --coverage",
 		"test:ci": "VITEST_SEGFAULT_RETRY=3 vitest --run",
 		"test:silent": "VITEST_SEGFAULT_RETRY=3 vitest --silent",
-		"format": "prettier --write --config ../.prettierrc --ignore-path ../.prettierignore .",
-		"format:check": "prettier --check --config ../.prettierrc --ignore-path ../.prettierignore .",
-		"lint": "eslint --max-warnings 0 ."
+		"format": "oxfmt --config ../.oxfmtrc.json",
+		"format:check": "oxfmt --config ../.oxfmtrc.json --check",
+		"lint": "oxlint --config ../oxlint.config.js"
 	},
 	"dependencies": {
 		"@aws-sdk/client-s3": "^3.433.0",
@@ -54,6 +51,9 @@
 	},
 	"optionalDependencies": {
 		"@rollup/rollup-linux-x64-gnu": "^4.46.3"
+	},
+	"engines": {
+		"node": ">= 24.18.0"
 	},
 	"_id": "caselist-api@1.0.0"
 }

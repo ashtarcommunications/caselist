@@ -5,12 +5,7 @@ import { faTrash } from '@fortawesome/free-solid-svg-icons';
 
 import styles from './UploadedFiles.module.css';
 
-const UploadedFiles = ({
-	files,
-	filename,
-	handleResetFiles,
-	showFilename = false,
-}) => {
+const UploadedFiles = ({ files, filename, handleResetFiles, showFilename = false }) => {
 	return (
 		<div>
 			{files.map((file) => (
@@ -38,7 +33,6 @@ const UploadedFiles = ({
 };
 
 UploadedFiles.propTypes = {
-	// eslint-disable-next-line react/forbid-prop-types
 	files: PropTypes.array,
 	filename: PropTypes.string,
 	handleResetFiles: PropTypes.func.isRequired,

@@ -31,12 +31,8 @@ const CiteCell = ({ row, event, handleToggleCites }) => {
 					<span>{roundName(row.row?.original?.round)}</span>
 					<span> | </span>
 					<span>{displaySide(row.row?.original?.side, event)}</span>
-					{row.row?.original?.opponent && (
-						<span> vs {row.row?.original?.opponent}</span>
-					)}
-					{row.row?.original?.judge && (
-						<span> | {row.row?.original?.judge}</span>
-					)}
+					{row.row?.original?.opponent && <span> vs {row.row?.original?.opponent}</span>}
+					{row.row?.original?.judge && <span> | {row.row?.original?.judge}</span>}
 				</p>
 			)}
 			{/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions */}
@@ -47,14 +43,10 @@ const CiteCell = ({ row, event, handleToggleCites }) => {
 			>
 				<span>{row.value?.title}</span>
 				<span className={styles.caret}>
-					<FontAwesomeIcon
-						icon={row.row?.original?.citesopen ? faAngleDown : faAngleUp}
-					/>
+					<FontAwesomeIcon icon={row.row?.original?.citesopen ? faAngleDown : faAngleUp} />
 				</span>
 			</h1>
-			<span
-				className={`cites ${!row.row?.original?.citesopen && styles.citesclosed}`}
-			>
+			<span className={`cites ${!row.row?.original?.citesopen && styles.citesclosed}`}>
 				<Markdown>{row.value?.cites}</Markdown>
 			</span>
 		</div>
@@ -86,11 +78,13 @@ CiteCell.propTypes = {
 	handleToggleCites: PropTypes.func,
 };
 
+const defaultCites = [];
+
 const CitesTable = ({
 	loading = false,
 	event,
 	archived = false,
-	cites = [],
+	cites = defaultCites,
 	handleDeleteCiteConfirm,
 	handleToggleCites,
 }) => {
@@ -104,7 +98,7 @@ const CitesTable = ({
 			try {
 				await navigator.clipboard.writeText(citeContent);
 				toast.success('Cites copied to clipboard');
-			} catch (err) {
+			} catch {
 				/* empty */
 			}
 		},
@@ -136,13 +130,7 @@ const CitesTable = ({
 						</>
 					);
 				},
-				Cell: (row) => (
-					<CiteCell
-						row={row}
-						event={event}
-						handleToggleCites={handleToggleCites}
-					/>
-				),
+				Cell: (row) => <CiteCell row={row} event={event} handleToggleCites={handleToggleCites} />,
 			},
 			{
 				id: 'copy',
@@ -194,14 +182,7 @@ const CitesTable = ({
 				},
 			},
 		];
-	}, [
-		handleToggleCites,
-		handleCopyCites,
-		handleDeleteCiteConfirm,
-		event,
-		archived,
-		auth,
-	]);
+	}, [handleToggleCites, handleCopyCites, handleDeleteCiteConfirm, event, archived, auth]);
 
 	const mobileColumns = useMemo(
 		() => [
@@ -226,11 +207,7 @@ const CitesTable = ({
 
 					return (
 						<>
-							<CiteCell
-								row={row}
-								event={event}
-								handleToggleCites={handleToggleCites}
-							/>
+							<CiteCell row={row} event={event} handleToggleCites={handleToggleCites} />
 							{canDelete && (
 								<FontAwesomeIcon
 									icon={faTrash}

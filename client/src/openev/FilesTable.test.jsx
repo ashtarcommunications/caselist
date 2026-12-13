@@ -2,12 +2,7 @@ import React from 'react';
 import { assert } from 'vitest';
 import { startOfYear } from '@speechanddebate/nsda-js-utils';
 
-import {
-	wrappedRender as render,
-	screen,
-	fireEvent,
-	waitFor,
-} from '../setupTests';
+import { wrappedRender as render, screen, fireEvent, waitFor } from '../setupTests';
 import { auth } from '../helpers/auth';
 import { store } from '../helpers/store';
 import { deleteOpenEvFile } from '../helpers/api.js';
@@ -36,27 +31,17 @@ describe('FilesTable', () => {
 		const trash = screen.queryByText(/Delete/);
 		assert.isOk(trash, 'Trash button exists');
 		fireEvent.click(trash);
-		await waitFor(() =>
-			assert.isOk(screen.queryByText(/Confirm/), 'Confirm prompt exists'),
-		);
+		await waitFor(() => assert.isOk(screen.queryByText(/Confirm/), 'Confirm prompt exists'));
 		fireEvent.click(screen.queryByText(/Confirm/));
 		await waitFor(() =>
-			assert.strictEqual(
-				deleteOpenEvFile.mock.calls.length,
-				1,
-				'Deleted openev files',
-			),
+			assert.strictEqual(deleteOpenEvFile.mock.calls.length, 1, 'Deleted openev files'),
 		);
 		await waitFor(() =>
-			assert.strictEqual(
-				store.fetchOpenEvFiles.mock.calls.length,
-				1,
-				'Fetched openev files',
-			),
+			assert.strictEqual(store.fetchOpenEvFiles.mock.calls.length, 1, 'Fetched openev files'),
 		);
 	});
 
-	it('Only renders delete icon for admins', async () => {
+	it('Only renders delete icon for admins', () => {
 		const files = [
 			{
 				openev_id: 1,
@@ -69,10 +54,7 @@ describe('FilesTable', () => {
 		];
 		auth.user.admin = false;
 		render(<FilesTable files={files} />);
-		assert.isNotOk(
-			document.querySelector('.trash'),
-			'No Trash button exists for non-admin',
-		);
+		assert.isNotOk(document.querySelector('.trash'), 'No Trash button exists for non-admin');
 		auth.user.admin = true;
 	});
 

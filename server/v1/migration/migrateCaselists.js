@@ -2,7 +2,7 @@
 // Invoke from CLI like:
 // node --experimental-specifier-resolution=node v1/migration/migrateCaselists.js
 /* istanbul ignore file */
-/* eslint-disable */
+/* oxlint-disable */
 
 import Bottleneck from 'bottleneck';
 import { fetch } from '@speechanddebate/nsda-js-utils';
@@ -64,12 +64,9 @@ const migrate = async () => {
 
 	console.log('Starting caselist migration...');
 	try {
-		/* eslint-disable no-restricted-syntax */
 		for (const caselist of caselists) {
 			console.log(`Starting migration of caselist ${caselist}`);
 			const baseURL = `https://opencaselist.paperlessdebate.com/rest/wikis/${caselist}/spaces/`;
-			/* eslint-disable no-await-in-loop */
-			/* eslint-disable no-loop-func */
 			await schoolsLimiter.schedule(async () => {
 				let response = await fetch(baseURL, {
 					mode: 'cors',
@@ -198,8 +195,7 @@ const migrate = async () => {
 								// If there's an existing team with that name, add a number to the name
 								if (existingTeam && existingTeam.length > 0) {
 									let i = 1;
-									const lastChar =
-										existingTeam[existingTeam.length - 1]?.name?.slice(-1);
+									const lastChar = existingTeam[existingTeam.length - 1]?.name?.slice(-1);
 									const highestNumber = parseInt(lastChar);
 									if (highestNumber) {
 										i = highestNumber + 1;
@@ -236,16 +232,12 @@ const migrate = async () => {
 										xml = await parseXML(text);
 										affRounds =
 											xml?.objects?.objectSummary
-												?.filter(
-													(r) => r.className[0] === 'Caselist.RoundClass',
-												)
+												?.filter((r) => r.className[0] === 'Caselist.RoundClass')
 												?.map((r) => r.number[0]) ?? [];
 									} catch (err) {
 										console.log(`Failed to find rounds at ${t.aff}`);
 									}
-									console.log(
-										`Found ${affRounds.length} aff rounds for ${t.aff}...`,
-									);
+									console.log(`Found ${affRounds.length} aff rounds for ${t.aff}...`);
 									for (const round of affRounds) {
 										await affRoundInfoLimiter.schedule(async () => {
 											const roundInfoURL = `${baseURL}${encodeURIComponent(school)}/pages/${encodeURIComponent(t.aff)}/objects/Caselist.RoundClass/${round}/`;
@@ -286,10 +278,7 @@ const migrate = async () => {
 												if (prop.$.name === 'Video') {
 													r.video = prop.value[0];
 												}
-												if (
-													prop.$.name === 'Cites' &&
-													prop.value[0]?.length > 0
-												) {
+												if (prop.$.name === 'Cites' && prop.value[0]?.length > 0) {
 													r.cites = prop.value[0]?.split(',') || [];
 												}
 												if (prop.$.name === 'EntryDate') {
@@ -319,10 +308,7 @@ const migrate = async () => {
 													await fs.promises.mkdir(`${cwd()}/uploads/${path}`, {
 														recursive: true,
 													});
-													await fs.promises.writeFile(
-														`${cwd()}/uploads/${fullPath}`,
-														buffer,
-													);
+													await fs.promises.writeFile(`${cwd()}/uploads/${fullPath}`, buffer);
 												} catch (err) {
 													console.log(err);
 												}
@@ -382,9 +368,7 @@ const migrate = async () => {
                                                             )
                                                         `);
 													} catch (err) {
-														console.log(
-															`Failed to find cite at ${citesInfoURL}`,
-														);
+														console.log(`Failed to find cite at ${citesInfoURL}`);
 													}
 												});
 											}
@@ -405,16 +389,12 @@ const migrate = async () => {
 										xml = await parseXML(text);
 										negRounds =
 											xml?.objects?.objectSummary
-												?.filter(
-													(r) => r.className[0] === 'Caselist.RoundClass',
-												)
+												?.filter((r) => r.className[0] === 'Caselist.RoundClass')
 												?.map((r) => r.number[0]) ?? [];
 									} catch (err) {
 										console.log(`Failed to find rounds at ${t.neg}`);
 									}
-									console.log(
-										`Found ${negRounds.length} neg rounds for ${t.neg}...`,
-									);
+									console.log(`Found ${negRounds.length} neg rounds for ${t.neg}...`);
 									for (const round of negRounds) {
 										await negRoundInfoLimiter.schedule(async () => {
 											const roundInfoURL = `${baseURL}${encodeURIComponent(school)}/pages/${encodeURIComponent(t.neg)}/objects/Caselist.RoundClass/${round}/`;
@@ -454,10 +434,7 @@ const migrate = async () => {
 												if (prop.$.name === 'Video') {
 													r.video = prop.value[0];
 												}
-												if (
-													prop.$.name === 'Cites' &&
-													prop.value[0]?.length > 0
-												) {
+												if (prop.$.name === 'Cites' && prop.value[0]?.length > 0) {
 													r.cites = prop.value[0]?.split(',') || [];
 												}
 												if (prop.$.name === 'EntryDate') {
@@ -487,10 +464,7 @@ const migrate = async () => {
 													await fs.promises.mkdir(`${cwd()}/uploads/${path}`, {
 														recursive: true,
 													});
-													await fs.promises.writeFile(
-														`${cwd()}/uploads/${fullPath}`,
-														buffer,
-													);
+													await fs.promises.writeFile(`${cwd()}/uploads/${fullPath}`, buffer);
 												} catch (err) {
 													console.log(err);
 												}
@@ -550,9 +524,7 @@ const migrate = async () => {
                                                             )
                                                         `);
 													} catch (err) {
-														console.log(
-															`Failed to find cite at ${citesInfoURL}`,
-														);
+														console.log(`Failed to find cite at ${citesInfoURL}`);
 													}
 												});
 											}

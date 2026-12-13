@@ -65,12 +65,10 @@ const SearchResults = () => {
 		<div className={`${styles.results} ${isMobile && styles.mobile}`}>
 			<h1>
 				Search Results in{' '}
-				{caselistData.display_name
-					? caselistData.display_name
-					: `Open Evidence ${year}`}
+				{caselistData.display_name ? caselistData.display_name : `Open Evidence ${year}`}
 			</h1>
 			<SearchForm />
-			{(!results || results.length < 1) && <p>No results found.</p>}
+			{(!results || results.length === 0) && <p>No results found.</p>}
 
 			{results.length > 0 && <p>{results.length} results found</p>}
 			{results.map((r) => (
@@ -119,7 +117,6 @@ const SearchResults = () => {
 						{r.snippet && (
 							<p
 								className={styles.snippet}
-								// eslint-disable-next-line react/no-danger
 								dangerouslySetInnerHTML={{
 									__html: DOMPurify.sanitize(r.snippet),
 								}}

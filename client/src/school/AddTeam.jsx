@@ -84,7 +84,7 @@ const AddTeam = () => {
 				tabroomStudents = sortBy(tabroomStudents, 'last');
 				setStudents(tabroomStudents);
 				setFetching(false);
-			} catch (err) {
+			} catch {
 				setFetching(false);
 				setStudents([]);
 			}
@@ -168,7 +168,7 @@ const AddTeam = () => {
 		<div>
 			<h3>Add a {caselistData.team_size > 1 ? 'Team' : 'Debater'}</h3>
 			<div className={styles.buttons}>
-				{teams.filter((t) => t.name === 'All').length < 1 && (
+				{teams.filter((t) => t.name === 'All').length === 0 && (
 					<button
 						type="button"
 						name="all"
@@ -180,7 +180,7 @@ const AddTeam = () => {
 						<span> All Teams</span>
 					</button>
 				)}
-				{teams.filter((t) => t.name === 'Novices').length < 1 && (
+				{teams.filter((t) => t.name === 'Novices').length === 0 && (
 					<button
 						type="button"
 						name="novices"
@@ -193,10 +193,7 @@ const AddTeam = () => {
 					</button>
 				)}
 			</div>
-			<form
-				onSubmit={handleSubmit(addTeamHandler)}
-				className={`${styles['add-team']} pure-form`}
-			>
+			<form onSubmit={handleSubmit(addTeamHandler)} className={`${styles['add-team']} pure-form`}>
 				<div>
 					{Array.from({ length: teamSize }).map((x, i) => (
 						// eslint-disable-next-line react/no-array-index-key
@@ -209,26 +206,19 @@ const AddTeam = () => {
 									minLength: 2,
 									validate: {
 										alphanumericDash: (v) =>
-											alphanumericDash.test(v) ||
-											'Only letters and numbers allowed',
+											alphanumericDash.test(v) || 'Only letters and numbers allowed',
 										length: (v) =>
-											v.length === v.trim().length ||
-											'No leading/trailing spaces allowed',
+											v.length === v.trim().length || 'No leading/trailing spaces allowed',
 									},
 								}}
-								render={({
-									field: { onChange, onBlur, value },
-									fieldState: { error },
-								}) => (
+								render={({ field: { onChange, onBlur, value }, fieldState: { error } }) => (
 									<div className={styles.first}>
-										<label htmlFor={`debater${i + 1}_first`}>
-											Debater #{i + 1} First
-										</label>
+										<label htmlFor={`debater${i + 1}_first`}>Debater #{i + 1} First</label>
 										<Combobox
 											id={`debater${i + 1}_first`}
 											containerClassName={`${styles.combo} ${error && styles.error}`}
 											busy={fetching}
-											hideCaret={fetching || students.length < 1}
+											hideCaret={fetching || students.length === 0}
 											data={students}
 											dataKey="id"
 											textField="name"
@@ -255,26 +245,19 @@ const AddTeam = () => {
 									minLength: 2,
 									validate: {
 										alphanumericDash: (v) =>
-											alphanumericDash.test(v) ||
-											'Only letters and numbers allowed',
+											alphanumericDash.test(v) || 'Only letters and numbers allowed',
 										length: (v) =>
-											v.length === v.trim().length ||
-											'No leading/trailing spaces allowed',
+											v.length === v.trim().length || 'No leading/trailing spaces allowed',
 									},
 								}}
-								render={({
-									field: { onChange, onBlur, value },
-									fieldState: { error },
-								}) => (
+								render={({ field: { onChange, onBlur, value }, fieldState: { error } }) => (
 									<div>
-										<label htmlFor={`debater${i + 1}_last`}>
-											Debater #{i + 1} Last
-										</label>
+										<label htmlFor={`debater${i + 1}_last`}>Debater #{i + 1} Last</label>
 										<Combobox
 											id={`debater${i + 1}_last`}
 											containerClassName={`${styles.combo} ${error && styles.error}`}
 											busy={fetching}
-											hideCaret={fetching || students.length < 1}
+											hideCaret={fetching || students.length === 0}
 											data={students}
 											dataKey="id"
 											textField="name"
@@ -319,11 +302,7 @@ const AddTeam = () => {
 						)}
 					</div>
 				</div>
-				{showWarning && (
-					<p className={styles.warning}>
-						Please use title case for debater names
-					</p>
-				)}
+				{showWarning && <p className={styles.warning}>Please use title case for debater names</p>}
 				{Object.keys(errors).map((e) => (
 					<p key={e} className={styles.warning}>
 						{errors[e]?.message}

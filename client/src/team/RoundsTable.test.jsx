@@ -8,7 +8,7 @@ import { auth } from '../helpers/auth';
 import RoundsTable from './RoundsTable';
 
 describe('RoundsTable', () => {
-	it('Renders a rounds table', async () => {
+	it('Renders a rounds table', () => {
 		const mockHandleDeleteRoundConfirm = vi.fn();
 		const mockHandleToggleAll = vi.fn();
 		const mockHandleToggleReport = vi.fn();
@@ -38,10 +38,7 @@ describe('RoundsTable', () => {
 				path: '/testcaselist/testschool/testteam',
 			},
 		);
-		assert.isOk(
-			screen.queryByText(/Test Tournament/),
-			'Test Tournament exists',
-		);
+		assert.isOk(screen.queryByText(/Test Tournament/), 'Test Tournament exists');
 		assert.isOk(screen.queryByTestId('calendar'), 'Calendar sort exists');
 		assert.isOk(screen.queryByText(/Round 1/), 'Round exists');
 		assert.isOk(screen.queryByText(/Aff/), 'Side exists');
@@ -50,18 +47,10 @@ describe('RoundsTable', () => {
 		assert.isOk(screen.queryByText(/Test Report/), 'Report exists');
 
 		fireEvent.click(screen.queryByText(/Expand All/));
-		assert.strictEqual(
-			mockHandleToggleAll.mock.calls.length,
-			1,
-			'handleToggleAll called',
-		);
+		assert.strictEqual(mockHandleToggleAll.mock.calls.length, 1, 'handleToggleAll called');
 
 		fireEvent.click(screen.queryByTestId('togglereport'));
-		assert.strictEqual(
-			mockHandleToggleReport.mock.calls.length,
-			1,
-			'handleToggleReport called',
-		);
+		assert.strictEqual(mockHandleToggleReport.mock.calls.length, 1, 'handleToggleReport called');
 
 		assert.isOk(screen.queryByTestId('download'), 'Download icon exists');
 		assert.isOk(screen.queryByTestId('preview'), 'Preview icon exists');
@@ -77,7 +66,7 @@ describe('RoundsTable', () => {
 		);
 	});
 
-	it('Should not render preview icon for non-docx files', async () => {
+	it('Should not render preview icon for non-docx files', () => {
 		const mockHandleDeleteRoundConfirm = vi.fn();
 		const mockHandleToggleAll = vi.fn();
 		const mockHandleToggleReport = vi.fn();
@@ -109,7 +98,7 @@ describe('RoundsTable', () => {
 		assert.isNotOk(screen.queryByTestId('preview'), 'No preview icon');
 	});
 
-	it('Should not render edit or delete icons for untrusted users', async () => {
+	it('Should not render edit or delete icons for untrusted users', () => {
 		auth.user.trusted = false;
 		auth.user.admin = false;
 		const mockHandleDeleteRoundConfirm = vi.fn();
@@ -146,7 +135,7 @@ describe('RoundsTable', () => {
 		auth.user.admin = true;
 	});
 
-	it('should not render edit or delete icons for archived caselists', async () => {
+	it('should not render edit or delete icons for archived caselists', () => {
 		auth.user.admin = false;
 		const mockHandleDeleteRoundConfirm = vi.fn();
 		const mockHandleToggleAll = vi.fn();
@@ -182,7 +171,7 @@ describe('RoundsTable', () => {
 		auth.user.admin = true;
 	});
 
-	it('Should not render edit or delete icons for users who did not create the round', async () => {
+	it('Should not render edit or delete icons for users who did not create the round', () => {
 		auth.user.admin = false;
 		auth.user.userId = 2;
 		const mockHandleDeleteRoundConfirm = vi.fn();
@@ -221,7 +210,7 @@ describe('RoundsTable', () => {
 		auth.user.userId = 1;
 	});
 
-	it('should display a Collapse All button if all reports are open', async () => {
+	it('should display a Collapse All button if all reports are open', () => {
 		const mockHandleDeleteRoundConfirm = vi.fn();
 		const mockHandleToggleAll = vi.fn();
 		const mockHandleToggleReport = vi.fn();
@@ -251,9 +240,6 @@ describe('RoundsTable', () => {
 				path: '/testcaselist/testschool/testteam',
 			},
 		);
-		assert.isOk(
-			screen.queryByText(/Collapse All/),
-			'Collapse All button exists',
-		);
+		assert.isOk(screen.queryByText(/Collapse All/), 'Collapse All button exists');
 	});
 });

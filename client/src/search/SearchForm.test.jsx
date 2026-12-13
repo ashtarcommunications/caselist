@@ -1,13 +1,7 @@
 import React from 'react';
 import { assert } from 'vitest';
 
-import {
-	wrappedRender as render,
-	screen,
-	fireEvent,
-	waitFor,
-	router,
-} from '../setupTests';
+import { wrappedRender as render, screen, fireEvent, waitFor, router } from '../setupTests';
 
 import SearchForm from './SearchForm';
 
@@ -24,9 +18,7 @@ describe('SearchForm', () => {
 		const button = screen.getByRole('button');
 		fireEvent.click(button);
 
-		await waitFor(() =>
-			assert.isAtLeast(router.history?.length, 2, 'Navigated to next page'),
-		);
+		await waitFor(() => assert.isAtLeast(router.history?.length, 2, 'Navigated to next page'));
 	});
 
 	it('Works for open evidence', async () => {
@@ -35,9 +27,7 @@ describe('SearchForm', () => {
 			target: { value: 'update' },
 		});
 		fireEvent.click(screen.getByRole('button'));
-		await waitFor(() =>
-			assert.isAtLeast(router.history?.length, 2, 'Navigated to next page'),
-		);
+		await waitFor(() => assert.isAtLeast(router.history?.length, 2, 'Navigated to next page'));
 	});
 
 	it('Works for open evidence without a year', async () => {
@@ -46,8 +36,6 @@ describe('SearchForm', () => {
 			target: { value: 'update' },
 		});
 		fireEvent.click(screen.getByRole('button'));
-		await waitFor(() =>
-			assert.isAtLeast(router.history?.length, 2, 'Navigated to next page'),
-		);
+		await waitFor(() => assert.isAtLeast(router.history?.length, 2, 'Navigated to next page'));
 	});
 });

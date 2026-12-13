@@ -27,31 +27,21 @@ const Home = () => {
 							<div className={`${styles.caselist} ${styles.ndt}`}>NDT-CEDA</div>
 						</Link>
 						<Link to={`/hspolicy${shortYear}`}>
-							<div className={`${styles.caselist} ${styles.policy}`}>
-								NDCA HS Policy
-							</div>
+							<div className={`${styles.caselist} ${styles.policy}`}>NDCA HS Policy</div>
 						</Link>
 						<Link to={`/hsld${shortYear}`}>
-							<div className={`${styles.caselist} ${styles.ld}`}>
-								NDCA HS LD
-							</div>
+							<div className={`${styles.caselist} ${styles.ld}`}>NDCA HS LD</div>
 						</Link>
 					</div>
 					<div className={styles.caselists}>
 						<Link to={`/hspf${shortYear}`}>
-							<div className={`${styles.caselist} ${styles.pf}`}>
-								NDCA HS PF
-							</div>
+							<div className={`${styles.caselist} ${styles.pf}`}>NDCA HS PF</div>
 						</Link>
 						<Link to={`/nfald${shortYear}`}>
-							<div className={`${styles.caselist} ${styles.nfa}`}>
-								NFA College LD
-							</div>
+							<div className={`${styles.caselist} ${styles.nfa}`}>NFA College LD</div>
 						</Link>
 						<Link to="/openev">
-							<div className={`${styles.caselist} ${styles.openev}`}>
-								Open Evidence Project
-							</div>
+							<div className={`${styles.caselist} ${styles.openev}`}>Open Evidence Project</div>
 						</Link>
 					</div>
 				</>
@@ -60,11 +50,7 @@ const Home = () => {
 				<h3>With support from</h3>
 				<div className={styles.flex}>
 					<div className={styles.sponsor}>
-						<a
-							href="https://speechanddebate.org"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
+						<a href="https://speechanddebate.org" target="_blank" rel="noopener noreferrer">
 							<img alt="nsda" src={nsda} />
 							<p>
 								National Speech &amp; <br />
@@ -73,11 +59,7 @@ const Home = () => {
 						</a>
 					</div>
 					<div className={styles.sponsor}>
-						<a
-							href="https://debatecoaches.org"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
+						<a href="https://debatecoaches.org" target="_blank" rel="noopener noreferrer">
 							<img alt="ndca" src={ndca} />
 							<p>
 								National Debate
@@ -87,11 +69,7 @@ const Home = () => {
 						</a>
 					</div>
 					<div className={styles.sponsor}>
-						<a
-							href="https://americanforensicsassoc.org"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
+						<a href="https://americanforensicsassoc.org" target="_blank" rel="noopener noreferrer">
 							<img alt="afa" src={afa} />
 							<p>
 								American Forensic
@@ -100,11 +78,7 @@ const Home = () => {
 						</a>
 					</div>
 					<div className={styles.sponsor}>
-						<a
-							href="https://berkeleydebate.com"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
+						<a href="https://berkeleydebate.com" target="_blank" rel="noopener noreferrer">
 							<img alt="cndi" src={cndi} />
 							<p>
 								California National

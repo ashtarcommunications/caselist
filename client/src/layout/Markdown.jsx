@@ -11,7 +11,7 @@ const Markdown = ({ file }) => {
 				const response = await fetch(file);
 				const textContent = await response.text();
 				setText(textContent);
-			} catch (err) {
+			} catch {
 				/* empty */
 			}
 		};

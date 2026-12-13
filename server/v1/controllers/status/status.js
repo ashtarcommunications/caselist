@@ -1,17 +1,17 @@
 const status = {
-	GET: async (req, res) => {
+	GET: (req, res) => {
 		return res.status(200).json({ message: 'OK' });
 	},
-	POST: async (req, res) => {
+	POST: (req, res) => {
 		return res.status(200).json({ message: 'OK' });
 	},
-	PUT: async (req, res) => {
+	PUT: (req, res) => {
 		return res.status(200).json({ message: 'OK' });
 	},
-	PATCH: async (req, res) => {
+	PATCH: (req, res) => {
 		return res.status(200).json({ message: 'OK' });
 	},
-	DELETE: async (req, res) => {
+	DELETE: (req, res) => {
 		return res.status(200).json({ message: 'OK' });
 	},
 };

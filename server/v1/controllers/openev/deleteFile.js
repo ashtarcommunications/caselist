@@ -10,9 +10,7 @@ import { solrLogger, debugLogger } from '../../helpers/logger.js';
 const deleteFile = {
 	DELETE: async (req, res) => {
 		if (!req.admin) {
-			return res
-				.status(401)
-				.json({ message: 'Only admins can delete OpenEv files' });
+			return res.status(401).json({ message: 'Only admins can delete OpenEv files' });
 		}
 
 		const [file] = await query(SQL`
@@ -32,7 +30,7 @@ const deleteFile = {
 
 		try {
 			await fs.promises.rm(`${config.UPLOAD_DIR}/${file.path}`);
-		} catch (err) {
+		} catch {
 			debugLogger.info(`Failed to delete ${file.path}`);
 			return res.status(500).json({ message: 'Failed to delete file' });
 		}
@@ -60,9 +58,7 @@ const deleteFile = {
 			});
 			solrLogger.info(`Removed ${file.path} from Solr`);
 		} catch (err) {
-			solrLogger.info(
-				`Failed to remove ${file.path} from Solr: ${err.message}`,
-			);
+			solrLogger.info(`Failed to remove ${file.path} from Solr: ${err.message}`);
 		}
 
 		return true;

@@ -8,7 +8,7 @@ import { auth } from '../helpers/auth';
 import CitesTable from './CitesTable';
 
 describe('CitesTable', () => {
-	it('Renders a cites table', async () => {
+	it('Renders a cites table', () => {
 		const mockHandleDeleteCiteConfirm = vi.fn();
 		const mockHandleToggleCites = vi.fn();
 		render(
@@ -36,11 +36,7 @@ describe('CitesTable', () => {
 		assert.isOk(screen.queryByText(/Cite Content/), 'Cite content exists');
 
 		fireEvent.click(screen.queryByText(/Title/));
-		assert.strictEqual(
-			mockHandleToggleCites.mock.calls.length,
-			1,
-			'handleToggleCites called',
-		);
+		assert.strictEqual(mockHandleToggleCites.mock.calls.length, 1, 'handleToggleCites called');
 
 		fireEvent.click(screen.queryByTestId('copy'));
 		assert.strictEqual(
@@ -59,7 +55,7 @@ describe('CitesTable', () => {
 		global.navigator.clipboard.writeText.mockReset();
 	});
 
-	it('should render nothing without cites', async () => {
+	it('should render nothing without cites', () => {
 		const mockHandleDeleteCiteConfirm = vi.fn();
 		const mockHandleToggleCites = vi.fn();
 		const view = render(
@@ -72,7 +68,7 @@ describe('CitesTable', () => {
 		assert.isNotOk(view.firstChild, 'Renders nothing');
 	});
 
-	it('Should not render a delete icon for untrusted users', async () => {
+	it('Should not render a delete icon for untrusted users', () => {
 		auth.user.trusted = false;
 		auth.user.admin = false;
 		const mockHandleDeleteCiteConfirm = vi.fn();
@@ -101,7 +97,7 @@ describe('CitesTable', () => {
 		auth.user.admin = true;
 	});
 
-	it('should not render a delete icon for archived caselists', async () => {
+	it('should not render a delete icon for archived caselists', () => {
 		auth.user.admin = false;
 		const mockHandleDeleteCiteConfirm = vi.fn();
 		const mockHandleToggleCites = vi.fn();
@@ -129,7 +125,7 @@ describe('CitesTable', () => {
 		auth.user.admin = true;
 	});
 
-	it('should not render a delete icon for users who did not create the round', async () => {
+	it('should not render a delete icon for users who did not create the round', () => {
 		auth.user.admin = false;
 		auth.user.userId = 2;
 		const mockHandleDeleteCiteConfirm = vi.fn();

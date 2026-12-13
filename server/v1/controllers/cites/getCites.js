@@ -21,7 +21,7 @@ const getCites = {
             AND LOWER(S.name) = LOWER(${req.params.school})
             AND LOWER(T.name) = LOWER(${req.params.team})
         `;
-		if (req.query?.side && ['A', 'N'].indexOf(req.query?.side) > -1) {
+		if (req.query?.side && ['A', 'N'].includes(req.query?.side)) {
 			sql.append(SQL`AND LOWER(R.side) = LOWER(${req.query?.side})`);
 		}
 		sql.append(SQL`

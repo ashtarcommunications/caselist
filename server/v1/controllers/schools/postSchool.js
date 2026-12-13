@@ -13,21 +13,17 @@ const postSchool = {
             AND LOWER(S.name) = LOWER(${name})
         `);
 		if (school && school.length > 0) {
-			return res
-				.status(400)
-				.json({ message: 'School with the same name already exists' });
+			return res.status(400).json({ message: 'School with the same name already exists' });
 		}
 
 		const caselist = await query(SQL`
             SELECT * FROM caselists C WHERE C.name = ${req.params.caselist}
         `);
-		if (!caselist || caselist.length < 1) {
+		if (!caselist || caselist.length === 0) {
 			return res.status(400).json({ message: 'Invalid caselist' });
 		}
 		if (caselist[0].archived) {
-			return res
-				.status(403)
-				.json({ message: 'Caselist archived, no modifications allowed' });
+			return res.status(403).json({ message: 'Caselist archived, no modifications allowed' });
 		}
 
 		const newSchool = await query(SQL`

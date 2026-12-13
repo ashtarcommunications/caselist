@@ -28,9 +28,7 @@ describe('POST /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds', (
 		};
 
 		await request(server)
-			.post(
-				`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds`,
-			)
+			.post(`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=user'])
 			.send(round)
@@ -80,9 +78,7 @@ describe('POST /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds', (
 			video: 'Test',
 		};
 		await request(server)
-			.post(
-				`/v1/caselists/testcaselist/schools/testschool/teams/missingteam/rounds`,
-			)
+			.post(`/v1/caselists/testcaselist/schools/testschool/teams/missingteam/rounds`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=user'])
 			.send(round)
@@ -113,9 +109,7 @@ describe('POST /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds', (
 		};
 
 		await request(server)
-			.post(
-				`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds`,
-			)
+			.post(`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=user'])
 			.send(round)
@@ -136,9 +130,7 @@ describe('POST /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds', (
 			video: 'Test',
 		};
 		await request(server)
-			.post(
-				`/v1/caselists/archivedcaselist/schools/archivedschool/teams/archivedteam/rounds`,
-			)
+			.post(`/v1/caselists/archivedcaselist/schools/archivedschool/teams/archivedteam/rounds`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=user'])
 			.send(round)
@@ -159,9 +151,7 @@ describe('POST /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds', (
 			video: 'Test',
 		};
 		await request(server)
-			.post(
-				`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds`,
-			)
+			.post(`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds`)
 			.set('Accept', 'application/json')
 			.send(round)
 			.expect('Content-Type', /json/)
@@ -181,9 +171,7 @@ describe('POST /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds', (
 			video: 'Test',
 		};
 		await request(server)
-			.post(
-				`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds`,
-			)
+			.post(`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=untrusted'])
 			.send(round)
@@ -208,7 +196,7 @@ describe('POST /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds', (
 			await fs.promises.rm(
 				`${config.UPLOAD_DIR}/testcaselist/testschool/testteam/testschool-testteam-Aff-Test-Post-Round-Round-1.docx`,
 			);
-		} catch (err) {
+		} catch {
 			// Do nothing
 		}
 	}, 30000);

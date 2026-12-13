@@ -12,36 +12,20 @@ describe('SearchResults', () => {
 			route: '/:caselist/:school/:team',
 			path: '/testcaselist/testschool/testteam?q=search',
 		});
+		await waitFor(() => assert.isOk(screen.queryAllByText(/Search Results/), 'Renders a heading'));
+		await waitFor(() => assert.isOk(document.querySelector('input'), 'Renders a search form'));
+		await waitFor(() => assert.isOk(screen.queryAllByText(/Test Team/), 'Renders a team result'));
+		await waitFor(() => assert.isOk(screen.queryAllByText(/Test Snippet/), 'Renders a snippet'));
 		await waitFor(() =>
-			assert.isOk(screen.queryAllByText(/Search Results/), 'Renders a heading'),
-		);
-		await waitFor(() =>
-			assert.isOk(document.querySelector('input'), 'Renders a search form'),
-		);
-		await waitFor(() =>
-			assert.isOk(screen.queryAllByText(/Test Team/), 'Renders a team result'),
-		);
-		await waitFor(() =>
-			assert.isOk(screen.queryAllByText(/Test Snippet/), 'Renders a snippet'),
-		);
-		await waitFor(() =>
-			assert.strictEqual(
-				loadSearch.mock.calls.length,
-				1,
-				'Fetched search results',
-			),
+			assert.strictEqual(loadSearch.mock.calls.length, 1, 'Fetched search results'),
 		);
 
-		loadSearch.mockImplementation(() => [
-			{ type: 'cite', title: 'Test Cite', path: '/' },
-		]);
+		loadSearch.mockImplementation(() => [{ type: 'cite', title: 'Test Cite', path: '/' }]);
 		render(<SearchResults />, {
 			route: '/:caselist/:school/:team',
 			path: '/testcaselist/testschool/testteam?q=search',
 		});
-		await waitFor(() =>
-			assert.isOk(screen.queryByText(/Test Cite/), 'Renders a cite result'),
-		);
+		await waitFor(() => assert.isOk(screen.queryByText(/Test Cite/), 'Renders a cite result'));
 
 		loadSearch.mockImplementation(() => [
 			{ type: 'file', title: 'Test File', path: '/', download_path: '/' },
@@ -50,12 +34,10 @@ describe('SearchResults', () => {
 			route: '/:caselist/:school/:team',
 			path: '/testcaselist/testschool/testteam?q=search',
 		});
-		await waitFor(() =>
-			assert.isOk(screen.queryAllByText(/File/), 'Renders a file result'),
-		);
+		await waitFor(() => assert.isOk(screen.queryAllByText(/File/), 'Renders a file result'));
 	});
 
-	it('Renders nothing without a caselist or year', async () => {
+	it('Renders nothing without a caselist or year', () => {
 		const view = render(<SearchResults />);
 		render(<SearchResults />, {
 			route: '/:caselist/:school/:team',
@@ -70,9 +52,7 @@ describe('SearchResults', () => {
 			route: '/:caselist',
 			path: '/testcaselist?q=search',
 		});
-		await waitFor(() =>
-			assert.isOk(screen.queryByText(/No results/), 'No results warning'),
-		);
+		await waitFor(() => assert.isOk(screen.queryByText(/No results/), 'No results warning'));
 	});
 
 	it('Renders an error message on results failure', async () => {
@@ -81,17 +61,10 @@ describe('SearchResults', () => {
 			route: '/:caselist',
 			path: '/testcaselist?q=search',
 		});
+		await waitFor(() => assert.isOk(screen.queryByTestId('loader'), 'Renders a loader'));
+		await waitFor(() => assert.isOk(screen.queryAllByText(/Search Results/), 'Renders a heading'));
 		await waitFor(() =>
-			assert.isOk(screen.queryByTestId('loader'), 'Renders a loader'),
-		);
-		await waitFor(() =>
-			assert.isOk(screen.queryAllByText(/Search Results/), 'Renders a heading'),
-		);
-		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText(/Failed to load search results/),
-				'Failure warning',
-			),
+			assert.isOk(screen.queryByText(/Failed to load search results/), 'Failure warning'),
 		);
 	});
 

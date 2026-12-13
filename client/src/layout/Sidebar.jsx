@@ -14,14 +14,14 @@ import styles from './Sidebar.module.css';
 const Sidebar = () => {
 	const auth = useAuth();
 	const { caselist, school } = useParams();
-	const { caselistData, fetchCaselist, schools, fetchSchools, fetchSchool } =
-		useStore();
+	const { caselistData, fetchCaselist, schools, fetchSchools, fetchSchool } = useStore();
 
 	useEffect(() => {
 		if (caselist) {
 			fetchCaselist(caselist);
 			fetchSchools(caselist);
 		}
+		// oxlint-disable-next-line react/exhaustive-effect-dependencies
 	}, [caselist, caselistData.name, fetchCaselist, fetchSchools]);
 
 	useEffect(() => {
@@ -46,53 +46,34 @@ const Sidebar = () => {
 		return false;
 	}
 
-	let filteredSchools = stateCode
-		? schools.filter((s) => s.state === stateCode)
-		: schools;
+	let filteredSchools = stateCode ? schools.filter((s) => s.state === stateCode) : schools;
 	filteredSchools = filter
-		? filteredSchools.filter((s) =>
-				s.display_name.toLowerCase().includes(filter.toLowerCase()),
-			)
+		? filteredSchools.filter((s) => s.display_name.toLowerCase().includes(filter.toLowerCase()))
 		: filteredSchools;
 
 	return (
-		<div
-			className={`${styles.sidebar} ${!visible ? styles['sidebar-collapsed'] : undefined}`}
-		>
+		<div className={`${styles.sidebar} ${!visible ? styles['sidebar-collapsed'] : undefined}`}>
 			{/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
-			<div
-				className={styles.toggle}
-				onClick={handleToggleVisible}
-				title="Click to toggle sidebar"
-			>
+			<div className={styles.toggle} onClick={handleToggleVisible} title="Click to toggle sidebar">
 				<span>{visible ? '«' : '»'}</span>
 			</div>
-			<div
-				className={!visible ? styles['sidebar-contents-collapsed'] : undefined}
-			>
+			<div className={!visible ? styles['sidebar-contents-collapsed'] : undefined}>
 				<CaselistDropdown />
 				{caselistData.archived ? (
-					<p className={styles.archived}>
-						This caselist is archived, no changes are allowed
-					</p>
+					<p className={styles.archived}>This caselist is archived, no changes are allowed</p>
 				) : (
 					false
 				)}
 				<h2>
 					<span>Schools </span>
-					{auth.user?.trusted &&
-						!caselistData.archived &&
-						caselistData.year === startOfYear() && (
-							<Link to={`/${caselist}/add`}>
-								<button
-									type="button"
-									className={`${styles['add-school']} pure-button`}
-								>
-									<FontAwesomeIcon className={styles.plus} icon={faPlus} />
-									<span> Create</span>
-								</button>
-							</Link>
-						)}
+					{auth.user?.trusted && !caselistData.archived && caselistData.year === startOfYear() && (
+						<Link to={`/${caselist}/add`}>
+							<button type="button" className={`${styles['add-school']} pure-button`}>
+								<FontAwesomeIcon className={styles.plus} icon={faPlus} />
+								<span> Create</span>
+							</button>
+						</Link>
+					)}
 				</h2>
 				<ul>
 					{!caselistData.archived && (
@@ -133,9 +114,7 @@ const Sidebar = () => {
 									<li key={s.school_id}>
 										<Link to={`/${caselist}/${s.name}`}>
 											{s.display_name}
-											{caselistData.level === 'hs' &&
-												s.state &&
-												` (${s.state})`}
+											{caselistData.level === 'hs' && s.state && ` (${s.state})`}
 										</Link>
 									</li>
 								);

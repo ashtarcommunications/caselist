@@ -1,33 +1,33 @@
-/* eslint-disable react/forbid-prop-types */
 import React from 'react';
 import PropTypes from 'prop-types';
 import { useTable, useFilters, useSortBy } from 'react-table';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import {
-	faAngleDown,
-	faAngleUp,
-	faSort,
-} from '@fortawesome/free-solid-svg-icons';
+import { faAngleDown, faAngleUp, faSort } from '@fortawesome/free-solid-svg-icons';
 
 import Loader from '../loader/Loader';
 
 import styles from './Table.module.css';
 
+const defaultColumns = [];
+const defaultData = [];
+const defaultHiddenColumns = [];
+
 const Table = ({
-	columns = [],
-	data = [],
-	hiddenColumns = [],
+	columns = defaultColumns,
+	data = defaultData,
+	hiddenColumns = defaultHiddenColumns,
 	className,
 	loading = false,
 	noDataText = 'No data found!',
 	filterable = true,
 }) => {
-	const { getTableProps, getTableBodyProps, headerGroups, rows, prepareRow } =
-		useTable(
-			{ columns, data, initialState: { hiddenColumns } },
-			useFilters,
-			useSortBy,
-		);
+	// oxlint-disable react/hooks
+	const { getTableProps, getTableBodyProps, headerGroups, rows, prepareRow } = useTable(
+		{ columns, data, initialState: { hiddenColumns } },
+		useFilters,
+		useSortBy,
+	);
+	// oxlint-enable react/hooks
 
 	if (!columns || !data) return false;
 
@@ -37,10 +37,7 @@ const Table = ({
 
 	return (
 		<div className={styles.table}>
-			<table
-				{...getTableProps()}
-				className={`pure-table pure-table-bordered ${className}`}
-			>
+			<table {...getTableProps()} className={`pure-table pure-table-bordered ${className}`}>
 				<thead>
 					{headerGroups.map((headerGroup, index) => (
 						// eslint-disable-next-line react/no-array-index-key
@@ -62,11 +59,7 @@ const Table = ({
 													<FontAwesomeIcon
 														icon={column.isSortedDesc ? faAngleUp : faAngleDown}
 														className={styles.sort}
-														title={
-															column.isSortedDesc
-																? 'Default Sort'
-																: 'Sort Descending'
-														}
+														title={column.isSortedDesc ? 'Default Sort' : 'Sort Descending'}
 													/>
 												) : (
 													!column.disableSortBy && (
@@ -96,9 +89,7 @@ const Table = ({
 														<input
 															className={styles.filter}
 															value={column.filterValue || ''}
-															onChange={(e) =>
-																column.setFilter(e.target.value || undefined)
-															}
+															onChange={(e) => column.setFilter(e.target.value || undefined)}
 															placeholder={column.filterPlaceholder}
 															disabled={column.disableFilters}
 														/>
@@ -114,7 +105,7 @@ const Table = ({
 					))}
 				</thead>
 				<tbody {...getTableBodyProps()}>
-					{data.length < 1 && (
+					{data.length === 0 && (
 						<tr className={styles['no-data']}>
 							<td>{noDataText}</td>
 						</tr>

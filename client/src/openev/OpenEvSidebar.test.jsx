@@ -2,12 +2,7 @@ import React from 'react';
 import { assert } from 'vitest';
 import { startOfYear } from '@speechanddebate/nsda-js-utils';
 
-import {
-	wrappedRender as render,
-	screen,
-	fireEvent,
-	waitFor,
-} from '../setupTests';
+import { wrappedRender as render, screen, fireEvent, waitFor } from '../setupTests';
 import { store } from '../helpers/store';
 import OpenEvSidebar from './OpenEvSidebar';
 
@@ -19,11 +14,7 @@ describe('OpenEv Sidebar', () => {
 		});
 
 		await waitFor(() =>
-			assert.strictEqual(
-				store.fetchOpenEvFiles.mock.calls.length,
-				1,
-				'Fetched Open Ev Files',
-			),
+			assert.strictEqual(store.fetchOpenEvFiles.mock.calls.length, 1, 'Fetched Open Ev Files'),
 		);
 		await screen.findByText(/Files By Camp/);
 		await screen.findByText(/Files By Type/);
@@ -37,9 +28,7 @@ describe('OpenEv Sidebar', () => {
 			route: '/openev/:year/:tag',
 			path: `/openev/${startOfYear()}/da`,
 		});
-		await waitFor(() =>
-			assert.isOk(screen.queryAllByText('No files'), 'Error message exists'),
-		);
+		await waitFor(() => assert.isOk(screen.queryAllByText('No files'), 'Error message exists'));
 		store.openEvFiles = defaultOpenEvFiles;
 	});
 

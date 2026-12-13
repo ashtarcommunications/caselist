@@ -72,16 +72,15 @@ const FilesTable = ({ files }) => {
 						<>
 							<DownloadFile path={row.row?.original?.path} text={row.value} />
 
-							{row.row?.original?.year === startOfYear() &&
-								auth?.user?.admin && (
-									<FontAwesomeIcon
-										className={styles.trash}
-										title="Delete file"
-										icon={faTrash}
-										id={row.row?.original?.openev_id}
-										onClick={(e) => handleDeleteFileConfirm(e)}
-									/>
-								)}
+							{row.row?.original?.year === startOfYear() && auth?.user?.admin && (
+								<FontAwesomeIcon
+									className={styles.trash}
+									title="Delete file"
+									icon={faTrash}
+									id={row.row?.original?.openev_id}
+									onClick={(e) => handleDeleteFileConfirm(e)}
+								/>
+							)}
 						</>
 					);
 				},
@@ -115,7 +114,7 @@ const FilesTable = ({ files }) => {
 									tags += `${tagAbbreviations[ft]},`;
 								});
 						}
-					} catch (err) {
+					} catch {
 						/* empty */
 					}
 					return tags;
@@ -132,7 +131,7 @@ const FilesTable = ({ files }) => {
 								?.filter((f) => t[f] === true)
 								?.forEach((ft) => tags.push(ft));
 						}
-					} catch (err) {
+					} catch {
 						/* empty */
 					}
 					return (
@@ -151,23 +150,17 @@ const FilesTable = ({ files }) => {
 				width: '50px',
 				accessor: 'updated_at',
 				Cell: (row) => {
-					return moment(
-						row.row?.original?.updated_at,
-						'YYYY-MM-DD HH:mm:ss',
-					).format('l');
+					return moment(row.row?.original?.updated_at, 'YYYY-MM-DD HH:mm:ss').format('l');
 				},
 			},
 		],
 		[year, handleDeleteFileConfirm, auth],
 	);
 
-	return (
-		<Table columns={columns} data={files} className="table" noDataText="" />
-	);
+	return <Table columns={columns} data={files} className="table" noDataText="" />;
 };
 
 FilesTable.propTypes = {
-	// eslint-disable-next-line react/forbid-prop-types
 	files: PropTypes.array,
 };
 

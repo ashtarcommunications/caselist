@@ -77,13 +77,7 @@ const StatesDropdown = ({
 	];
 
 	return (
-		<select
-			name={name}
-			id={id}
-			value={stateCode}
-			onChange={changeStateCode}
-			required={required}
-		>
+		<select name={name} id={id} value={stateCode} onChange={changeStateCode} required={required}>
 			<option value="">{emptyOptionText}</option>
 			{stateList.map((s) => {
 				return (

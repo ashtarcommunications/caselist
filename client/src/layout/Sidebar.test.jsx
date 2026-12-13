@@ -25,7 +25,7 @@ describe('Sidebar', () => {
 		assert.isOk(screen.queryByText(/Bulk Downloads/), 'Downloads link exists');
 	});
 
-	it('Should not render a create button for an untrusted user', async () => {
+	it('Should not render a create button for an untrusted user', () => {
 		auth.user.trusted = false;
 		render(<Sidebar />, {
 			route: '/:caselist/:school/:team',
@@ -36,7 +36,7 @@ describe('Sidebar', () => {
 		auth.user.trusted = true;
 	});
 
-	it('Returns false without caselist data', async () => {
+	it('Returns false without caselist data', () => {
 		const defaultCaselistData = store.caselistData;
 		store.caselistData = { message: 'No caselistData' };
 		render(<Sidebar />, {

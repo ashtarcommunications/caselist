@@ -29,11 +29,7 @@ describe('POST /v1/caselists/{caselist}/schools/{school}/teams', () => {
             SELECT * FROM teams WHERE school_id = 1 AND name = 'TeTeTeTe'
         `);
 		assert.strictEqual(newTeam[0].name, 'TeTeTeTe', 'Team name');
-		assert.strictEqual(
-			newTeam[0].display_name,
-			'Test School TeTeTeTe',
-			'Display name',
-		);
+		assert.strictEqual(newTeam[0].display_name, 'Test School TeTeTeTe', 'Display name');
 		assert.strictEqual(newTeam[0].debater1_first, 'Test', 'Debater 1 First');
 		assert.strictEqual(newTeam[0].debater1_last, 'Test', 'Debater 1 Last');
 		assert.strictEqual(newTeam[0].debater2_first, 'Test', 'Debater 2 First');
@@ -84,11 +80,7 @@ describe('POST /v1/caselists/{caselist}/schools/{school}/teams', () => {
             SELECT * FROM teams WHERE school_id = 1 AND name = 'FiLa'
         `);
 		assert.strictEqual(newTeam[0].name, 'FiLa', 'Team name');
-		assert.strictEqual(
-			newTeam[0].display_name,
-			'Test School FiLa',
-			'Display name',
-		);
+		assert.strictEqual(newTeam[0].display_name, 'Test School FiLa', 'Display name');
 	});
 
 	it('should post general and novice teams', async () => {

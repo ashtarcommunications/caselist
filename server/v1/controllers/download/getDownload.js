@@ -8,9 +8,7 @@ export const downloadLimiter = rateLimiter({
 	max: 10, // limit each user to 10 downloads/minute
 	keyGenerator: (req) => (req.user_id ? req.user_id : req.ip),
 	handler: (req, res) => {
-		debugLogger.info(
-			`10 downloads/1m rate limit enforced on user ${req.user_id}`,
-		);
+		debugLogger.info(`10 downloads/1m rate limit enforced on user ${req.user_id}`);
 		res.status(429).send({
 			message: 'You can only download 10 files per minute. Wait and try again.',
 		});
@@ -23,12 +21,9 @@ export const weeklyLimiter = rateLimiter({
 	max: 5, // limit each user to 5 weekly downloads/day
 	keyGenerator: (req) => (req.user_id ? req.user_id : req.ip),
 	handler: (req, res) => {
-		debugLogger.info(
-			`5 downloads/1d rate limit enforced on user ${req.user_id}`,
-		);
+		debugLogger.info(`5 downloads/1d rate limit enforced on user ${req.user_id}`);
 		res.status(429).send({
-			message:
-				'You can only download 5 bulk files per day. Wait and try again.',
+			message: 'You can only download 5 bulk files per day. Wait and try again.',
 		});
 	},
 	skip: (req) => req.method === 'OPTIONS' || !req.query.path.includes('weekly'),
@@ -41,11 +36,8 @@ const getDownload = {
 		}
 
 		try {
-			await fs.promises.access(
-				`${config.UPLOAD_DIR}/${req.query.path}`,
-				fs.constants.F_OK,
-			);
-		} catch (err) {
+			await fs.promises.access(`${config.UPLOAD_DIR}/${req.query.path}`, fs.constants.F_OK);
+		} catch {
 			return res.status(404).json({ message: 'File not found' });
 		}
 

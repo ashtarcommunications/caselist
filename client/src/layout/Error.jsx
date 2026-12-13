@@ -16,14 +16,14 @@ const useLocationWithGoBack = () => {
 };
 
 const Error = ({ statusCode = null, message = '', is404 = false }) => {
+	// oxlint-disable unicorn/no-unreadable-array-destructuring
 	const [, , goBack] = useLocationWithGoBack();
 	let displayStatusCode = statusCode;
 	let displayMessage = message;
 
 	if (is404 || statusCode === 404) {
 		displayStatusCode = 404;
-		displayMessage =
-			"Sorry, either that page doesn't exist or has ascended to the Ashtar Command!";
+		displayMessage = "Sorry, either that page doesn't exist or has ascended to the Ashtar Command!";
 	}
 
 	return (

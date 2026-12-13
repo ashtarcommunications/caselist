@@ -28,31 +28,19 @@ describe('GET /v1/caselists/{caselist}/schools/{school}/teams/{team}', () => {
 		assert.property(res.body, 'archived', 'archived property');
 		assert.property(res.body, 'updated_by', 'updated_by property');
 		assert.property(res.body, 'created_by_id', 'created_by_id property');
-		assert.property(
-			res.body,
-			'school_created_by_id',
-			'school_created_by_id property',
-		);
+		assert.property(res.body, 'school_created_by_id', 'school_created_by_id property');
 	});
 
 	it('should anonymize names and not return updated_by or notes for an archived team', async () => {
 		const res = await request(server)
-			.get(
-				`/v1/caselists/archivedcaselist/schools/archivedschool/teams/archivedteam`,
-			)
+			.get(`/v1/caselists/archivedcaselist/schools/archivedschool/teams/archivedteam`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=user'])
 			.expect('Content-Type', /json/)
 			.expect(200);
 
-		assert.isTrue(
-			res.body.debater1_first.includes('...'),
-			'Debater first anonymized',
-		);
-		assert.isTrue(
-			res.body.debater1_last.includes('...'),
-			'Debater last anonymized',
-		);
+		assert.isTrue(res.body.debater1_first.includes('...'), 'Debater first anonymized');
+		assert.isTrue(res.body.debater1_last.includes('...'), 'Debater last anonymized');
 
 		assert.isUndefined(res.body.updated_by);
 		assert.isUndefined(res.body.notes);

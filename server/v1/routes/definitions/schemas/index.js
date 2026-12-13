@@ -17,6 +17,7 @@ import SearchResult from './SearchResult.js';
 import Download from './Download.js';
 import History from './History.js';
 
+// oxlint-disable-next-line import/no-anonymous-default-export
 export default {
 	Err,
 	Caselist,

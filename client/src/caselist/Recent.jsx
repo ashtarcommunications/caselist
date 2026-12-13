@@ -27,7 +27,7 @@ const Recent = () => {
 					setRounds(response || []);
 					setFetching(false);
 				}
-			} catch (err) {
+			} catch {
 				setFetching(false);
 				setRounds([]);
 			}
@@ -40,12 +40,7 @@ const Recent = () => {
 	}
 
 	if (caselistData.message) {
-		return (
-			<Error
-				statusCode={caselistData.statusCode}
-				message={caselistData.message}
-			/>
-		);
+		return <Error statusCode={caselistData.statusCode} message={caselistData.message} />;
 	}
 
 	return (

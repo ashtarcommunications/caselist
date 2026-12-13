@@ -55,22 +55,18 @@ const postFile = {
 		let arrayBuffer;
 		try {
 			arrayBuffer = Buffer.from(req.body.file, 'base64');
-		} catch (err) {
+		} catch {
 			return res.status(400).json({ message: 'Invalid file' });
 		}
 
 		// Use the extension from the provided file, but disallow anything weird
 		let extension = path.extname(req.body.filename);
-		if (['.docx', '.doc', '.pdf', '.rtf', '.txt'].indexOf(extension) === -1) {
+		if (!['.docx', '.doc', '.pdf', '.rtf', '.txt'].includes(extension)) {
 			extension = '';
 		}
 
 		const sanitize = (s) => {
-			return s
-				?.replaceAll('/', '')
-				.replaceAll('\\', '')
-				.replaceAll('..', '')
-				.trim();
+			return s?.replaceAll('/', '').replaceAll('\\', '').replaceAll('..', '').trim();
 		};
 
 		const title = sanitize(req.body.title);
@@ -96,10 +92,7 @@ const postFile = {
 			await fs.promises.mkdir(`${config.UPLOAD_DIR}/${uploadDir}`, {
 				recursive: true,
 			});
-			await fs.promises.writeFile(
-				`${config.UPLOAD_DIR}/${filePath}`,
-				arrayBuffer,
-			);
+			await fs.promises.writeFile(`${config.UPLOAD_DIR}/${filePath}`, arrayBuffer);
 		} catch (err) {
 			debugLogger.info(`Error while creating file ${filePath}: ${err.message}`);
 			return res.status(500).json({ message: 'Error while creating file' });

@@ -2,12 +2,7 @@ import React from 'react';
 import { assert, vi } from 'vitest';
 import { useForm, useWatch } from 'react-hook-form';
 
-import {
-	wrappedRender as render,
-	screen,
-	waitFor,
-	fireEvent,
-} from '../setupTests';
+import { wrappedRender as render, screen, waitFor, fireEvent } from '../setupTests';
 
 import CiteEditor from './CiteEditor';
 
@@ -17,13 +12,11 @@ vi.mock('react-hook-form', async () => {
 		...actual,
 		useWatch: vi
 			.fn()
-			.mockImplementation(() => [
-				{ id: 0, title: 'Title', cites: 'Cites', open: true },
-			]),
+			.mockImplementation(() => [{ id: 0, title: 'Title', cites: 'Cites', open: true }]),
 	};
 });
 
-vi.mock('@uiw/react-md-editor', async () => {
+vi.mock('@uiw/react-md-editor', () => {
 	return {
 		default: vi.fn().mockImplementation(() => <textarea />),
 		commands: vi.fn().mockImplementation(() => false),
@@ -48,31 +41,19 @@ describe('CiteEditor', () => {
 		};
 		render(<Component />);
 		await waitFor(() =>
-			assert.isOk(
-				document.querySelector('input[type="text"]'),
-				'Renders a title',
-			),
+			assert.isOk(document.querySelector('input[type="text"]'), 'Renders a title'),
 		);
+		await waitFor(() => assert.isOk(document.querySelector('textarea'), 'Renders a cite box'));
 		await waitFor(() =>
-			assert.isOk(document.querySelector('textarea'), 'Renders a cite box'),
-		);
-		await waitFor(() =>
-			assert.isOk(
-				document.querySelector('input[type="checkbox"]'),
-				'Renders an open toggle',
-			),
+			assert.isOk(document.querySelector('input[type="checkbox"]'), 'Renders an open toggle'),
 		);
 
 		fireEvent.click(screen.getByTestId('trash'));
-		await waitFor(() =>
-			assert.strictEqual(mockRemove.mock.calls.length, 1, 'Called remove'),
-		);
+		await waitFor(() => assert.strictEqual(mockRemove.mock.calls.length, 1, 'Called remove'));
 	});
 
-	it('Renders a warning for old wiki syntax', async () => {
-		useWatch.mockImplementation(() => [
-			{ id: 0, title: 'Title', cites: '= Cites', open: true },
-		]);
+	it('Renders a warning for old wiki syntax', () => {
+		useWatch.mockImplementation(() => [{ id: 0, title: 'Title', cites: '= Cites', open: true }]);
 		const mockRemove = vi.fn();
 		const Component = () => {
 			const { register, control } = useForm();
@@ -91,7 +72,7 @@ describe('CiteEditor', () => {
 		fireEvent.click(screen.getByText(/syntax/));
 	});
 
-	afterEach(async () => {
+	afterEach(() => {
 		useWatch.mockClear();
 	});
 });

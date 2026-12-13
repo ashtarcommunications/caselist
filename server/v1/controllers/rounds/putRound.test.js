@@ -13,10 +13,9 @@ describe('PUT /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds/{rou
         `);
 		await query(SQL`DELETE FROM rounds_history WHERE round_id = 1`);
 		await fs.promises.mkdir(`${config.UPLOAD_DIR}`, { recursive: true });
-		await fs.promises.mkdir(
-			`${config.UPLOAD_DIR}/testcaselist/testschool/testteam`,
-			{ recursive: true },
-		);
+		await fs.promises.mkdir(`${config.UPLOAD_DIR}/testcaselist/testschool/testteam`, {
+			recursive: true,
+		});
 		await fs.promises.writeFile(
 			`${config.UPLOAD_DIR}/testcaselist/testschool/testteam/testschool-testteam-Aff-Test-Update-Round-Round-1.docx`,
 			'test',
@@ -36,9 +35,7 @@ describe('PUT /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds/{rou
 		};
 
 		await request(server)
-			.put(
-				`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds/1`,
-			)
+			.put(`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds/1`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=user'])
 			.send(round)
@@ -49,11 +46,7 @@ describe('PUT /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds/{rou
             SELECT * FROM rounds WHERE round_id = 1
         `);
 		assert.strictEqual(updatedRound[0].side, 'N', 'Side updated');
-		assert.strictEqual(
-			updatedRound[0].tournament,
-			'Test Update Round',
-			'Tournament updated',
-		);
+		assert.strictEqual(updatedRound[0].tournament, 'Test Update Round', 'Tournament updated');
 		assert.strictEqual(updatedRound[0].round, '2', 'Side updated');
 		assert.strictEqual(updatedRound[0].opponent, 'Update', 'Opponent updated');
 		assert.strictEqual(updatedRound[0].judge, 'Update', 'Judge updated');
@@ -93,9 +86,7 @@ describe('PUT /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds/{rou
 		};
 
 		await request(server)
-			.put(
-				`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds/1`,
-			)
+			.put(`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds/1`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=user'])
 			.send(round)
@@ -106,11 +97,7 @@ describe('PUT /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds/{rou
             SELECT * FROM rounds WHERE round_id = 1
         `);
 		assert.strictEqual(updatedRound[0].side, 'N', 'Side updated');
-		assert.strictEqual(
-			updatedRound[0].tournament,
-			'Test Update Round',
-			'Tournament updated',
-		);
+		assert.strictEqual(updatedRound[0].tournament, 'Test Update Round', 'Tournament updated');
 		assert.strictEqual(updatedRound[0].round, '2', 'Side updated');
 		assert.strictEqual(updatedRound[0].opponent, 'Update', 'Opponent updated');
 		assert.strictEqual(updatedRound[0].judge, 'Update', 'Judge updated');
@@ -155,9 +142,7 @@ describe('PUT /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds/{rou
 		};
 
 		await request(server)
-			.put(
-				`/v1/caselists/testcaselist/schools/testschool/teams/missingteam/rounds/4`,
-			)
+			.put(`/v1/caselists/testcaselist/schools/testschool/teams/missingteam/rounds/4`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=user'])
 			.send(round)
@@ -177,9 +162,7 @@ describe('PUT /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds/{rou
 			video: 'Update',
 		};
 		await request(server)
-			.put(
-				`/v1/caselists/archivedcaselist/schools/archivedschool/teams/archivedteam/rounds/3`,
-			)
+			.put(`/v1/caselists/archivedcaselist/schools/archivedschool/teams/archivedteam/rounds/3`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=user'])
 			.send(round)
@@ -199,9 +182,7 @@ describe('PUT /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds/{rou
 			video: 'Update',
 		};
 		await request(server)
-			.put(
-				`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds/1`,
-			)
+			.put(`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds/1`)
 			.set('Accept', 'application/json')
 			.send(round)
 			.expect('Content-Type', /json/)
@@ -220,9 +201,7 @@ describe('PUT /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds/{rou
 			video: 'Update',
 		};
 		await request(server)
-			.put(
-				`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds/1`,
-			)
+			.put(`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds/1`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=untrusted'])
 			.send(round)
@@ -248,9 +227,7 @@ describe('PUT /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds/{rou
 			video: 'Update',
 		};
 		await request(server)
-			.put(
-				`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds/1`,
-			)
+			.put(`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds/1`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=user'])
 			.send(round)
@@ -268,16 +245,14 @@ describe('PUT /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds/{rou
             `);
 			let files = await fs.promises.readdir(config.UPLOAD_DIR);
 			files = files.filter((f) => f.startsWith('testschool-testteam'));
-			await Promise.all(
-				files.map((f) => fs.promises.rm(`${config.UPLOAD_DIR}/${f}`)),
-			);
+			await Promise.all(files.map((f) => fs.promises.rm(`${config.UPLOAD_DIR}/${f}`)));
 			await fs.promises.rm(
 				`${config.UPLOAD_DIR}/testcaselist/testschool/testteam/testschool-testteam-Aff-Test-Update-Round-Round-1.docx`,
 			);
 			await fs.promises.rm(
 				`${config.UPLOAD_DIR}/testcaselist/testschool/testteam/testschool-testteam-Neg-Test-Update-Round-Round-2.docx`,
 			);
-		} catch (err) {
+		} catch {
 			// Do Nothing
 		}
 	});

@@ -1,13 +1,7 @@
 import React from 'react';
 import { assert } from 'vitest';
 
-import {
-	wrappedRender as render,
-	screen,
-	fireEvent,
-	waitFor,
-	router,
-} from '../setupTests';
+import { wrappedRender as render, screen, fireEvent, waitFor, router } from '../setupTests';
 import { auth } from '../helpers/auth';
 
 import Login from './Login';
@@ -21,19 +15,11 @@ describe('Login', () => {
 
 		const username = document.querySelector('#username');
 		fireEvent.change(username, { target: { value: 'test@test.com' } });
-		assert.strictEqual(
-			username.value,
-			'test@test.com',
-			'Correct Username input value',
-		);
+		assert.strictEqual(username.value, 'test@test.com', 'Correct Username input value');
 
 		const password = document.querySelector('#password');
 		fireEvent.change(password, { target: { value: 'password' } });
-		assert.strictEqual(
-			password.value,
-			'password',
-			'Correct Password input value',
-		);
+		assert.strictEqual(password.value, 'password', 'Correct Password input value');
 
 		const remember = document.querySelector('#remember');
 		fireEvent.change(remember);
@@ -43,15 +29,9 @@ describe('Login', () => {
 		button.disabled = false;
 		fireEvent.click(button);
 		await waitFor(() =>
-			assert.strictEqual(
-				auth.handleLogin.mock.calls.length,
-				1,
-				'Submitted the form',
-			),
+			assert.strictEqual(auth.handleLogin.mock.calls.length, 1, 'Submitted the form'),
 		);
-		await waitFor(() =>
-			assert.isAtLeast(router.history.length, 2, 'Navigated to next page'),
-		);
+		await waitFor(() => assert.isAtLeast(router.history.length, 2, 'Navigated to next page'));
 	});
 
 	it('Displays an error message on failure', async () => {
@@ -70,10 +50,7 @@ describe('Login', () => {
 		button.disabled = false;
 		fireEvent.click(button);
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText(/Failed to login/),
-				'Failure notification exists',
-			),
+			assert.isOk(screen.queryByText(/Failed to login/), 'Failure notification exists'),
 		);
 	});
 

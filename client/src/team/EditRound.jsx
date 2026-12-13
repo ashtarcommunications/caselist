@@ -76,7 +76,7 @@ const EditRound = () => {
 				setOldRoundName(name);
 
 				setFetching(false);
-			} catch (err) {
+			} catch {
 				setFetching(false);
 				toast.error('Failed to load round');
 			}
@@ -104,17 +104,10 @@ const EditRound = () => {
 	}
 
 	if (caselistData.archived) {
-		return (
-			<Error message="This caselist is archived, no modifications allowed." />
-		);
+		return <Error message="This caselist is archived, no modifications allowed." />;
 	}
 	if (caselistData.message) {
-		return (
-			<Error
-				statusCode={caselistData.statusCode}
-				message={caselistData.message}
-			/>
-		);
+		return <Error statusCode={caselistData.statusCode} message={caselistData.message} />;
 	}
 	if (!auth.user?.trusted) {
 		return <Untrusted />;

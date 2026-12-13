@@ -9,10 +9,7 @@ import server from '../../../index.js';
 describe('DELETE /v1/caselists/{caselist}/schools/{school}/teams/{team}', () => {
 	beforeEach(async () => {
 		await fs.promises.mkdir(`${config.UPLOAD_DIR}`, { recursive: true });
-		await fs.promises.writeFile(
-			`${config.UPLOAD_DIR}/testdeleteteam.docx`,
-			'test',
-		);
+		await fs.promises.writeFile(`${config.UPLOAD_DIR}/testdeleteteam.docx`, 'test');
 	});
 
 	it('should delete a team', async () => {
@@ -67,10 +64,7 @@ describe('DELETE /v1/caselists/{caselist}/schools/{school}/teams/{team}', () => 
 		assert.strictEqual(citesHistory[0].count, 1, 'Cite history entry');
 
 		try {
-			await fs.promises.access(
-				`${config.UPLOAD_DIR}/testdeleteteam.docx`,
-				fs.constants.F_OK,
-			);
+			await fs.promises.access(`${config.UPLOAD_DIR}/testdeleteteam.docx`, fs.constants.F_OK);
 		} catch (err) {
 			assert.isOk(err, 'File deleted');
 		}
@@ -96,9 +90,7 @@ describe('DELETE /v1/caselists/{caselist}/schools/{school}/teams/{team}', () => 
 
 	it('should return a 403 for an archived school', async () => {
 		await request(server)
-			.delete(
-				`/v1/caselists/archivedcaselist/schools/archivedschool/teams/archivedteam`,
-			)
+			.delete(`/v1/caselists/archivedcaselist/schools/archivedschool/teams/archivedteam`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=user'])
 			.expect('Content-Type', /json/)
@@ -107,9 +99,7 @@ describe('DELETE /v1/caselists/{caselist}/schools/{school}/teams/{team}', () => 
 
 	it('should allow an admin to delete an archived team', async () => {
 		await request(server)
-			.delete(
-				`/v1/caselists/archivedcaselist/schools/archivedschool/teams/archivedteam`,
-			)
+			.delete(`/v1/caselists/archivedcaselist/schools/archivedschool/teams/archivedteam`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=admin'])
 			.expect('Content-Type', /json/)
@@ -150,10 +140,8 @@ describe('DELETE /v1/caselists/{caselist}/schools/{school}/teams/{team}', () => 
 		try {
 			let files = await fs.promises.readdir(config.UPLOAD_DIR);
 			files = files.filter((f) => f.startsWith('testdeleteteam'));
-			await Promise.all(
-				files.map((f) => fs.promises.rm(`${config.UPLOAD_DIR}/${f}`)),
-			);
-		} catch (err) {
+			await Promise.all(files.map((f) => fs.promises.rm(`${config.UPLOAD_DIR}/${f}`)));
+		} catch {
 			// Do Nothing
 		}
 		await query(SQL`

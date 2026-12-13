@@ -13,40 +13,25 @@ describe('Layout', () => {
 			</Layout>,
 		);
 
-		await waitFor(() =>
-			assert.isOk(document.querySelector('header'), 'Header exists'),
-		);
-		await waitFor(() =>
-			assert.isOk(document.querySelector('div'), 'Wrapper div exists'),
-		);
-		await waitFor(() =>
-			assert.isOk(document.querySelector('footer'), 'Footer exists'),
-		);
-		await waitFor(() =>
-			assert.isOk(screen.queryByText(/Test/), 'Renders children'),
-		);
+		await waitFor(() => assert.isOk(document.querySelector('header'), 'Header exists'));
+		await waitFor(() => assert.isOk(document.querySelector('div'), 'Wrapper div exists'));
+		await waitFor(() => assert.isOk(document.querySelector('footer'), 'Footer exists'));
+		await waitFor(() => assert.isOk(screen.queryByText(/Test/), 'Renders children'));
 	});
 
 	it('Render a sidebar on private route', async () => {
 		render(<Layout privateRoute />);
 
-		await waitFor(() =>
-			assert.isOk(screen.queryByText(/Schools/), 'Sidebar exists'),
-		);
+		await waitFor(() => assert.isOk(screen.queryByText(/Schools/), 'Sidebar exists'));
 	});
 
 	it('Render an openev sidebar', async () => {
 		render(<Layout privateRoute openev />);
 
-		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText(/Files By Camp/),
-				'Open Ev Sidebar exists',
-			),
-		);
+		await waitFor(() => assert.isOk(screen.queryByText(/Files By Camp/), 'Open Ev Sidebar exists'));
 	});
 
-	it('Optionally suppress rendering a sidebar', async () => {
+	it('Optionally suppress rendering a sidebar', () => {
 		render(<Layout suppressSidebar />);
 
 		const sidebar = screen.queryByText(/Schools/);
@@ -57,9 +42,7 @@ describe('Layout', () => {
 		auth.user.loggedIn = false;
 		render(<Layout />);
 
-		await waitFor(() =>
-			assert.isNotOk(screen.queryByText(/Schools/), 'Sidebar exists'),
-		);
+		await waitFor(() => assert.isNotOk(screen.queryByText(/Schools/), 'Sidebar exists'));
 		auth.user.loggedIn = true;
 	});
 });

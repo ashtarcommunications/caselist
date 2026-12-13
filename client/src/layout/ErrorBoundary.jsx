@@ -15,6 +15,7 @@ export class ErrorBoundary extends React.Component {
 	}
 
 	componentDidCatch(error, errorInfo) {
+		// oxlint-disable-next-line react/no-set-state
 		this.setState({ error, errorInfo });
 	}
 
@@ -35,7 +36,6 @@ ErrorBoundary.defaultProps = {
 };
 
 ErrorBoundary.propTypes = {
-	// eslint-disable-next-line react/forbid-prop-types
 	children: PropTypes.any,
 };
 

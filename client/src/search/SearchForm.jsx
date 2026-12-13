@@ -23,6 +23,7 @@ const SearchForm = () => {
 
 	useEffect(() => {
 		setQ(searchq || '');
+		// oxlint-disable-next-line react/exhaustive-effect-dependencies
 	}, [searchq, search, caselist, year, location]);
 
 	const handleChangeInput = (e) => {

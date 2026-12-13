@@ -1,4 +1,4 @@
-/* eslint-disable no-restricted-syntax, no-await-in-loop, no-continue */
+/* oxlint-disable no-await-in-loop */
 /* istanbul ignore file */
 // Run from CLI like:
 // node --experimental-specifier-resolution=node -e 'import("./v1/controllers/search/buildIndex").then(m => m.buildIndex(true, false));'
@@ -73,6 +73,7 @@ export const buildIndex = async (killPool = false, recent = false) => {
 			contents = fs.readFileSync(`${config.UPLOAD_DIR}/${file.download_path}`);
 		} catch (err) {
 			solrLogger.error(`Failed to load ${file.download_path}: ${err.message}`);
+			// oxlint-disable-next-line no-continue
 			continue;
 		}
 
@@ -106,16 +107,13 @@ export const buildIndex = async (killPool = false, recent = false) => {
 			meta.title = file.download_path.split('/').pop();
 
 			// Fix errors from solr coercing subject and keyword fields from Tika to an int
-			meta['dc:subject'] = meta['dc:subject']
-				? `${meta['dc:subject']}`.replaceAll('.', '')
-				: null;
+			meta['dc:subject'] = meta['dc:subject'] ? `${meta['dc:subject']}`.replaceAll('.', '') : null;
 			meta['meta:keyword'] = meta['meta:keyword']
 				? `${meta['meta:keyword']}`.replaceAll('.', '')
 				: null;
 		} catch (err) {
-			solrLogger.error(
-				`Failed to extract metadata for ${file.download_path}: ${err.message}`,
-			);
+			solrLogger.error(`Failed to extract metadata for ${file.download_path}: ${err.message}`);
+			// oxlint-disable-next-line no-continue
 			continue;
 		}
 
@@ -132,16 +130,13 @@ export const buildIndex = async (killPool = false, recent = false) => {
 			});
 			textContents = await text.text();
 		} catch (err) {
-			solrLogger.error(
-				`Failed to extract text content for ${file.download_path}: ${err.message}`,
-			);
+			solrLogger.error(`Failed to extract text content for ${file.download_path}: ${err.message}`);
+			// oxlint-disable-next-line no-continue
 			continue;
 		}
 
 		// Assemble the data for ingestion into Solr
-		const body = JSON.stringify([
-			{ ...meta, id: file.download_path, content: textContents },
-		]);
+		const body = JSON.stringify([{ ...meta, id: file.download_path, content: textContents }]);
 
 		// Ingest into Solr
 		solrLogger.info(`Ingesting ${file.download_path} into Solr...`);
@@ -153,13 +148,10 @@ export const buildIndex = async (killPool = false, recent = false) => {
 				},
 				body,
 			});
-			solrLogger.info(
-				`Successfully ingested ${file.download_path} into Solr...`,
-			);
+			solrLogger.info(`Successfully ingested ${file.download_path} into Solr...`);
 		} catch (err) {
-			solrLogger.error(
-				`Failed to ingest ${file.download_path} into Solr: ${err.message}`,
-			);
+			solrLogger.error(`Failed to ingest ${file.download_path} into Solr: ${err.message}`);
+			// oxlint-disable-next-line no-continue
 			continue;
 		}
 	}
@@ -211,9 +203,8 @@ export const buildIndex = async (killPool = false, recent = false) => {
 				body,
 			});
 		} catch (err) {
-			solrLogger.error(
-				`Failed to ingest cite ${cite.cite_id} into Solr: ${err.message}`,
-			);
+			solrLogger.error(`Failed to ingest cite ${cite.cite_id} into Solr: ${err.message}`);
+			// oxlint-disable-next-line no-continue
 			continue;
 		}
 	}

@@ -1,4 +1,5 @@
 /* istanbul ignore file */
+// oxlint-disable no-await-in-loop
 import mysql from 'mysql2';
 import config from '../../config.js';
 import { debugLogger, queryLogger } from './logger.js';
@@ -20,9 +21,7 @@ export const pool = mysql
 
 export const query = async (sql) => {
 	const maxRetries =
-		typeof config.DB_RETRIES === 'number' && config.DB_RETRIES > -1
-			? config.DB_RETRIES
-			: 5;
+		typeof config.DB_RETRIES === 'number' && config.DB_RETRIES > -1 ? config.DB_RETRIES : 5;
 	const retryDelay =
 		typeof config.DB_RETRY_DELAY === 'number' && config.DB_RETRY_DELAY > -1
 			? config.DB_RETRY_DELAY
@@ -32,23 +31,20 @@ export const query = async (sql) => {
 	for (let i = 0; i < maxRetries; i++) {
 		try {
 			// For subsequent retries, wait the delay
-			// eslint-disable-next-line no-await-in-loop, no-promise-executor-return
 			if (i > 0) {
-				// eslint-disable-next-line no-await-in-loop
 				await new Promise((resolve) => {
 					setTimeout(resolve, retryDelay);
 				});
 			}
 
-			// eslint-disable-next-line no-await-in-loop
 			const [result] = await pool.query(sql);
 			return result;
 		} catch (err) {
 			if (err.code === 'ECONNREFUSED') {
-				debugLogger.error(
-					`Database connection error ${err.code}, retry #${i}`,
-					{ err, stack: err.stack },
-				);
+				debugLogger.error(`Database connection error ${err.code}, retry #${i}`, {
+					err,
+					stack: err.stack,
+				});
 			} else if (err.errno === 1213 || err.errno === 1205) {
 				debugLogger.error(`Deadlock error ${err.errno}, retry #${i}`, {
 					err,

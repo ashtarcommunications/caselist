@@ -10,28 +10,16 @@ describe('Downloads', () => {
 	it('Renders a bulk downloads page', async () => {
 		render(<Downloads />, { route: '/:caselist', path: '/test' });
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryByLabelText('circle loading animation'),
-				'Loader exists',
-			),
+			assert.isOk(screen.queryByLabelText('circle loading animation'), 'Loader exists'),
 		);
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText('Bulk downloads for Test Caselist'),
-				'Heading exists',
-			),
+			assert.isOk(screen.queryByText('Bulk downloads for Test Caselist'), 'Heading exists'),
 		);
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText('testcaselist-all.zip'),
-				'All download link listed',
-			),
+			assert.isOk(screen.queryByText('testcaselist-all.zip'), 'All download link listed'),
 		);
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText('testcaselist-weekly.zip'),
-				'Weekly download link listed',
-			),
+			assert.isOk(screen.queryByText('testcaselist-weekly.zip'), 'Weekly download link listed'),
 		);
 		assert.strictEqual(loadDownloads.mock.calls.length, 1, 'Fetched downloads');
 	});
@@ -41,10 +29,7 @@ describe('Downloads', () => {
 		store.caselistData = { message: 'No caselistData' };
 		render(<Downloads />, { route: '/:caselist', path: '/test' });
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryAllByText('No caselistData'),
-				'Error message exists',
-			),
+			assert.isOk(screen.queryAllByText('No caselistData'), 'Error message exists'),
 		);
 		store.caselistData = defaultCaselistData;
 	});
@@ -54,16 +39,9 @@ describe('Downloads', () => {
 			throw new Error('Failed to fetch downloads');
 		});
 		render(<Downloads />, { route: '/:caselist', path: '/test' });
-		assert.strictEqual(
-			loadDownloads.mock.calls.length,
-			1,
-			'Attempted to fetch downloads',
-		);
+		assert.strictEqual(loadDownloads.mock.calls.length, 1, 'Attempted to fetch downloads');
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText('Bulk downloads for Test Caselist'),
-				'Heading exists',
-			),
+			assert.isOk(screen.queryByText('Bulk downloads for Test Caselist'), 'Heading exists'),
 		);
 	});
 

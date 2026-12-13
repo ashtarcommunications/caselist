@@ -2,7 +2,7 @@
 // Invoke from CLI like:
 // node --experimental-specifier-resolution=node v1/migration/fixLDNames.js
 /* istanbul ignore file */
-/* eslint-disable */
+/* oxlint-disable */
 
 import Bottleneck from 'bottleneck';
 import SQL from 'sql-template-strings';
@@ -32,14 +32,11 @@ const fixLDNames = async () => {
 
 	console.log('Starting fixing LD names...');
 
-	/* eslint-disable no-restricted-syntax */
 	for (const t of teams) {
 		console.log(
 			`Fixing team ${t.team_id} for ${t.caselist_name}/${t.school_name}/${t.team_name}...`,
 		);
 
-		/* eslint-disable no-await-in-loop */
-		/* eslint-disable no-loop-func */
 		await limiter.schedule(async () => {
 			let name = '';
 			let displayName = `${t.school_display_name} `;

@@ -43,8 +43,7 @@ const Login = () => {
 	return (
 		<div className={styles.login}>
 			<p>
-				Login with your <a href="https://www.tabroom.com">Tabroom.com</a>{' '}
-				username and password
+				Login with your <a href="https://www.tabroom.com">Tabroom.com</a> username and password
 			</p>
 			<form
 				className={`${styles['login-form']} pure-form pure-form-stacked`}
@@ -69,12 +68,7 @@ const Login = () => {
 					/>
 				</div>
 				<div>
-					<input
-						id="remember"
-						type="checkbox"
-						defaultChecked
-						{...register('remember')}
-					/>
+					<input id="remember" type="checkbox" defaultChecked {...register('remember')} />
 					<span className={styles.remember}> Remember Me</span>
 				</div>
 				<button
@@ -89,9 +83,7 @@ const Login = () => {
 			{serverError && <p className={styles.error}>{serverError}</p>}
 
 			<p>
-				<a href="https://www.tabroom.com/user/login/forgot.mhtml">
-					Forgot Password?
-				</a>
+				<a href="https://www.tabroom.com/user/login/forgot.mhtml">Forgot Password?</a>
 				<span> | </span>
 				<a href="https://www.tabroom.com/user/login/new_user.mhtml">Register</a>
 			</p>

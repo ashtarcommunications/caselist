@@ -22,9 +22,7 @@ const postRound = {
 			return res.status(400).json({ message: 'Team not found' });
 		}
 		if (team.archived) {
-			return res
-				.status(403)
-				.json({ message: 'Caselist archived, no modifications allowed' });
+			return res.status(403).json({ message: 'Caselist archived, no modifications allowed' });
 		}
 
 		const [existing] = await query(SQL`
@@ -38,8 +36,7 @@ const postRound = {
 
 		if (existing.count > 0) {
 			return res.status(400).json({
-				message:
-					'Identical round found, modify or delete the existing one first.',
+				message: 'Identical round found, modify or delete the existing one first.',
 			});
 		}
 
@@ -52,7 +49,7 @@ const postRound = {
 			let arrayBuffer;
 			try {
 				arrayBuffer = Buffer.from(req.body.opensource, 'base64');
-			} catch (err) {
+			} catch {
 				return res.status(400).json({ message: 'Invalid open source file' });
 			}
 
@@ -67,7 +64,7 @@ const postRound = {
 
 			// Use the extension from the provided file, but disallow anything weird
 			let extension = path.extname(filename);
-			if (['.docx', '.doc', '.pdf', '.rtf', '.txt'].indexOf(extension) === -1) {
+			if (!['.docx', '.doc', '.pdf', '.rtf', '.txt'].includes(extension)) {
 				extension = '';
 			}
 
@@ -93,14 +90,9 @@ const postRound = {
 				await fs.promises.mkdir(`${config.UPLOAD_DIR}/${uploadDir}`, {
 					recursive: true,
 				});
-				await fs.promises.writeFile(
-					`${config.UPLOAD_DIR}/${filePath}`,
-					arrayBuffer,
-				);
-			} catch (err) {
-				return res
-					.status(500)
-					.json({ message: 'Failed to upload open source file' });
+				await fs.promises.writeFile(`${config.UPLOAD_DIR}/${filePath}`, arrayBuffer);
+			} catch {
+				return res.status(500).json({ message: 'Failed to upload open source file' });
 			}
 		}
 
@@ -172,17 +164,13 @@ const postRound = {
                     FROM rounds R
                     WHERE R.round_id = ${round.insertId}
             `);
-		} catch (err) {
+		} catch {
 			return res.status(500).json({ message: 'Failed to create round' });
 		}
 
 		let cites = req.body.cites || [];
 		cites = cites.filter(
-			(c) =>
-				c.title &&
-				c.cites &&
-				c.title.trim().length > 0 &&
-				c.cites.trim().length > 0,
+			(c) => c.title && c.cites && c.title.trim().length > 0 && c.cites.trim().length > 0,
 		);
 
 		const promises = [];
@@ -221,7 +209,7 @@ const postRound = {
 		}
 		try {
 			await Promise.all(promises);
-		} catch (err) {
+		} catch {
 			return res.status(500).json({ message: 'Failed to create cites' });
 		}
 

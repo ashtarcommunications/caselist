@@ -96,7 +96,7 @@ const AddRound = () => {
 	// This runs twice and adds 2 default cites in dev mode because of React Strict Mode,
 	// but works fine in production
 	useEffect(() => {
-		if (fields.length < 1) {
+		if (fields.length === 0) {
 			append({ title: '', cites: '', open: true }, { shouldFocus: false });
 		}
 	}, [append, fields.length]);
@@ -133,7 +133,7 @@ const AddRound = () => {
 			});
 			setRounds(tabroomRounds);
 			setFetchingRounds(false);
-		} catch (err) {
+		} catch {
 			setFetchingRounds(false);
 			setRounds([]);
 		}
@@ -201,29 +201,15 @@ const AddRound = () => {
 				append,
 			);
 		},
-		[
-			setFiles,
-			autodetect,
-			removeEmptyCites,
-			setProcessing,
-			setFileContent,
-			append,
-		],
+		[setFiles, autodetect, removeEmptyCites, setProcessing, setFileContent, append],
 	);
 
 	if (caselistData.archived) {
-		return (
-			<Error message="This caselist is archived, no modifications allowed." />
-		);
+		return <Error message="This caselist is archived, no modifications allowed." />;
 	}
 
 	if (caselistData.message) {
-		return (
-			<Error
-				statusCode={caselistData.statusCode}
-				message={caselistData.message}
-			/>
-		);
+		return <Error statusCode={caselistData.statusCode} message={caselistData.message} />;
 	}
 
 	if (!auth.user?.trusted) {
@@ -248,16 +234,13 @@ const AddRound = () => {
 						control={control}
 						name="tournament"
 						rules={{ required: true, minLength: 2 }}
-						render={({
-							field: { onChange, onBlur, value },
-							fieldState: { error },
-						}) => (
+						render={({ field: { onChange, onBlur, value }, fieldState: { error } }) => (
 							<Combobox
 								id="tournament"
 								containerClassName={`${styles.tournament} ${(!value || error) && styles.error}`}
 								busy={fetchingRounds}
 								ref={tournamentRef}
-								hideCaret={fetchingRounds || rounds.length < 1}
+								hideCaret={fetchingRounds || rounds.length === 0}
 								data={rounds}
 								dataKey="id"
 								textField={(i) => {
@@ -406,11 +389,7 @@ const AddRound = () => {
 							<label htmlFor="autodetect">
 								<p>
 									Auto-detect cites (works with{' '}
-									<a
-										href="https://paperlessdebate.com"
-										target="_blank"
-										rel="noopener noreferrer"
-									>
+									<a href="https://paperlessdebate.com" target="_blank" rel="noopener noreferrer">
 										Verbatim
 									</a>
 									)
@@ -435,12 +414,7 @@ const AddRound = () => {
 								/>
 							</label>
 						</div>
-						<Dropzone
-							name="opensource"
-							processing={processing}
-							onDrop={onDrop}
-							control={control}
-						/>
+						<Dropzone name="opensource" processing={processing} onDrop={onDrop} control={control} />
 					</>
 				)}
 
@@ -449,12 +423,7 @@ const AddRound = () => {
 					Cites
 					<button
 						type="button"
-						onClick={() =>
-							append(
-								{ title: '', cites: '', open: false },
-								{ shouldFocus: false },
-							)
-						}
+						onClick={() => append({ title: '', cites: '', open: false }, { shouldFocus: false })}
 						className={`${styles['add-cite']} pure-button`}
 					>
 						<FontAwesomeIcon icon={faPlus} />
@@ -462,28 +431,19 @@ const AddRound = () => {
 					</button>
 				</h4>
 				<p className={styles.prompt}>
-					Please consider adding cites even if you&apos;re also uploading an
-					open source document. They&apos;re the best way to see an overview of
-					your past arguments and improve the quality of your disclosure.
+					Please consider adding cites even if you&apos;re also uploading an open source document.
+					They&apos;re the best way to see an overview of your past arguments and improve the
+					quality of your disclosure.
 				</p>
 				<p className={styles.prompt}>
-					The Cite Title should be the name of the argument, e.g. &quot;Sample
-					DA&quot;. The content should give full citation information for each
-					card, and can be formatted with
-					<a
-						href="https://www.markdownguide.org/"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
+					The Cite Title should be the name of the argument, e.g. &quot;Sample DA&quot;. The content
+					should give full citation information for each card, and can be formatted with
+					<a href="https://www.markdownguide.org/" target="_blank" rel="noopener noreferrer">
 						{' '}
 						markdown{' '}
 					</a>
 					syntax, such as that produced automatically in
-					<a
-						href="https://paperlessdebate.com"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
+					<a href="https://paperlessdebate.com" target="_blank" rel="noopener noreferrer">
 						{' '}
 						Verbatim.
 					</a>
@@ -502,9 +462,7 @@ const AddRound = () => {
 				})}
 
 				{invalidCite && (
-					<p className={styles.warning}>
-						Cite entries must have a title and contents
-					</p>
+					<p className={styles.warning}>Cite entries must have a title and contents</p>
 				)}
 
 				<div className={styles.buttons}>

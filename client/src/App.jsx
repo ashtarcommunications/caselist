@@ -51,6 +51,7 @@ const App = () => {
 			<ScrollToTopOrAnchor />
 			<ProvideStore>
 				<ErrorBoundary>
+					{/* oxlint-disable react/hooks */}
 					<Router hook={useBrowserLocation}>
 						<Switch>
 							<Route path="/">

@@ -8,11 +8,7 @@ describe('Footer', () => {
 	it('Renders a footer', async () => {
 		render(<Footer />);
 
-		await waitFor(() =>
-			assert.isOk(document.querySelector('svg'), 'UFO icon exists'),
-		);
-		await waitFor(() =>
-			assert.isOk(screen.queryByText('Contact'), 'Links exist'),
-		);
+		await waitFor(() => assert.isOk(document.querySelector('svg'), 'UFO icon exists'));
+		await waitFor(() => assert.isOk(screen.queryByText('Contact'), 'Links exist'));
 	});
 });

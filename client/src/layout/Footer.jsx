@@ -23,20 +23,12 @@ const Footer = () => {
 			</div>
 			<span>
 				<span>
-					<a
-						href="https://paperlessdebate.com/donate"
-						rel="noopener noreferrer"
-						target="_blank"
-					>
+					<a href="https://paperlessdebate.com/donate" rel="noopener noreferrer" target="_blank">
 						Donate
 					</a>
 				</span>
 				<span className={styles.divider}> | </span>
-				<a
-					href="https://paperlessdebate.com/#contact"
-					rel="noopener noreferrer"
-					target="_blank"
-				>
+				<a href="https://paperlessdebate.com/#contact" rel="noopener noreferrer" target="_blank">
 					Contact
 				</a>
 				<span className={styles.divider}> | </span>
@@ -44,11 +36,7 @@ const Footer = () => {
 				<span className={styles.divider}> | </span>
 				<span>Created by </span>
 				<span>
-					<a
-						href="https://paperlessdebate.com"
-						rel="noopener noreferrer"
-						target="_blank"
-					>
+					<a href="https://paperlessdebate.com" rel="noopener noreferrer" target="_blank">
 						Ashtar
 					</a>
 				</span>

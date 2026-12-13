@@ -26,11 +26,7 @@ describe('GET /v1/caselists/{caselist}/schools/{school}/teams', () => {
 		assert.property(res.body[0], 'debater4_last', 'debater4_last property');
 		assert.property(res.body[0], 'archived', 'archived property');
 		assert.property(res.body[0], 'created_by_id', 'created_by_id property');
-		assert.property(
-			res.body[0],
-			'school_created_by_id',
-			'school_created_by_id property',
-		);
+		assert.property(res.body[0], 'school_created_by_id', 'school_created_by_id property');
 	});
 
 	it('should anonymize names, updated_by, and notes for an archived team', async () => {
@@ -41,14 +37,8 @@ describe('GET /v1/caselists/{caselist}/schools/{school}/teams', () => {
 			.expect('Content-Type', /json/)
 			.expect(200);
 
-		assert.isTrue(
-			res.body[0].debater1_first.includes('...'),
-			'Debater first anonymized',
-		);
-		assert.isTrue(
-			res.body[0].debater1_last.includes('...'),
-			'Debater last anonymized',
-		);
+		assert.isTrue(res.body[0].debater1_first.includes('...'), 'Debater first anonymized');
+		assert.isTrue(res.body[0].debater1_last.includes('...'), 'Debater last anonymized');
 
 		assert.isUndefined(res.body[0].updated_by);
 		assert.isUndefined(res.body[0].notes);

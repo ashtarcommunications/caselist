@@ -26,7 +26,7 @@ const Downloads = () => {
 					setDownloads(response || []);
 					setFetching(false);
 				}
-			} catch (err) {
+			} catch {
 				setFetching(false);
 				setDownloads([]);
 			}
@@ -50,12 +50,7 @@ const Downloads = () => {
 	}
 
 	if (caselistData.message) {
-		return (
-			<Error
-				statusCode={caselistData.statusCode}
-				message={caselistData.message}
-			/>
-		);
+		return <Error statusCode={caselistData.statusCode} message={caselistData.message} />;
 	}
 
 	return (

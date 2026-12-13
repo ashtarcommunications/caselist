@@ -32,10 +32,7 @@ describe('DELETE /v1/openev/{openev_id}', () => {
 		assert.strictEqual(files[0].count, 0, 'File entry deleted');
 
 		try {
-			await fs.promises.access(
-				`${config.UPLOAD_DIR}/openev/test`,
-				fs.constants.F_OK,
-			);
+			await fs.promises.access(`${config.UPLOAD_DIR}/openev/test`, fs.constants.F_OK);
 		} catch (err) {
 			assert.isOk(err, 'File deleted');
 		}
@@ -88,7 +85,7 @@ describe('DELETE /v1/openev/{openev_id}', () => {
 	afterEach(async () => {
 		try {
 			await fs.promises.rm(`${config.UPLOAD_DIR}/openev/test`);
-		} catch (err) {
+		} catch {
 			// Do nothing
 		}
 		await query(SQL`

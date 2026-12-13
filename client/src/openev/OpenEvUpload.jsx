@@ -99,13 +99,14 @@ const OpenEvUpload = () => {
 
 			// reader.onabort = () => toast.error('File reading was aborted');
 			// reader.onerror = () => toast.error('File reading has failed');
-			reader.onload = async () => {
+			reader.onload = () => {
 				// Convert to base64 for upload
 				const binaryStr = reader.result;
 				let binary = '';
 				const bytes = new Uint8Array(binaryStr);
 				const len = bytes.byteLength;
 				for (let i = 0; i < len; i++) {
+					// oxlint-disable-next-line unicorn/prefer-code-point
 					binary += String.fromCharCode(bytes[i]);
 				}
 				setFileContent(window.btoa(binary));
@@ -134,9 +135,7 @@ const OpenEvUpload = () => {
 				)}
 
 				<div>
-					<label htmlFor="title">
-						File Title (don&apos;t include camp name)
-					</label>
+					<label htmlFor="title">File Title (don&apos;t include camp name)</label>
 					<input
 						name="title"
 						type="text"
@@ -144,17 +143,14 @@ const OpenEvUpload = () => {
 							required: true,
 							validate: {
 								alphanumericDash: (v) =>
-									alphanumericDash.test(v) ||
-									'Only letters and numbers allowed',
+									alphanumericDash.test(v) || 'Only letters and numbers allowed',
 							},
 						})}
 					/>
 					{notTitleCase.test(watchFields.title) && (
 						<p className={styles.warning}>Please use title case</p>
 					)}
-					{errors.title && (
-						<p className={styles.warning}>{errors.title?.message}</p>
-					)}
+					{errors.title && <p className={styles.warning}>{errors.title?.message}</p>}
 				</div>
 
 				<div>
@@ -181,21 +177,14 @@ const OpenEvUpload = () => {
 							required: false,
 							validate: {
 								alphanumeric: (v) =>
-									!v ||
-									alphanumeric.test(v) ||
-									'Only letters and numbers allowed',
+									!v || alphanumeric.test(v) || 'Only letters and numbers allowed',
 							},
 						})}
 					/>
-					{watchFields.lab &&
-						watchFields.lab !== watchFields.lab?.toUpperCase() && (
-							<p className={styles.warning}>
-								Lab initials should be in all caps
-							</p>
-						)}
-					{errors.lab && (
-						<p className={styles.warning}>{errors.lab?.message}</p>
+					{watchFields.lab && watchFields.lab !== watchFields.lab?.toUpperCase() && (
+						<p className={styles.warning}>Lab initials should be in all caps</p>
 					)}
+					{errors.lab && <p className={styles.warning}>{errors.lab?.message}</p>}
 				</div>
 
 				<div>

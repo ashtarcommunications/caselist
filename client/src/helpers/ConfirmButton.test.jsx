@@ -1,12 +1,7 @@
 import React from 'react';
 import { assert, vi } from 'vitest';
 
-import {
-	wrappedRender as render,
-	screen,
-	fireEvent,
-	waitFor,
-} from '../setupTests';
+import { wrappedRender as render, screen, fireEvent, waitFor } from '../setupTests';
 import ConfirmButton from './ConfirmButton';
 
 describe('ConfirmButton', () => {
@@ -16,14 +11,12 @@ describe('ConfirmButton', () => {
 	it('Renders a confirm button', async () => {
 		render(<ConfirmButton message="Sure?" handler={mockHandler} />);
 		await screen.findByText('Sure?');
-		await waitFor(() =>
-			assert.isOk(screen.queryAllByRole('button'), 'Buttons exist'),
-		);
+		await waitFor(() => assert.isOk(screen.queryAllByRole('button'), 'Buttons exist'));
 		fireEvent.click(screen.queryByText('Confirm'));
 		assert.strictEqual(mockHandler.mock.calls.length, 1, 'Called handler');
 	});
 
-	it('Optionally renders a dismiss button', async () => {
+	it('Optionally renders a dismiss button', () => {
 		render(<ConfirmButton dismiss={mockDismiss} handler={mockHandler} />);
 		fireEvent.click(screen.queryByText('Cancel'));
 		assert.strictEqual(mockDismiss.mock.calls.length, 1, 'Called dismiss');
@@ -32,9 +25,7 @@ describe('ConfirmButton', () => {
 	it('Optionally renders a confirm input', async () => {
 		render(<ConfirmButton requireInput handler={mockHandler} />);
 		fireEvent.click(screen.queryByText('Cancel'));
-		await waitFor(() =>
-			assert.isOk(screen.queryByRole('textbox'), 'Input exists'),
-		);
+		await waitFor(() => assert.isOk(screen.queryByRole('textbox'), 'Input exists'));
 		const submit = document.querySelector('button[type="submit"]');
 		assert.isTrue(submit.disabled);
 		fireEvent.change(screen.queryByRole('textbox'), {
@@ -47,7 +38,7 @@ describe('ConfirmButton', () => {
 		assert.isFalse(submit.disabled);
 	});
 
-	afterEach(async () => {
+	afterEach(() => {
 		mockHandler.mockClear();
 	});
 });

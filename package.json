@@ -1,33 +1,33 @@
 {
 	"name": "caselist",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Caselist",
+	"keywords": [],
+	"homepage": "https://paperlessdebate.com",
+	"license": "GPL3",
+	"author": "Aaron Hardy <support@paperlessdebate.com> (https://paperlessdebate.com)",
 	"workspaces": [
 		"client",
 		"search",
 		"server",
 		"tutorial"
 	],
-	"version": "1.0.0",
 	"type": "module",
-	"private": true,
-	"description": "Caselist",
-	"keywords": [],
-	"homepage": "https://paperlessdebate.com",
-	"author": "Aaron Hardy <support@paperlessdebate.com> (https://paperlessdebate.com)",
-	"license": "GPL3",
 	"main": "index.js",
-	"engines": {
-		"node": ">= 24.18.0"
-	},
 	"scripts": {
-		"lint": "eslint . --max-warnings 0",
-		"format": "prettier . --write",
-		"format:check": "prettier . --check",
+		"lint": "oxlint .",
+		"format": "oxfmt",
+		"format:check": "oxfmt --check",
 		"prepare": "husky || true"
 	},
 	"devDependencies": {
-		"@speechanddebate/eslint-config-nsda": "^2.0.17",
-		"eslint": "^8.57.0",
+		"@speechanddebate/oxlint-config-nsda": "1.0.1",
 		"husky": "^9.0.11",
-		"prettier": "3.2.5"
+		"oxfmt": "^0.82.0",
+		"oxlint": "^1.97.0"
+	},
+	"engines": {
+		"node": ">= 24.18.0"
 	}
 }

@@ -1,11 +1,11 @@
 {
-  "name": "caselist-search",
-  "description": "Caselist Search",
-  "version": "1.0.0",
-  "private": true,
-  "author": "Aaron Hardy <support@paperlessdebate.com> (https://paperlessdebate.com)",
-  "homepage": "https://paperlessdebate.com",
-  "license": "GPL3",
-  "scripts": {},
-  "type": "module"
+	"name": "caselist-search",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Caselist Search",
+	"homepage": "https://paperlessdebate.com",
+	"license": "GPL3",
+	"author": "Aaron Hardy <support@paperlessdebate.com> (https://paperlessdebate.com)",
+	"type": "module",
+	"scripts": {}
 }

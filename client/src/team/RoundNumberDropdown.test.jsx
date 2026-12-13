@@ -6,6 +6,7 @@ import RoundNumberDropdown from './RoundNumberDropdown';
 
 describe('RoundNumberDropdown', () => {
 	const mockOnChange = vi.fn();
+
 	it('Renders a round dropdown and triggers the change handler', async () => {
 		render(<RoundNumberDropdown onChange={mockOnChange} />);
 		const dropdown = document.querySelector('select');

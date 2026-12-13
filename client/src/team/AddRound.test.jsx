@@ -1,19 +1,14 @@
 import React from 'react';
 import { assert, vi } from 'vitest';
 
-import {
-	wrappedRender as render,
-	screen,
-	fireEvent,
-	waitFor,
-} from '../setupTests';
+import { wrappedRender as render, screen, fireEvent, waitFor } from '../setupTests';
 import { loadTabroomRounds, addRound } from '../helpers/api.js';
 import { store } from '../helpers/store';
 import { auth } from '../helpers/auth';
 
 import AddRound from './AddRound';
 
-vi.mock('@uiw/react-md-editor', async () => {
+vi.mock('@uiw/react-md-editor', () => {
 	return {
 		default: vi.fn().mockImplementation(() => <textarea />),
 		commands: vi.fn().mockImplementation(() => false),
@@ -26,39 +21,24 @@ describe('AddRound', () => {
 			route: '/:caselist/:school/:team/add',
 			path: '/testcaselist/testschool/testteam/add',
 		});
+		await waitFor(() => assert.isOk(screen.queryByText(/Add a round/), 'Heading exists'));
 		await waitFor(() =>
-			assert.isOk(screen.queryByText(/Add a round/), 'Heading exists'),
-		);
-		await waitFor(() =>
-			assert.isOk(
-				document.querySelector('.rw-combobox-input'),
-				'Combobox dropdown appears',
-			),
+			assert.isOk(document.querySelector('.rw-combobox-input'), 'Combobox dropdown appears'),
 		);
 		fireEvent.focus(document.querySelector('.rw-combobox-input'));
 
 		await waitFor(() =>
-			assert.isOk(
-				document.querySelector('.rw-picker-btn'),
-				'Combobox dropdown button appears',
-			),
+			assert.isOk(document.querySelector('.rw-picker-btn'), 'Combobox dropdown button appears'),
 		);
 		fireEvent.click(document.querySelector('.rw-picker-btn'));
 
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText(/Test Tournament/),
-				'Dropdown includes a Tabroom round',
-			),
+			assert.isOk(screen.queryByText(/Test Tournament/), 'Dropdown includes a Tabroom round'),
 		);
 
 		const tournament = document.querySelector('#tournament_input');
 		fireEvent.change(tournament, { target: { value: 'Tournament' } });
-		assert.strictEqual(
-			tournament.value,
-			'Tournament',
-			'Correct Tournament select value',
-		);
+		assert.strictEqual(tournament.value, 'Tournament', 'Correct Tournament select value');
 		const side = document.querySelector('#side');
 		fireEvent.change(side, { target: { value: 'A' } });
 		assert.strictEqual(side.value, 'A', 'Correct side value');
@@ -80,6 +60,7 @@ describe('AddRound', () => {
 		const autodetect = document.querySelector('input[type="checkbox"]');
 		fireEvent.change(autodetect, { target: { value: 'no' } });
 		assert.strictEqual(autodetect.value, 'no', 'Correct autodetect value');
+		// oxlint-disable-next-line unicorn/prefer-string-raw
 		const title = document.querySelector('#cites\\.0\\.title');
 		fireEvent.change(title, { target: { value: 'Title' } });
 		assert.strictEqual(title.value, 'Title', 'Correct title value');
@@ -103,16 +84,11 @@ describe('AddRound', () => {
 		fireEvent.drop(dropzone);
 		await waitFor(() => assert.isOk(dropzone.files, 'Dropzone has files'));
 		await waitFor(() =>
-			assert.isNotOk(
-				document.querySelector('.dropzone input'),
-				'Dropzone is gone',
-			),
+			assert.isNotOk(document.querySelector('.dropzone input'), 'Dropzone is gone'),
 		);
 
 		await waitFor(() => assert.isOk(dropzone.files, 'Dropzone has files'));
-		await waitFor(() =>
-			assert.isOk(screen.queryByText(/test.docx/), 'Uploaded file listed'),
-		);
+		await waitFor(() => assert.isOk(screen.queryByText(/test.docx/), 'Uploaded file listed'));
 		await waitFor(() =>
 			assert.isOk(
 				screen.queryByText(/testschool-testteam-Aff-Tournament-Round-1.docx/),
@@ -124,14 +100,9 @@ describe('AddRound', () => {
 		button.disabled = false;
 		fireEvent.click(button);
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText('Successfully added round'),
-				'Success notification exists',
-			),
+			assert.isOk(screen.queryByText('Successfully added round'), 'Success notification exists'),
 		);
-		await waitFor(() =>
-			assert.strictEqual(addRound.mock.calls.length, 1, 'Called addRound'),
-		);
+		await waitFor(() => assert.strictEqual(addRound.mock.calls.length, 1, 'Called addRound'));
 	});
 
 	it('Disables inputs for All Tournament', async () => {
@@ -142,35 +113,18 @@ describe('AddRound', () => {
 
 		const tournament = document.querySelector('#tournament_input');
 		fireEvent.change(tournament, { target: { value: 'All Tournaments' } });
+		await waitFor(() => assert.isTrue(document.querySelector('#round').disabled, 'Round disabled'));
 		await waitFor(() =>
-			assert.isTrue(
-				document.querySelector('#round').disabled,
-				'Round disabled',
-			),
+			assert.isTrue(document.querySelector('input[name="opponent"]').disabled, 'Opponent disabled'),
 		);
 		await waitFor(() =>
-			assert.isTrue(
-				document.querySelector('input[name="opponent"]').disabled,
-				'Opponent disabled',
-			),
+			assert.isTrue(document.querySelector('input[name="judge"]').disabled, 'Judge disabled'),
 		);
 		await waitFor(() =>
-			assert.isTrue(
-				document.querySelector('input[name="judge"]').disabled,
-				'Judge disabled',
-			),
+			assert.isTrue(document.querySelector('textarea[name="report"]').disabled, 'Report disabled'),
 		);
 		await waitFor(() =>
-			assert.isTrue(
-				document.querySelector('textarea[name="report"]').disabled,
-				'Report disabled',
-			),
-		);
-		await waitFor(() =>
-			assert.isTrue(
-				document.querySelector('input[name="video"]').disabled,
-				'Video disabled',
-			),
+			assert.isTrue(document.querySelector('input[name="video"]').disabled, 'Video disabled'),
 		);
 	});
 
@@ -201,10 +155,7 @@ describe('AddRound', () => {
 		button.disabled = false;
 		fireEvent.click(button);
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText(/Failed to add round/),
-				'Failure notification exists',
-			),
+			assert.isOk(screen.queryByText(/Failed to add round/), 'Failure notification exists'),
 		);
 	});
 
@@ -215,10 +166,7 @@ describe('AddRound', () => {
 			path: '/testcaselist/testschool/testteam/add',
 		});
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryAllByText('Account Untrusted'),
-				'Untrusted message exists',
-			),
+			assert.isOk(screen.queryAllByText('Account Untrusted'), 'Untrusted message exists'),
 		);
 		auth.user.trusted = true;
 	});
@@ -230,10 +178,7 @@ describe('AddRound', () => {
 			path: '/testcaselist/testschool/testteam/add',
 		});
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText(/caselist is archived/),
-				'Error message exists',
-			),
+			assert.isOk(screen.queryByText(/caselist is archived/), 'Error message exists'),
 		);
 		store.caselistData.archived = false;
 	});
@@ -246,10 +191,7 @@ describe('AddRound', () => {
 			path: '/testcaselist/testschool/testteam/add',
 		});
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryAllByText('No caselistData'),
-				'Error message exists',
-			),
+			assert.isOk(screen.queryAllByText('No caselistData'), 'Error message exists'),
 		);
 		store.caselistData = defaultCaselistData;
 	});
@@ -263,17 +205,11 @@ describe('AddRound', () => {
 			path: '/testcaselist/testschool/testteam/add',
 		});
 		await waitFor(() =>
-			assert.isOk(
-				document.querySelector('.rw-combobox-input'),
-				'Combobox dropdown appears',
-			),
+			assert.isOk(document.querySelector('.rw-combobox-input'), 'Combobox dropdown appears'),
 		);
 		fireEvent.focus(document.querySelector('.rw-combobox-input'));
 		await waitFor(() =>
-			assert.isOk(
-				document.querySelector('.rw-combobox-input'),
-				'Combobox dropdown appears',
-			),
+			assert.isOk(document.querySelector('.rw-combobox-input'), 'Combobox dropdown appears'),
 		);
 	});
 

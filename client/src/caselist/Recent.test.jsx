@@ -10,28 +10,13 @@ describe('Recent', () => {
 	it('Renders a recent modifications page', async () => {
 		render(<Recent />, { route: '/:caselist', path: '/test' });
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryByLabelText('circle loading animation'),
-				'Loader exists',
-			),
+			assert.isOk(screen.queryByLabelText('circle loading animation'), 'Loader exists'),
 		);
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText('Recently Modified in Test Caselist'),
-				'Heading exists',
-			),
+			assert.isOk(screen.queryByText('Recently Modified in Test Caselist'), 'Heading exists'),
 		);
-		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText('Test Team'),
-				'Recent modification listed',
-			),
-		);
-		assert.strictEqual(
-			loadRecent.mock.calls.length,
-			1,
-			'Fetched recent modificaitons',
-		);
+		await waitFor(() => assert.isOk(screen.queryByText('Test Team'), 'Recent modification listed'));
+		assert.strictEqual(loadRecent.mock.calls.length, 1, 'Fetched recent modificaitons');
 	});
 
 	it('Renders an error message without caselistData', async () => {
@@ -39,10 +24,7 @@ describe('Recent', () => {
 		store.caselistData = { message: 'No caselistData' };
 		render(<Recent />, { route: '/:caselist', path: '/test' });
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryAllByText('No caselistData'),
-				'Error message exists',
-			),
+			assert.isOk(screen.queryAllByText('No caselistData'), 'Error message exists'),
 		);
 		store.caselistData = defaultCaselistData;
 	});
@@ -52,16 +34,9 @@ describe('Recent', () => {
 			throw new Error('Failed to fetch recent modifications');
 		});
 		render(<Recent />, { route: '/:caselist', path: '/test' });
-		assert.strictEqual(
-			loadRecent.mock.calls.length,
-			1,
-			'Attempted to fetch recent modifications',
-		);
+		assert.strictEqual(loadRecent.mock.calls.length, 1, 'Attempted to fetch recent modifications');
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText('Recently Modified in Test Caselist'),
-				'Heading exists',
-			),
+			assert.isOk(screen.queryByText('Recently Modified in Test Caselist'), 'Heading exists'),
 		);
 	});
 

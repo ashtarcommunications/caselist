@@ -23,9 +23,10 @@ const CaselistDropdown = () => {
 				const distinctYears = uniqBy(caselistsData, 'year')
 					.map((c) => c.year)
 					.sort()
+					// oxlint-disable-next-line unicorn/no-array-reverse
 					.reverse();
 				setYears(distinctYears);
-			} catch (err) {
+			} catch {
 				setCaselists([]);
 				setYears([]);
 			}
@@ -67,12 +68,7 @@ const CaselistDropdown = () => {
 	return (
 		<div>
 			<form className="form pure-form">
-				<select
-					className={styles.select}
-					onChange={handleChangeYear}
-					value={year}
-					name="year"
-				>
+				<select className={styles.select} onChange={handleChangeYear} value={year} name="year">
 					{years.map((y) => {
 						return (
 							<option key={y} value={y}>

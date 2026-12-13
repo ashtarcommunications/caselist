@@ -16,6 +16,7 @@ Client - A React frontend client built with Create React App, hosted in producti
 The docker-compose.yml file at the root of the project will build and deploy all the containers below.
 
 ## Server
+
 More extensive developer documentation is auto-generated according to the OpenAPI spec at: https://api.opencaselist.com
 
 That URL is running Swagger UI, pointing to https://api.opencaselist.com/v1/docs, which is the raw version of the spec.

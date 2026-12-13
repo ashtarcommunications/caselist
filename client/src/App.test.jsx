@@ -4,7 +4,7 @@ import { assert, vi } from 'vitest';
 
 import App from './App';
 
-vi.mock('@uiw/react-md-editor', async () => {
+vi.mock('@uiw/react-md-editor', () => {
 	return {
 		default: vi.fn().mockImplementation(() => <textarea />),
 		commands: vi.fn().mockImplementation(() => false),

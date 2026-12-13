@@ -7,13 +7,10 @@ import server from '../../../index.js';
 describe('GET /v1/caselists/{caselist}/downloads', () => {
 	let s3Mock;
 
-	beforeAll(async () => {
+	beforeAll(() => {
 		s3Mock = mockClient(S3Client);
 		s3Mock.on(ListObjectsV2Command).resolves({
-			Contents: [
-				{ Key: 'weekly/testcaselist/all.zip' },
-				{ Key: 'weekly/testcaselist/weekly.zip' },
-			],
+			Contents: [{ Key: 'weekly/testcaselist/all.zip' }, { Key: 'weekly/testcaselist/weekly.zip' }],
 		});
 	});
 
@@ -38,7 +35,7 @@ describe('GET /v1/caselists/{caselist}/downloads', () => {
 			.expect(401);
 	});
 
-	afterAll(async () => {
+	afterAll(() => {
 		s3Mock.reset();
 		s3Mock.restore();
 	});

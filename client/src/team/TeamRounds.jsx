@@ -1,11 +1,6 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import {
-	faLink,
-	faPlus,
-	faCaretDown,
-	faCaretUp,
-} from '@fortawesome/free-solid-svg-icons';
+import { faLink, faPlus, faCaretDown, faCaretUp } from '@fortawesome/free-solid-svg-icons';
 import { toast } from 'react-toastify';
 import moment from 'moment';
 import { Link, useParams } from 'wouter';
@@ -66,18 +61,13 @@ const TeamRounds = () => {
 		const fetchData = async () => {
 			try {
 				let response = await loadRounds(caselist, school, team);
-				const newRounds = side
-					? response.filter((r) => r.side === normalizeSide(side))
-					: response;
+				const newRounds = side ? response.filter((r) => r.side === normalizeSide(side)) : response;
 				setRounds(newRounds);
 
 				response = await loadCites(caselist, school, team);
 				const newCites = side
-					? response.filter(
-							(cite) =>
-								newRounds
-									.map((round) => round.round_id)
-									.indexOf(cite.round_id) > -1,
+					? response.filter((cite) =>
+							newRounds.map((round) => round.round_id).includes(cite.round_id),
 						)
 					: response;
 				setCites(newCites);
@@ -93,12 +83,7 @@ const TeamRounds = () => {
 		async (id) => {
 			try {
 				toast.dismiss();
-				const response = await deleteRound(
-					caselist,
-					school,
-					team,
-					parseInt(id),
-				);
+				const response = await deleteRound(caselist, school, team, parseInt(id));
 				toast.success(response.message);
 				setRounds(rounds.filter((r) => r.round_id !== parseInt(id)));
 				setCites(cites.filter((c) => c.round_id !== parseInt(id)));
@@ -149,8 +134,7 @@ const TeamRounds = () => {
 	);
 
 	const allRoundsOpen =
-		!rounds.message &&
-		rounds?.filter((r) => r.reportopen).length === rounds.length;
+		!rounds.message && rounds?.filter((r) => r.reportopen).length === rounds.length;
 
 	const handleToggleAll = useCallback(() => {
 		const newRounds = [...rounds];
@@ -241,7 +225,7 @@ const TeamRounds = () => {
 			toast.error(`Failed to link page: ${err.message}`);
 		}
 	};
-	const handleLinkConfirm = async () => {
+	const handleLinkConfirm = () => {
 		toast(
 			<ConfirmButton
 				message="Are you sure? Claiming this page will link it to your Tabroom account to easily add rounds you have participated in. You should only claim your own page, not someone else's."
@@ -254,34 +238,19 @@ const TeamRounds = () => {
 		setShowHistory(!showHistory);
 	};
 
-	const timestamp = moment(teamData.updated_at, 'YYYY-MM-DD HH:mm:ss').format(
-		'l',
-	);
+	const timestamp = moment(teamData.updated_at, 'YYYY-MM-DD HH:mm:ss').format('l');
 
 	if (fetching) {
 		return <Loader />;
 	}
 
-	if (
-		caselistData.message ||
-		teamData.message ||
-		rounds.message ||
-		cites.message
-	) {
+	if (caselistData.message || teamData.message || rounds.message || cites.message) {
 		return (
 			<Error
 				statusCode={
-					caselistData.statusCode ||
-					teamData.statusCode ||
-					rounds.statusCode ||
-					cites.statusCode
+					caselistData.statusCode || teamData.statusCode || rounds.statusCode || cites.statusCode
 				}
-				message={
-					caselistData.message ||
-					teamData.message ||
-					rounds.message ||
-					cites.message
-				}
+				message={caselistData.message || teamData.message || rounds.message || cites.message}
 			/>
 		);
 	}
@@ -308,8 +277,7 @@ const TeamRounds = () => {
 		<div className={isMobile ? styles.mobile : undefined}>
 			<Breadcrumbs />
 			<h1 className={styles.teamname}>
-				{teamData.display_name}{' '}
-				{!caselistData.archived && lastNames && `(${lastNames})`}
+				{teamData.display_name} {!caselistData.archived && lastNames && `(${lastNames})`}
 				{!caselistData.archived && (
 					<button
 						type="button"
@@ -323,8 +291,7 @@ const TeamRounds = () => {
 			</h1>
 			{teamData.updated_by && (
 				<p className={styles.timestamp}>
-					Last updated by{' '}
-					{teamData.updated_by ? teamData.updated_by : 'unknown'} on {timestamp}
+					Last updated by {teamData.updated_by ? teamData.updated_by : 'unknown'} on {timestamp}
 				</p>
 			)}
 
@@ -356,10 +323,7 @@ const TeamRounds = () => {
 					</button>
 				</Link>
 				{!caselistData.archived && (
-					<Link
-						to={`/${caselist}/${school}/${team}/add`}
-						className={styles['add-round']}
-					>
+					<Link to={`/${caselist}/${school}/${team}/add`} className={styles['add-round']}>
 						<button type="button" className="pure-button">
 							<FontAwesomeIcon icon={faPlus} />
 							<span> Add Round</span>
@@ -377,11 +341,7 @@ const TeamRounds = () => {
 				allRoundsOpen={allRoundsOpen}
 			/>
 			{!caselistData.archived && rounds.length > 0 && (
-				<AddCite
-					rounds={rounds}
-					event={caselistData.event}
-					handleAddCite={handleAddCite}
-				/>
+				<AddCite rounds={rounds} event={caselistData.event} handleAddCite={handleAddCite} />
 			)}
 			<CitesTable
 				event={caselistData.event}

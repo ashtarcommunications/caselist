@@ -24,11 +24,7 @@ describe('POST /v1/caselists/{caselist}/schools', () => {
             SELECT * FROM schools WHERE display_name = 'Test Post School'
         `);
 		assert.strictEqual(newSchool[0].name, 'TestPostSchool', 'School name');
-		assert.strictEqual(
-			newSchool[0].display_name,
-			'Test Post School',
-			'School display name',
-		);
+		assert.strictEqual(newSchool[0].display_name, 'Test Post School', 'School display name');
 		assert.strictEqual(newSchool[0].state, 'CO', 'School state');
 		assert.strictEqual(newSchool[0].chapter_id, 1, 'School chapter_id');
 

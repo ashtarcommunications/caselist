@@ -12,19 +12,12 @@ describe('Header', () => {
 			path: '/testcaselist/testschool/testteam',
 		});
 
-		await waitFor(() =>
-			assert.isOk(screen.queryByText('openCaselist'), 'Home logo exists'),
-		);
+		await waitFor(() => assert.isOk(screen.queryByText('openCaselist'), 'Home logo exists'));
 
 		await waitFor(() =>
-			assert.isOk(
-				document.querySelector('input[type="search"]'),
-				'Search form exists',
-			),
+			assert.isOk(document.querySelector('input[type="search"]'), 'Search form exists'),
 		);
-		await waitFor(() =>
-			assert.isOk(screen.queryByText('Logout'), 'Logout link exists'),
-		);
+		await waitFor(() => assert.isOk(screen.queryByText('Logout'), 'Logout link exists'));
 	});
 
 	it('Does not render search or logout for non-logged-in users', async () => {
@@ -32,14 +25,9 @@ describe('Header', () => {
 		render(<Header />);
 
 		await waitFor(() =>
-			assert.isNotOk(
-				document.querySelector('input[type="search"]'),
-				'No search form',
-			),
+			assert.isNotOk(document.querySelector('input[type="search"]'), 'No search form'),
 		);
-		await waitFor(() =>
-			assert.isNotOk(screen.queryByText('Logout'), 'No logout link'),
-		);
+		await waitFor(() => assert.isNotOk(screen.queryByText('Logout'), 'No logout link'));
 		auth.user.loggedIn = true;
 	});
 
@@ -47,9 +35,7 @@ describe('Header', () => {
 		auth.user.trusted = false;
 		render(<Header />);
 
-		await waitFor(() =>
-			assert.isOk(screen.queryByText('Account Untrusted'), 'Warning exists'),
-		);
+		await waitFor(() => assert.isOk(screen.queryByText('Account Untrusted'), 'Warning exists'));
 		auth.user.trusted = true;
 	});
 });

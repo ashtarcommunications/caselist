@@ -7,7 +7,7 @@ const patchTeam = {
 		const { body } = req;
 
 		body.forEach((u) => {
-			if (['notes'].indexOf(Object.keys(u)[0]) < 0) {
+			if (!['notes'].includes(Object.keys(u)[0])) {
 				return res.status(400).send({ message: 'Invalid update operation' });
 			}
 			return true;
@@ -28,9 +28,7 @@ const patchTeam = {
 			return res.status(400).json({ message: 'Team not found' });
 		}
 		if (team.archived) {
-			return res
-				.status(403)
-				.json({ message: 'Caselist archived, no modifications allowed' });
+			return res.status(403).json({ message: 'Caselist archived, no modifications allowed' });
 		}
 
 		const promises = [];

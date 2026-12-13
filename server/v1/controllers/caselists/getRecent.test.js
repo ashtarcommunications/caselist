@@ -20,17 +20,9 @@ describe('GET /v1/caselists/{caselist}/recent', () => {
 		assert.property(res.body[0], 'opponent', 'opponent property');
 		assert.property(res.body[0], 'opensource', 'opensource property');
 		assert.property(res.body[0], 'team_name', 'team_name property');
-		assert.property(
-			res.body[0],
-			'team_display_name',
-			'team_display_name property',
-		);
+		assert.property(res.body[0], 'team_display_name', 'team_display_name property');
 		assert.property(res.body[0], 'school_name', 'school_name property');
-		assert.property(
-			res.body[0],
-			'school_display_name',
-			'school_display_name property',
-		);
+		assert.property(res.body[0], 'school_display_name', 'school_display_name property');
 		assert.property(res.body[0], 'updated_at', 'updated_at property');
 	});
 

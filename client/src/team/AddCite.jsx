@@ -44,14 +44,14 @@ const AddCite = ({ rounds, event, handleAddCite }) => {
 		setShowForm(!showForm);
 	};
 
-	const handleSubmitCite = async (data) => {
+	const handleSubmitCite = (data) => {
 		try {
 			handleAddCite(data);
 			reset({}, { keepDefaultValues: true });
 			// The nested cites field doesn't get reset for some reason, so do it manually
 			setValue('cites.0.cites', '');
 			setShowForm(false);
-		} catch (err) {
+		} catch {
 			/* empty */
 		}
 	};
@@ -128,14 +128,8 @@ const AddCite = ({ rounds, event, handleAddCite }) => {
 					</form>
 				</>
 			) : (
-				<div
-					className={`${styles['add-cite']} ${isMobile ? styles.mobile : undefined}`}
-				>
-					<button
-						type="button"
-						className={`pure-button ${styles.add}`}
-						onClick={toggleShowForm}
-					>
+				<div className={`${styles['add-cite']} ${isMobile ? styles.mobile : undefined}`}>
+					<button type="button" className={`pure-button ${styles.add}`} onClick={toggleShowForm}>
 						<FontAwesomeIcon icon={faPlus} />
 						<span> Add Cite</span>
 					</button>

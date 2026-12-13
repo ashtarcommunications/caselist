@@ -28,25 +28,18 @@ const auth = async (req) => {
 	if (session && session.length > 0) {
 		req.user_id = session[0].user_id;
 
-		const [admin] = await query(
-			SQL`SELECT admin FROM users WHERE user_id = ${req.user_id}`,
-		);
+		const [admin] = await query(SQL`SELECT admin FROM users WHERE user_id = ${req.user_id}`);
 		if (admin?.admin) {
 			req.admin = true;
 		}
 
 		// Check account reputation for non-GET requests, block un-trusted users from modifications
-		if (
-			req.method !== 'OPTIONS' &&
-			req.method !== 'GET' &&
-			!req.url.includes('login')
-		) {
+		if (req.method !== 'OPTIONS' && req.method !== 'GET' && !req.url.includes('login')) {
 			sql = SQL`SELECT trusted FROM users WHERE user_id = ${req.user_id}`;
 			const user = await query(sql);
-			if (!user || user.length < 1 || !user[0].trusted) {
+			if (!user || user.length === 0 || !user[0].trusted) {
 				let message = 'Not Authorized. ';
-				message +=
-					'You must be a real student, judge, or coach on Tabroom to make modifications. ';
+				message += 'You must be a real student, judge, or coach on Tabroom to make modifications. ';
 				message += 'Try waiting a few days and then log in again.';
 
 				const err = new Error(message);

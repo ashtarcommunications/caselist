@@ -41,7 +41,7 @@ import deleteFile from '../controllers/openev/deleteFile.js';
 
 import getDownload from '../controllers/download/getDownload.js';
 
-export default [
+const paths = [
 	{ path: '/status', module: status },
 
 	{ path: '/login', module: postLogin },
@@ -104,3 +104,5 @@ export default [
 
 	{ path: '/download', module: getDownload },
 ];
+
+export default paths;

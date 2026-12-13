@@ -1,12 +1,7 @@
 import React from 'react';
 import { assert } from 'vitest';
 
-import {
-	wrappedRender as render,
-	screen,
-	fireEvent,
-	waitFor,
-} from '../setupTests';
+import { wrappedRender as render, screen, fireEvent, waitFor } from '../setupTests';
 import { store } from '../helpers/store';
 import { auth } from '../helpers/auth';
 import { deleteTeam } from '../helpers/api.js';
@@ -19,13 +14,7 @@ describe('TeamList', () => {
 			route: '/:caselist/:school/:team',
 			path: '/testcaselist/testschool/testteam',
 		});
-		await waitFor(() =>
-			assert.strictEqual(
-				store.fetchTeams.mock.calls.length,
-				1,
-				'Fetched teams',
-			),
-		);
+		await waitFor(() => assert.strictEqual(store.fetchTeams.mock.calls.length, 1, 'Fetched teams'));
 
 		assert.isOk(screen.queryByText(/Test Team/), 'Display name exists');
 		assert.isOk(screen.queryByText(/Aff/), 'Aff link exists');
@@ -36,12 +25,8 @@ describe('TeamList', () => {
 		assert.isOk(trash, 'Trash button exists');
 		fireEvent.click(trash);
 
-		await waitFor(() =>
-			assert.isOk(screen.queryAllByText(/Are you sure/), 'Confirm prompt'),
-		);
-		await waitFor(() =>
-			assert.isOk(screen.queryByTestId('confirm'), 'Confirm input'),
-		);
+		await waitFor(() => assert.isOk(screen.queryAllByText(/Are you sure/), 'Confirm prompt'));
+		await waitFor(() => assert.isOk(screen.queryByTestId('confirm'), 'Confirm input'));
 		fireEvent.change(screen.queryByTestId('confirm'), {
 			target: { value: 'I am certain' },
 		});
@@ -49,22 +34,11 @@ describe('TeamList', () => {
 		confirm.disabled = false;
 		fireEvent.click(confirm);
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryAllByText(/Successfully deleted team/),
-				'Success message',
-			),
+			assert.isOk(screen.queryAllByText(/Successfully deleted team/), 'Success message'),
 		);
 
-		await waitFor(() =>
-			assert.strictEqual(deleteTeam.mock.calls.length, 1, 'Deleted team'),
-		);
-		await waitFor(() =>
-			assert.strictEqual(
-				store.fetchTeams.mock.calls.length,
-				2,
-				'Fetched teams',
-			),
-		);
+		await waitFor(() => assert.strictEqual(deleteTeam.mock.calls.length, 1, 'Deleted team'));
+		await waitFor(() => assert.strictEqual(store.fetchTeams.mock.calls.length, 2, 'Fetched teams'));
 	});
 
 	it('Optionally renders a school history', async () => {
@@ -78,17 +52,11 @@ describe('TeamList', () => {
 		fireEvent.click(toggle);
 
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText(/Test school history/),
-				'Shows history table',
-			),
+			assert.isOk(screen.queryByText(/Test school history/), 'Shows history table'),
 		);
 		fireEvent.click(toggle);
 		await waitFor(() =>
-			assert.isNotOk(
-				screen.queryByText(/Test school history/),
-				'Hides history table',
-			),
+			assert.isNotOk(screen.queryByText(/Test school history/), 'Hides history table'),
 		);
 	});
 
@@ -98,9 +66,7 @@ describe('TeamList', () => {
 			route: '/:caselist/:school/:team',
 			path: '/testcaselist/testschool/testteam',
 		});
-		await waitFor(() =>
-			assert.isNotOk(screen.queryByText(/School History/), 'No school history'),
-		);
+		await waitFor(() => assert.isNotOk(screen.queryByText(/School History/), 'No school history'));
 		store.caselistData.archived = false;
 	});
 
@@ -112,10 +78,7 @@ describe('TeamList', () => {
 			path: '/testcaselist/testschool/testteam',
 		});
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryAllByText('No caselistData'),
-				'Error message exists',
-			),
+			assert.isOk(screen.queryAllByText('No caselistData'), 'Error message exists'),
 		);
 		store.caselistData = defaultCaselistData;
 	});
@@ -127,13 +90,7 @@ describe('TeamList', () => {
 			route: '/:caselist/:school/:team',
 			path: '/testcaselist/testschool/testteam',
 		});
-		await waitFor(() =>
-			assert.strictEqual(
-				store.fetchTeams.mock.calls.length,
-				1,
-				'Fetched teams',
-			),
-		);
+		await waitFor(() => assert.strictEqual(store.fetchTeams.mock.calls.length, 1, 'Fetched teams'));
 
 		assert.isNotOk(screen.queryByTestId('trash'), 'No delete icon');
 		auth.user.trusted = true;
@@ -147,13 +104,7 @@ describe('TeamList', () => {
 			route: '/:caselist/:school/:team',
 			path: '/testcaselist/testschool/testteam',
 		});
-		await waitFor(() =>
-			assert.strictEqual(
-				store.fetchTeams.mock.calls.length,
-				1,
-				'Fetched teams',
-			),
-		);
+		await waitFor(() => assert.strictEqual(store.fetchTeams.mock.calls.length, 1, 'Fetched teams'));
 
 		assert.isNotOk(screen.queryByTestId('trash'), 'No delete icon');
 		auth.user.admin = true;

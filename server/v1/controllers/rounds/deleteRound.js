@@ -31,9 +31,7 @@ const deleteRound = {
 			return res.status(400).json({ message: 'Round not found' });
 		}
 		if (round.archived && !req.admin) {
-			return res
-				.status(403)
-				.json({ message: 'Caselist archived, no modifications allowed' });
+			return res.status(403).json({ message: 'Caselist archived, no modifications allowed' });
 		}
 		if (
 			round.created_by_id !== req.user_id &&
@@ -41,8 +39,7 @@ const deleteRound = {
 			!req.admin
 		) {
 			return res.status(401).json({
-				message:
-					'Permission denied. Rounds can only be deleted by their creator or team owner',
+				message: 'Permission denied. Rounds can only be deleted by their creator or team owner',
 			});
 		}
 
@@ -51,11 +48,8 @@ const deleteRound = {
 			const deletedExtension = `-DELETED-v${round.version}${extension}`;
 			const deletedPath = `${config.UPLOAD_DIR}/${round.opensource.replace(extension, deletedExtension)}`;
 			try {
-				await fs.promises.rename(
-					`${config.UPLOAD_DIR}/${round.opensource}`,
-					deletedPath,
-				);
-			} catch (err) {
+				await fs.promises.rename(`${config.UPLOAD_DIR}/${round.opensource}`, deletedPath);
+			} catch {
 				debugLogger.info(`Failed to rename ${round.opensource}`);
 			}
 		}
@@ -160,9 +154,7 @@ const deleteRound = {
 					delete: { query: `round_id:${req.params.round}` },
 				}),
 			});
-			solrLogger.info(
-				`Removed open source and cites for round ${req.params.round} from Solr`,
-			);
+			solrLogger.info(`Removed open source and cites for round ${req.params.round} from Solr`);
 		} catch (err) {
 			solrLogger.info(
 				`Failed to remove open source and cites for round ${req.params.round} from Solr: ${err.message}`,

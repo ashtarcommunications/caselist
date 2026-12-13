@@ -1,12 +1,7 @@
 import React from 'react';
 import { assert } from 'vitest';
 
-import {
-	wrappedRender as render,
-	screen,
-	fireEvent,
-	waitFor,
-} from '../setupTests';
+import { wrappedRender as render, screen, fireEvent, waitFor } from '../setupTests';
 import { updateTeam } from '../helpers/api.js';
 
 import TeamNotes from './TeamNotes';
@@ -17,15 +12,11 @@ describe('TeamNotes', () => {
 			route: '/:caselist/:school/:team',
 			path: '/testcaselist/testschool/testteam',
 		});
-		await waitFor(() =>
-			assert.isOk(screen.getByText(/Team Notes/), 'Team Notes exists'),
-		);
+		await waitFor(() => assert.isOk(screen.getByText(/Team Notes/), 'Team Notes exists'));
 
 		assert.isNotOk(document.querySelector('textarea'), 'No notes input');
 		fireEvent.click(screen.queryByTestId('shownotes'));
-		await waitFor(() =>
-			assert.isOk(document.querySelector('textarea'), 'Notes input exists'),
-		);
+		await waitFor(() => assert.isOk(document.querySelector('textarea'), 'Notes input exists'));
 		assert.strictEqual(
 			document.querySelector('textarea').value,
 			'Default Notes',
@@ -35,27 +26,15 @@ describe('TeamNotes', () => {
 			target: { value: 'Test Notes' },
 		});
 		await waitFor(() =>
-			assert.isOk(
-				screen.getByText(/information is public/),
-				'Contact Info warning exists',
-			),
+			assert.isOk(screen.getByText(/information is public/), 'Contact Info warning exists'),
 		);
-		await waitFor(() =>
-			assert.isOk(screen.queryByText(/Save/), 'Save button exists'),
-		);
-		await waitFor(() =>
-			assert.isOk(screen.queryByText(/Cancel/), 'Cancel button exists'),
-		);
+		await waitFor(() => assert.isOk(screen.queryByText(/Save/), 'Save button exists'));
+		await waitFor(() => assert.isOk(screen.queryByText(/Cancel/), 'Cancel button exists'));
 
 		fireEvent.click(screen.queryByText(/Save/));
+		await waitFor(() => assert.strictEqual(updateTeam.mock.calls.length, 1, 'updateTeam called'));
 		await waitFor(() =>
-			assert.strictEqual(updateTeam.mock.calls.length, 1, 'updateTeam called'),
-		);
-		await waitFor(() =>
-			assert.isOk(
-				screen.getByText(/Successfully updated team/),
-				'Success message exists',
-			),
+			assert.isOk(screen.getByText(/Successfully updated team/), 'Success message exists'),
 		);
 	});
 
@@ -64,9 +43,7 @@ describe('TeamNotes', () => {
 			route: '/:caselist/:school/:team',
 			path: '/testcaselist/testschool/testteam',
 		});
-		await waitFor(() =>
-			assert.isOk(screen.getByText(/Team Notes/), 'Team Notes exists'),
-		);
+		await waitFor(() => assert.isOk(screen.getByText(/Team Notes/), 'Team Notes exists'));
 
 		fireEvent.click(screen.queryByTestId('shownotes'));
 		fireEvent.change(document.querySelector('textarea'), {
@@ -95,10 +72,7 @@ describe('TeamNotes', () => {
 		});
 		fireEvent.click(screen.queryByText(/Save/));
 		await waitFor(() =>
-			assert.isOk(
-				screen.getByText(/Failed to update team/),
-				'Failure message exists',
-			),
+			assert.isOk(screen.getByText(/Failed to update team/), 'Failure message exists'),
 		);
 	});
 

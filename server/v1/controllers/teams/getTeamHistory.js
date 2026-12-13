@@ -96,12 +96,9 @@ const getTeamHistory = {
 		// Sort by created_at descending
 		history = history.concat().sort((a, b) => {
 			// eslint-disable-next-line no-nested-ternary
-			return a.updated_at > b.updated_at
-				? 1
-				: b.updated_at > a.updated_at
-					? -1
-					: 0;
+			return a.updated_at > b.updated_at ? 1 : b.updated_at > a.updated_at ? -1 : 0;
 		});
+		// oxlint-disable-next-line unicorn/no-array-reverse
 		history = history.reverse();
 
 		return res.status(200).json(history);

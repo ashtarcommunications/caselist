@@ -15,10 +15,7 @@ describe('DELETE /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds/{
             DELETE FROM rounds_history WHERE tournament = 'Delete Round Tourn'
         `);
 		await fs.promises.mkdir(`${config.UPLOAD_DIR}`, { recursive: true });
-		await fs.promises.writeFile(
-			`${config.UPLOAD_DIR}/testdeleteround.docx`,
-			'test',
-		);
+		await fs.promises.writeFile(`${config.UPLOAD_DIR}/testdeleteround.docx`, 'test');
 	});
 
 	it('should delete a round', async () => {
@@ -61,10 +58,7 @@ describe('DELETE /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds/{
 		assert.strictEqual(citesHistory[0].count, 1, 'Cite history entry');
 
 		try {
-			await fs.promises.access(
-				`${config.UPLOAD_DIR}/testdeleteround.docx`,
-				fs.constants.F_OK,
-			);
+			await fs.promises.access(`${config.UPLOAD_DIR}/testdeleteround.docx`, fs.constants.F_OK);
 		} catch (err) {
 			assert.isOk(err, 'File deleted');
 		}
@@ -81,9 +75,7 @@ describe('DELETE /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds/{
 
 	it('should return a 400 for a non-existing round', async () => {
 		await request(server)
-			.delete(
-				`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds/4`,
-			)
+			.delete(`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds/4`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=user'])
 			.expect('Content-Type', /json/)
@@ -92,9 +84,7 @@ describe('DELETE /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds/{
 
 	it('should return a 403 for an archived round', async () => {
 		await request(server)
-			.delete(
-				`/v1/caselists/archivedcaselist/schools/archivedschool/teams/archivedteam/rounds/3`,
-			)
+			.delete(`/v1/caselists/archivedcaselist/schools/archivedschool/teams/archivedteam/rounds/3`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=user'])
 			.expect('Content-Type', /json/)
@@ -103,9 +93,7 @@ describe('DELETE /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds/{
 
 	it('should allow admins to delete an archived round', async () => {
 		await request(server)
-			.delete(
-				`/v1/caselists/archivedcaselist/schools/archivedschool/teams/archivedteam/rounds/3`,
-			)
+			.delete(`/v1/caselists/archivedcaselist/schools/archivedschool/teams/archivedteam/rounds/3`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=admin'])
 			.expect('Content-Type', /json/)
@@ -114,9 +102,7 @@ describe('DELETE /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds/{
 
 	it('should return a 401 with no authorization cookie', async () => {
 		await request(server)
-			.delete(
-				`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds/1`,
-			)
+			.delete(`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds/1`)
 			.set('Accept', 'application/json')
 			.expect('Content-Type', /json/)
 			.expect(401);
@@ -124,9 +110,7 @@ describe('DELETE /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds/{
 
 	it('should return a 401 for an untrusted user', async () => {
 		await request(server)
-			.delete(
-				`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds/1`,
-			)
+			.delete(`/v1/caselists/testcaselist/schools/testschool/teams/testteam/rounds/1`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=untrusted'])
 			.expect('Content-Type', /json/)
@@ -156,10 +140,8 @@ describe('DELETE /v1/caselists/{caselist}/schools/{school}/teams/{team}/rounds/{
 		try {
 			let files = await fs.promises.readdir(config.UPLOAD_DIR);
 			files = files.filter((f) => f.startsWith('testdeleteround'));
-			await Promise.all(
-				files.map((f) => fs.promises.rm(`${config.UPLOAD_DIR}/${f}`)),
-			);
-		} catch (err) {
+			await Promise.all(files.map((f) => fs.promises.rm(`${config.UPLOAD_DIR}/${f}`)));
+		} catch {
 			// Do Nothing
 		}
 

@@ -12,9 +12,7 @@ describe('POST /v1/caselists/{caselist}/schools/{school}/teams/{team}/cites', ()
 			cites: '# Post Test Cite',
 		};
 		await request(server)
-			.post(
-				`/v1/caselists/testcaselist/schools/testschool/teams/testteam/cites`,
-			)
+			.post(`/v1/caselists/testcaselist/schools/testschool/teams/testteam/cites`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=user'])
 			.send(cite)
@@ -39,9 +37,7 @@ describe('POST /v1/caselists/{caselist}/schools/{school}/teams/{team}/cites', ()
 			cites: 'Missing round',
 		};
 		await request(server)
-			.post(
-				`/v1/caselists/testcaselist/schools/testschool/teams/testteam/cites`,
-			)
+			.post(`/v1/caselists/testcaselist/schools/testschool/teams/testteam/cites`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=user'])
 			.send(cite)
@@ -56,9 +52,7 @@ describe('POST /v1/caselists/{caselist}/schools/{school}/teams/{team}/cites', ()
 			cites: '# Post Test Cite',
 		};
 		await request(server)
-			.post(
-				`/v1/caselists/archivedcaselist/schools/archivedschool/teams/archivedteam/cites`,
-			)
+			.post(`/v1/caselists/archivedcaselist/schools/archivedschool/teams/archivedteam/cites`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=user'])
 			.send(cite)
@@ -73,9 +67,7 @@ describe('POST /v1/caselists/{caselist}/schools/{school}/teams/{team}/cites', ()
 			cites: '# Post Test Cite',
 		};
 		await request(server)
-			.post(
-				`/v1/caselists/testcaselist/schools/testschool/teams/testteam/cites`,
-			)
+			.post(`/v1/caselists/testcaselist/schools/testschool/teams/testteam/cites`)
 			.set('Accept', 'application/json')
 			.send(cite)
 			.expect('Content-Type', /json/)
@@ -89,9 +81,7 @@ describe('POST /v1/caselists/{caselist}/schools/{school}/teams/{team}/cites', ()
 			cites: '# Post Test Cite',
 		};
 		await request(server)
-			.post(
-				`/v1/caselists/testcaselist/schools/testschool/teams/testteam/cites`,
-			)
+			.post(`/v1/caselists/testcaselist/schools/testschool/teams/testteam/cites`)
 			.set('Accept', 'application/json')
 			.set('Cookie', ['caselist_token=untrusted'])
 			.send(cite)

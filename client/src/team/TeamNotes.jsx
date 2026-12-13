@@ -3,11 +3,7 @@ import PropTypes from 'prop-types';
 import { useParams } from 'wouter';
 import { useForm } from 'react-hook-form';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import {
-	faCaretUp,
-	faCaretDown,
-	faInfoCircle,
-} from '@fortawesome/free-solid-svg-icons';
+import { faCaretUp, faCaretDown, faInfoCircle } from '@fortawesome/free-solid-svg-icons';
 import { toast } from 'react-toastify';
 
 import { updateTeam } from '../helpers/api.js';
@@ -40,7 +36,7 @@ const TeamNotes = ({ teamData }) => {
 	const [fetching, setFetching] = useState(false);
 	const [showNotes, setShowNotes] = useState(false);
 
-	const handleToggleNotes = async () => {
+	const handleToggleNotes = () => {
 		setShowNotes(!showNotes);
 	};
 
@@ -86,8 +82,8 @@ const TeamNotes = ({ teamData }) => {
 
 				{isDirty && (
 					<p className={styles.warning}>
-						Remember, this information is public - if sharing contact info,
-						consider using a dedicated email address instead of a personal email
+						Remember, this information is public - if sharing contact info, consider using a
+						dedicated email address instead of a personal email
 					</p>
 				)}
 
@@ -96,11 +92,7 @@ const TeamNotes = ({ teamData }) => {
 						<button type="submit" className={`pure-button ${styles.save}`}>
 							Save
 						</button>
-						<button
-							onClick={handleCancel}
-							type="button"
-							className={`pure-button ${styles.cancel}`}
-						>
+						<button onClick={handleCancel} type="button" className={`pure-button ${styles.cancel}`}>
 							Cancel
 						</button>
 					</div>

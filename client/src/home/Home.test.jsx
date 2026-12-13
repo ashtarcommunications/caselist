@@ -9,10 +9,7 @@ describe('Home', () => {
 	it('Renders a homepage', async () => {
 		render(<Home />);
 		await waitFor(() =>
-			assert.isOk(
-				screen.queryByText('Welcome to openCaselist'),
-				'Heading exists',
-			),
+			assert.isOk(screen.queryByText('Welcome to openCaselist'), 'Heading exists'),
 		);
 		assert.isOk(screen.queryByText('NDT-CEDA'), 'NDT Caselist');
 		assert.isOk(screen.queryByText('NDCA HS Policy'), 'HS Policy Caselist');
@@ -22,13 +19,10 @@ describe('Home', () => {
 		assert.isOk(screen.queryByText('Open Evidence Project'), 'Open Ev');
 		assert.isOk(screen.queryByText('With support from'), 'Open Ev');
 
-		assert.isNotOk(
-			screen.queryByText('Login'),
-			'No login screen when logged in',
-		);
+		assert.isNotOk(screen.queryByText('Login'), 'No login screen when logged in');
 	});
 
-	it('Renders a login screen', async () => {
+	it('Renders a login screen', () => {
 		auth.user.loggedIn = false;
 		render(<Home />);
 		assert.isOk(screen.queryByText('Login'), 'Login screen');

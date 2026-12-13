@@ -8,6 +8,7 @@ const ScrollToTopOrAnchor = () => {
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
+		// oxlint-disable-next-line react/exhaustive-effect-dependencies
 	}, [location]);
 
 	const [hash] = useHashLocation();

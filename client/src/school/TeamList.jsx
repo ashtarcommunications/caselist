@@ -1,11 +1,7 @@
 import React, { useEffect, useMemo, useCallback, useState } from 'react';
 import { Link, useParams } from 'wouter';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import {
-	faTrash,
-	faCaretDown,
-	faCaretUp,
-} from '@fortawesome/free-solid-svg-icons';
+import { faTrash, faCaretDown, faCaretUp } from '@fortawesome/free-solid-svg-icons';
 import moment from 'moment';
 import { toast } from 'react-toastify';
 import { affName, negName } from '@speechanddebate/nsda-js-utils';
@@ -93,7 +89,7 @@ const TeamList = () => {
 				accessor: 'display_name',
 				Cell: (row) => {
 					let displayName;
-					if (['All', 'Novices'].indexOf(row.row?.original?.name) > -1) {
+					if (['All', 'Novices'].includes(row.row?.original?.name)) {
 						displayName = row.value;
 					} else {
 						displayName = `${row.value}`;
@@ -114,19 +110,13 @@ const TeamList = () => {
 					}
 					return (
 						<>
-							<Link to={`/${caselist}/${school}/${row.row.original?.name}`}>
-								{displayName}
-							</Link>
+							<Link to={`/${caselist}/${school}/${row.row.original?.name}`}>{displayName}</Link>
 							{!isMobile && (
 								<div className={styles['hover-links']}>
-									<Link
-										to={`/${caselist}/${school}/${row.row.original?.name}/Aff`}
-									>
+									<Link to={`/${caselist}/${school}/${row.row.original?.name}/Aff`}>
 										{affName(caselistData.event)}
 									</Link>
-									<Link
-										to={`/${caselist}/${school}/${row.row.original?.name}/Neg`}
-									>
+									<Link to={`/${caselist}/${school}/${row.row.original?.name}/Neg`}>
 										{negName(caselistData.event)}
 									</Link>
 								</div>
@@ -179,10 +169,7 @@ const TeamList = () => {
 		],
 	);
 
-	const timestamp = moment(
-		schoolData?.updated_at,
-		'YYYY-MM-DD HH:mm:ss',
-	).format('l');
+	const timestamp = moment(schoolData?.updated_at, 'YYYY-MM-DD HH:mm:ss').format('l');
 
 	if (fetching) {
 		return <Loader />;
